@@ -70,6 +70,24 @@ export async function POST(req: NextRequest) {
 
     const supabase = await createAdminClient();
 
+    // Verify category exists
+    const { data: catCheck } = await supabase
+      .from("categories")
+      .select("id, name_en")
+      .eq("id", category_id)
+      .maybeSingle();
+
+    if (!catCheck) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "The selected category no longer exists in the database. Please refresh your browser and select an active category.",
+        },
+        { status: 400 }
+      );
+    }
+
     // 1. Insert product record
     const { data: product, error: pErr } = await supabase
       .from("products")

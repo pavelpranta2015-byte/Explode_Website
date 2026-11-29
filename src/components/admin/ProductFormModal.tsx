@@ -36,9 +36,14 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [titleBn, setTitleBn] = useState(product?.title_bn || product?.title?.bn || "");
   const [slug, setSlug] = useState(product?.slug || "");
   const [sku, setSku] = useState(product?.sku || "");
-  const [categoryId, setCategoryId] = useState(
-    product?.category_id || categories.find((c) => c.slug === product?.categorySlug)?.id || categories[0]?.id || ""
-  );
+  const [categoryId, setCategoryId] = useState(() => {
+    if (product?.category_id && categories.some((c) => c.id === product.category_id)) {
+      return product.category_id;
+    }
+    const matched = categories.find((c) => c.slug === product?.categorySlug);
+    if (matched) return matched.id;
+    return categories[0]?.id || "";
+  });
   const [basePrice, setBasePrice] = useState<number>(product?.base_price || product?.price || 0);
   const [discountPrice, setDiscountPrice] = useState<number | "">(
     product?.discount_price !== undefined ? product.discount_price : ""
