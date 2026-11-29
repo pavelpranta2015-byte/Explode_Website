@@ -107,11 +107,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   // Handle title change & auto-generate slug for new products
   const handleTitleEnChange = (val: string) => {
     setTitleEn(val);
-    if (!isEdit && !slug) {
+    if (!isEdit) {
       const generated = val
         .toLowerCase()
+        .replace(/https?:\/\/[^\/]+/g, "")
         .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
+        .replace(/^-+|-+$/g, "");
       setSlug(generated);
     }
   };
@@ -209,10 +210,19 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
     setSaving(true);
     setErrorMsg(null);
 
+    // Sanitize slug (in case user pasted full URL)
+    const cleanSlug = slug
+      .trim()
+      .toLowerCase()
+      .replace(/https?:\/\/[^\/]+/g, "")
+      .replace(/^(\/[a-z]{2}\/product\/|\/product\/)/, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
     const payload = {
       title_en: titleEn,
       title_bn: titleBn,
-      slug,
+      slug: cleanSlug,
       sku: sku || undefined,
       category_id: categoryId,
       base_price: Number(basePrice),

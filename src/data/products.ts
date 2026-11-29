@@ -1081,4 +1081,73 @@ export const PRODUCTS: Product[] = [
       bn: "৭ দিনের সাইজ এক্সচেঞ্জ সুবিধা।",
     },
   },
+  {
+    id: "prod-mosscrepe-ready-olive-l",
+    slug: "classic-mosscrepe-ready-hijab-olive",
+    title: {
+      en: "Mosscrepe Hijab",
+      bn: "মসক্রেপ হিজাব",
+    },
+    shortDescription: {
+      en: "Malaysian Full Covered Mosscrepe Ready to Wear Hijab - L size (From head - front : 28”/back : 32 inches approx)",
+      bn: "মালয়েশিয়ান ফুল কভারেজ মসক্রেপ রেডি টু ওয়্যার হিজাব - L সাইজ (মাথা থেকে - সামনে: ২৮” / পেছনে: ৩২” ইঞ্চি, আনুমানিক)",
+    },
+    description: {
+      en: "Malaysian Full Covered Mosscrepe Ready to Wear Hijab tailored for complete comfort and modest elegance.",
+      bn: "মালয়েশিয়ান ফুল কভারেজ মসক্রেপ রেডি টু ওয়্যার হিজাব, যা প্রতিদিনের ব্যবহারে অত্যন্ত আরামদায়ক ও মার্জিত।",
+    },
+    material: {
+      en: "Moss Crepe",
+      bn: "মসক্রেপ ",
+    },
+    careInstructions: {
+      en: "Hand wash cold. Dry in shade.",
+      bn: "ঠাণ্ডা পানিতে হাত দিয়ে ধুয়ে ছায়ায় শুকান।",
+    },
+    measurements: {
+      en: "Size L: From head - front: 28 inches, back: 32 inches approx",
+      bn: "সাইজ এল: মাথা থেকে - সামনে: ২৮ ইঞ্চি, পেছনে: ৩২ ইঞ্চি",
+    },
+    price: 600,
+    categorySlug: "ready-hijab",
+    categoryName: {
+      en: "Ready Hijab",
+      bn: "রেডি হিজাব",
+    },
+    tags: ["mosscrepe", "ready-hijab", "malaysian"],
+    isNewArrival: true,
+    isBestSeller: false,
+    isFeatured: true,
+    images: [
+      "https://bleiozctzydlqgzfmzck.supabase.co/storage/v1/object/public/product-images/products/1795993313663-58gzdje.png"
+    ],
+    availableColors: [
+      { name: { en: "Olive", bn: "জলপাই" }, hex: "#68734B" },
+    ],
+    availableSizes: ["L"],
+    variants: [
+      {
+        id: "var-mosscrepe-olive-l",
+        name: { en: "L - Olive", bn: "এল - জলপাই" },
+        size: "L",
+        colorName: { en: "Olive", bn: "জলপাই" },
+        colorHex: "#68734B",
+        price: 600,
+        inStock: true,
+        stockCount: 15,
+        sku: "EX-MCH-OLV-L",
+      },
+    ],
+    inStock: true,
+    rating: 5,
+    reviewCount: 12,
+    deliveryInfo: {
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
+    },
+    returnInfo: {
+      en: "7-day size exchange guarantee.",
+      bn: "৭ দিনের সাইজ এক্সচেঞ্জ সুবিধা।",
+    },
+  },
 ];
