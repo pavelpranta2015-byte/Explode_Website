@@ -50,10 +50,7 @@ export default async function TermsPage({ params }: PolicyPageProps) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D7C5A5]/40 shadow-xs space-y-8 text-sm sm:text-base text-[#77786F] leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26] flex items-center gap-2">
-              <Scale className="w-5 h-5 text-[#68734B]" />
-              <span>{locale === "bn" ? "১. সাধারণ শর্তাবলী" : "1. General Overview"}</span>
-            </h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "১. সাধারণ শর্তাবলী" : "1. General Overview"}</h2>
             <p>
               {locale === "bn"
                 ? "EXPLODE BD ওয়েবসাইট (explodebd.com) ব্যবহার এবং এখান থেকে অর্ডার করার মাধ্যমে আপনি আমাদের শর্তাবলীর সাথে সম্মতি প্রকাশ করছেন। সকল পণ্যের মূল্য বাংলাদেশী টাকায় (BDT ৳) নির্ধারিত।"

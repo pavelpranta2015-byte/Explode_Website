@@ -50,10 +50,7 @@ export default async function ReturnExchangePolicyPage({ params }: PolicyPagePro
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D7C5A5]/40 shadow-xs space-y-8 text-sm sm:text-base text-[#77786F] leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26] flex items-center gap-2">
-              <RotateCcw className="w-5 h-5 text-[#68734B]" />
-              <span>{locale === "bn" ? "৭ দিনের সহজ এক্সচেঞ্জ সুবিধা" : "7-Day Exchange Window"}</span>
-            </h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "৭ দিনের সহজ এক্সচেঞ্জ সুবিধা" : "7-Day Exchange Window"}</h2>
             <p>
               {locale === "bn"
                 ? "EXPLODE BD গ্রাহকদের সন্তুষ্টিকে সর্বোচ্চ গুরুত্ব দিয়ে থাকে। আপনি পার্সেল হাতে পাওয়ার দিন থেকে পরবর্তী ৭ (সাত) দিনের মধ্যে যেকোনো ত্রুটি বা সাইজ পরিবর্তনের জন্য এক্সচেঞ্জের আবেদন করতে পারবেন।"

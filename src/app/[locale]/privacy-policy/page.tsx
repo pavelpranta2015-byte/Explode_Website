@@ -50,10 +50,7 @@ export default async function PrivacyPolicyPage({ params }: PolicyPageProps) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D7C5A5]/40 shadow-xs space-y-8 text-sm sm:text-base text-[#77786F] leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26] flex items-center gap-2">
-              <Lock className="w-5 h-5 text-[#68734B]" />
-              <span>{locale === "bn" ? "গ্রাহকের ব্যক্তিগত তথ্যের সুরক্ষা" : "Customer Privacy Commitment"}</span>
-            </h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "গ্রাহকের ব্যক্তিগত তথ্যের সুরক্ষা" : "Customer Privacy Commitment"}</h2>
             <p>
               {locale === "bn"
                 ? "EXPLODE BD আপনার ব্যক্তিগত তথ্যের সর্বোচ্চ সুরক্ষা নিশ্চিত করে। অর্ডার সম্পন্ন করা, ডেলিভারি পৌঁছে দেওয়া এবং কাস্টমার সেবার বাইরে আপনার নাম, মোবাইল নম্বর কিংবা ঠিকানা কখনোই কোনো তৃতীয় পক্ষের কাছে বিক্রি বা হস্তান্তর করা হয় না।"

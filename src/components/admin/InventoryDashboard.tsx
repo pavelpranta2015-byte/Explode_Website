@@ -111,8 +111,7 @@ export const InventoryDashboard: React.FC<InventoryDashboardProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#D7C5A5]/40 shadow-xs">
         <div>
-          <h2 className="text-xl font-bold font-serif-heading text-[#292B26] flex items-center gap-2">
-            <Package className="w-5 h-5 text-[#68734B]" />
+          <h2 className="text-xl font-bold font-serif-heading text-[#292B26]">
             Variant Inventory & Stock Control
           </h2>
           <p className="text-xs text-[#77786F] mt-1">

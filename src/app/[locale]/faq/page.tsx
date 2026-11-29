@@ -112,10 +112,7 @@ export default async function FAQPage({ params }: FAQPageProps) {
             key={idx}
             className="bg-white rounded-2xl p-6 border border-[#D7C5A5]/40 shadow-xs space-y-2"
           >
-            <h3 className="font-serif-heading font-semibold text-base sm:text-lg text-[#292B26] flex items-start gap-2">
-              <HelpCircle className="w-5 h-5 text-[#68734B] shrink-0 mt-0.5" />
-              <span>{faq.q[locale]}</span>
-            </h3>
+            <h3 className="font-serif-heading font-semibold text-base sm:text-lg text-[#292B26]">{faq.q[locale]}</h3>
             <p className="text-xs sm:text-sm text-[#77786F] leading-relaxed pl-7">
               {faq.a[locale]}
             </p>

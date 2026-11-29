@@ -187,10 +187,7 @@ function ShopContainerContent({
         {/* Desktop Sidebar Filters */}
         <aside className="hidden md:block space-y-6">
           <div className="flex items-center justify-between">
-            <h3 className="font-serif-heading font-bold text-base text-[#292B26] flex items-center gap-2">
-              <Filter className="w-4 h-4 text-[#68734B]" />
-              <span>{t.common.filter}</span>
-            </h3>
+            <h3 className="font-serif-heading font-bold text-base text-[#292B26]">{t.common.filter}</h3>
             {isFiltered && (
               <button
                 type="button"

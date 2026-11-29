@@ -50,10 +50,7 @@ export default async function ShippingPolicyPage({ params }: PolicyPageProps) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D7C5A5]/40 shadow-xs space-y-8 text-sm sm:text-base text-[#77786F] leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26] flex items-center gap-2">
-              <Truck className="w-5 h-5 text-[#68734B]" />
-              <span>{locale === "bn" ? "ডেলিভারি চার্জ ও সময়সীমা" : "Rates & Delivery Timelines"}</span>
-            </h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "ডেলিভারি চার্জ ও সময়সীমা" : "Rates & Delivery Timelines"}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#D7C5A5]/40 space-y-1">
                 <span className="font-bold text-[#292B26] block">Inside Dhaka</span>
@@ -74,10 +71,7 @@ export default async function ShippingPolicyPage({ params }: PolicyPageProps) {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26] flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#68734B]" />
-              <span>{locale === "bn" ? "অর্ডার প্রসেসিং ও কনফার্মেশন" : "Order Processing & Call Confirmation"}</span>
-            </h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "অর্ডার প্রসেসিং ও কনফার্মেশন" : "Order Processing & Call Confirmation"}</h2>
             <p>
               {locale === "bn"
                 ? "আমাদের ওয়েবসাইটে অর্ডার সাবমিট করার পর, কুরিয়ারে পার্সেল হ্যান্ডওভার করার পূর্বে আমাদের কাস্টমার কেয়ার টিম ফোন করে ঠিকানা ও প্রোডাক্ট কনফার্ম করে নেবে। কোনো কারণে ফোনে সংযোগ না পাওয়া গেলে অর্ডারটি হোল্ড রাখা হতে পারে।"
@@ -86,10 +80,7 @@ export default async function ShippingPolicyPage({ params }: PolicyPageProps) {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26] flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-[#68734B]" />
-              <span>{locale === "bn" ? "পার্সেল রিসিভ ও ডেলিভারি পার্টনার" : "Parcel Inspection & Couriers"}</span>
-            </h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "পার্সেল রিসিভ ও ডেলিভারি পার্টনার" : "Parcel Inspection & Couriers"}</h2>
             <p>
               {locale === "bn"
                 ? "আমরা বিশ্বস্ত কুরিয়ার পার্টনারদের (Steadfast Courier, RedX, Pathao) মাধ্যমে পণ্য ডেলিভারি করি। ডেলিভারিম্যানের সামনে পার্সেলটি দেখে চেক করে নেওয়ার অনুরোধ করা হচ্ছে।"
