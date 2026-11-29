@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { FolderTree, Plus, Edit2, Check, X, Eye, EyeOff, RefreshCw } from "lucide-react";
+import { FolderTree, Plus, Edit2, Check, X, Eye, EyeOff, RefreshCw, Trash2 } from "lucide-react";
 
 interface Category {
   id: string;
@@ -127,6 +127,27 @@ export const CategoryManagement: React.FC<CategoryManagementProps> = ({
       onRefresh();
     } catch {
       // silent
+    }
+  };
+
+  const deleteCategory = async (cat: Category) => {
+    if (!window.confirm(`Are you sure you want to delete category "${cat.name_en}"?`)) {
+      return;
+    }
+    setMsg(null);
+    try {
+      const res = await fetch(`/api/admin/categories?id=${encodeURIComponent(cat.id)}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setMsg({ text: `Category "${cat.name_en}" deleted successfully.` });
+        onRefresh();
+      } else {
+        setMsg({ text: data.message || "Failed to delete category.", error: true });
+      }
+    } catch {
+      setMsg({ text: "Network error deleting category.", error: true });
     }
   };
 
@@ -290,6 +311,14 @@ export const CategoryManagement: React.FC<CategoryManagementProps> = ({
                           title="Edit"
                         >
                           <Edit2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deleteCategory(c)}
+                          className="p-1.5 text-red-500 hover:text-red-700 rounded-lg hover:bg-red-50 transition-colors"
+                          title="Delete Category"
+                        >
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </td>
