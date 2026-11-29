@@ -31,14 +31,13 @@ export async function POST(req: NextRequest) {
       // Update variant stock if provided
       if (Array.isArray(variants)) {
         for (const v of variants) {
-          if (v.id && v.stock_quantity !== undefined) {
+          if (v.id) {
+            const varUpdate: any = { updated_at: new Date().toISOString() };
+            if (v.stock_quantity !== undefined) varUpdate.stock_quantity = Math.max(0, Number(v.stock_quantity));
+            if (v.price !== undefined) varUpdate.price = Number(v.price);
             await supabase
               .from("product_variants")
-              .update({
-                stock_quantity: Math.max(0, Number(v.stock_quantity)),
-                price: v.price ? Number(v.price) : undefined,
-                updated_at: new Date().toISOString(),
-              })
+              .update(varUpdate)
               .eq("id", v.id);
           }
         }

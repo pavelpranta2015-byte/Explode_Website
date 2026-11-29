@@ -117,6 +117,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
             alt={product.title[locale]}
             fill
             priority
+            unoptimized={(product.images[activeImageIndex] || product.images[0] || "").startsWith("http")}
             sizes="(max-width: 1024px) 100vw, 55vw"
             className="object-cover object-center"
           />
@@ -155,6 +156,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                   src={img}
                   alt={`${product.title[locale]} thumbnail ${idx + 1}`}
                   fill
+                  unoptimized={img.startsWith("http")}
                   sizes="80px"
                   className="object-cover"
                 />

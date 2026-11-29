@@ -392,7 +392,19 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   step="1"
                   required
                   value={basePrice}
-                  onChange={(e) => setBasePrice(Number(e.target.value))}
+                  onChange={(e) => {
+                    const newBasePrice = Number(e.target.value);
+                    const oldBasePrice = basePrice;
+                    setBasePrice(newBasePrice);
+                    // Automatically update variants that share the base price or default price
+                    setVariants((prev) =>
+                      prev.map((v) =>
+                        v.price === oldBasePrice || v.price === 0 || !v.price
+                          ? { ...v, price: newBasePrice }
+                          : v
+                      )
+                    );
+                  }}
                   className="w-full text-xs font-bold px-3.5 py-2.5 rounded-xl border border-[#D7C5A5] bg-white focus:border-[#68734B] focus:outline-hidden"
                 />
               </div>
@@ -459,6 +471,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                       src={imgUrl}
                       alt={`Product image ${idx + 1}`}
                       fill
+                      unoptimized={imgUrl.startsWith("http")}
                       className="object-cover"
                     />
 
@@ -513,14 +526,28 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={addVariant}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#D7C5A5] text-xs font-semibold text-[#465137] hover:bg-[#FAF7F2]"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Variant</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (basePrice > 0) {
+                      setVariants((prev) => prev.map((v) => ({ ...v, price: basePrice })));
+                    }
+                  }}
+                  className="px-2.5 py-1.5 rounded-full bg-white border border-[#D7C5A5] text-[11px] font-semibold text-[#465137] hover:bg-[#FAF7F2]"
+                  title="Apply the Base Price above to all variants"
+                >
+                  Set all to ৳{basePrice || 0}
+                </button>
+                <button
+                  type="button"
+                  onClick={addVariant}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#D7C5A5] text-xs font-semibold text-[#465137] hover:bg-[#FAF7F2]"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Variant</span>
+                </button>
+              </div>
             </div>
 
             <div className="space-y-2.5">

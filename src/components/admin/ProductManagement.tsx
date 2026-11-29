@@ -211,8 +211,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
   const saveQuickEdit = async (p: any) => {
     setIsSavingQuick(true);
     try {
-      // Update price and distribute stock to first variant
-      const firstVariant = p.product_variants?.[0];
+      // Update price on product and its variants
       const res = await fetch("/api/admin/inventory", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -221,9 +220,11 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
             {
               id: p.id,
               base_price: quickPrice,
-              variants: firstVariant
-                ? [{ id: firstVariant.id, stock_quantity: quickStock }]
-                : undefined,
+              variants: (p.product_variants || []).map((v: any, idx: number) => ({
+                id: v.id,
+                price: quickPrice,
+                stock_quantity: idx === 0 ? quickStock : v.stock_quantity,
+              })),
             },
           ],
         }),
@@ -457,7 +458,13 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
                           <div className="relative w-12 h-14 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-200">
-                            <Image src={mainImg} alt={p.title_en} fill className="object-cover" />
+                            <Image
+                              src={mainImg}
+                              alt={p.title_en}
+                              fill
+                              unoptimized={mainImg.startsWith("http")}
+                              className="object-cover"
+                            />
                           </div>
                           <div>
                             <p className="font-semibold text-xs text-[#292B26] line-clamp-1">{p.title_en}</p>
