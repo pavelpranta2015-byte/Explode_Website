@@ -35,7 +35,6 @@ function ShopContainerContent({
   const [searchQuery, setSearchQuery] = useState(urlSearch);
   const [selectedCategory, setSelectedCategory] = useState<string>(urlCategory);
   const [selectedSize, setSelectedSize] = useState<string>("all");
-  const [maxPrice, setMaxPrice] = useState<number>(3000);
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<string>("featured");
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
@@ -76,9 +75,6 @@ function ShopContainerContent({
       list = list.filter((p) => p.availableSizes?.includes(selectedSize));
     }
 
-    // Max Price filter
-    list = list.filter((p) => p.price <= maxPrice);
-
     // In Stock filter
     if (inStockOnly) {
       list = list.filter((p) => p.inStock);
@@ -110,7 +106,6 @@ function ShopContainerContent({
     selectedCategory,
     searchQuery,
     selectedSize,
-    maxPrice,
     inStockOnly,
     sortBy,
   ]);
@@ -119,7 +114,6 @@ function ShopContainerContent({
     setSearchQuery("");
     setSelectedCategory("all");
     setSelectedSize("all");
-    setMaxPrice(3000);
     setInStockOnly(false);
     setSortBy("featured");
   };
@@ -128,7 +122,6 @@ function ShopContainerContent({
     searchQuery !== "" ||
     selectedCategory !== "all" ||
     selectedSize !== "all" ||
-    maxPrice < 3000 ||
     inStockOnly;
 
   return (
@@ -244,30 +237,6 @@ function ShopContainerContent({
             </div>
           </div>
 
-          {/* Price Range Filter */}
-          <div className="space-y-3 border-t border-[#D7C5A5]/30 pt-4">
-            <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#465137]">
-                {t.shop.filterByPrice}
-              </h4>
-              <span className="text-xs font-bold text-[#68734B]">
-                ≤ {formatPrice(maxPrice, locale)}
-              </span>
-            </div>
-            <input
-              type="range"
-              min="150"
-              max="3000"
-              step="50"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-full accent-[#68734B] cursor-pointer"
-            />
-            <div className="flex justify-between text-[11px] text-[#77786F]">
-              <span>৳150</span>
-              <span>৳3,000</span>
-            </div>
-          </div>
 
           {/* Size Filter */}
           {allSizes.length > 0 && (
@@ -345,18 +314,6 @@ function ShopContainerContent({
                   <button
                     type="button"
                     onClick={() => setSelectedSize("all")}
-                    className="hover:text-red-500"
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                </span>
-              )}
-              {maxPrice < 3000 && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#D7C5A5] text-xs text-[#465137]">
-                  ≤ {formatPrice(maxPrice, locale)}
-                  <button
-                    type="button"
-                    onClick={() => setMaxPrice(3000)}
                     className="hover:text-red-500"
                   >
                     <X className="w-3 h-3" />
@@ -460,26 +417,6 @@ function ShopContainerContent({
                 </div>
               </div>
 
-              {/* Price */}
-              <div className="space-y-2 border-t border-[#D7C5A5]/30 pt-4">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold uppercase text-[#465137]">
-                    {t.shop.filterByPrice}
-                  </h4>
-                  <span className="text-xs font-bold text-[#68734B]">
-                    ≤ {formatPrice(maxPrice, locale)}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min="150"
-                  max="3000"
-                  step="50"
-                  value={maxPrice}
-                  onChange={(e) => setMaxPrice(Number(e.target.value))}
-                  className="w-full accent-[#68734B]"
-                />
-              </div>
 
               {/* Stock */}
               <div className="border-t border-[#D7C5A5]/30 pt-4">
