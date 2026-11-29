@@ -55,13 +55,12 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
     }
   };
 
-  const hijabSubcategories = [
-    { name: t.nav.readyToWear, slug: "ready-to-wear-hijabs" },
-    { name: t.nav.ribbedJersey, slug: "ribbed-jersey-hijabs" },
-    { name: t.nav.mosscrepe, slug: "mosscrepe-hijabs" },
-    { name: t.nav.printed, slug: "printed-hijabs" },
-    { name: t.nav.plain, slug: "plain-hijabs" },
-    { name: t.nav.floralTextured, slug: "floral-and-textured-hijabs" },
+  const categoryNavItems = [
+    { name: t.nav.readyHijab || "Ready Hijab", slug: "ready-hijab" },
+    { name: t.nav.shawlHijab || "Shawl Hijab", slug: "shawl-hijab" },
+    { name: t.nav.salatSuit || "Salat Suit", slug: "salat-suit" },
+    { name: t.nav.kaftanKhimar || "Kaftan Khimar", slug: "kaftan-khimar" },
+    { name: t.nav.hijabAccessories || "Hijab Accessories", slug: "hijab-accessories" },
   ];
 
   return (
@@ -134,69 +133,39 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
                 {t.nav.shop}
               </Link>
 
-              {/* Hijabs Dropdown */}
-              <div
-                className="relative"
-                onMouseEnter={() => setHijabDropdownOpen(true)}
-                onMouseLeave={() => setHijabDropdownOpen(false)}
-              >
-                <button
-                  type="button"
-                  onClick={() => setHijabDropdownOpen(!hijabDropdownOpen)}
-                  className="flex items-center gap-1 hover:text-[#68734B] transition-colors py-2 focus:outline-hidden cursor-pointer"
-                >
-                  <span>{t.nav.hijabs}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      hijabDropdownOpen ? "rotate-180 text-[#68734B]" : ""
-                    }`}
-                  />
-                </button>
-
-                {hijabDropdownOpen && (
-                  <div className="absolute top-full left-0 w-64 bg-white rounded-xl shadow-lg border border-[#D7C5A5]/30 py-2 animate-in fade-in slide-in-from-top-2 duration-200">
-                    {hijabSubcategories.map((item) => (
-                      <Link
-                        key={item.slug}
-                        href={`/${locale}/category/${item.slug}`}
-                        onClick={() => setHijabDropdownOpen(false)}
-                        className="block px-4 py-2.5 text-sm text-[#292B26] hover:bg-[#FAF7F2] hover:text-[#68734B] transition-colors"
-                      >
-                        {item.name}
-                      </Link>
-                    ))}
-                    <div className="border-t border-[#D7C5A5]/20 mt-1 pt-1">
-                      <Link
-                        href={`/${locale}/shop`}
-                        onClick={() => setHijabDropdownOpen(false)}
-                        className="block px-4 py-2 text-xs font-semibold text-[#68734B] hover:underline"
-                      >
-                        {locale === "bn" ? "সকল হিজাব দেখুন →" : "View All Hijabs →"}
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
-
               <Link
-                href={`/${locale}/category/salat-suits`}
+                href={`/${locale}/category/ready-hijab`}
                 className="hover:text-[#68734B] transition-colors py-2"
               >
-                {t.nav.salatSuits}
+                {t.nav.readyHijab || "Ready Hijab"}
               </Link>
 
               <Link
-                href={`/${locale}/category/khimar-sets`}
+                href={`/${locale}/category/shawl-hijab`}
                 className="hover:text-[#68734B] transition-colors py-2"
               >
-                {t.nav.khimarSets}
+                {t.nav.shawlHijab || "Shawl Hijab"}
               </Link>
 
               <Link
-                href={`/${locale}/category/abayas`}
+                href={`/${locale}/category/salat-suit`}
                 className="hover:text-[#68734B] transition-colors py-2"
               >
-                {t.nav.abayas}
+                {t.nav.salatSuit || "Salat Suit"}
+              </Link>
+
+              <Link
+                href={`/${locale}/category/kaftan-khimar`}
+                className="hover:text-[#68734B] transition-colors py-2"
+              >
+                {t.nav.kaftanKhimar || "Kaftan Khimar"}
+              </Link>
+
+              <Link
+                href={`/${locale}/category/hijab-accessories`}
+                className="hover:text-[#68734B] transition-colors py-2"
+              >
+                {t.nav.hijabAccessories || "Hijab Accessories"}
               </Link>
 
               <Link
@@ -205,8 +174,6 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
               >
                 <span>{t.nav.newArrivals}</span>
               </Link>
-
-              
             </nav>
 
             {/* Right Side: Search, Language Switcher, Wishlist, Cart */}
@@ -334,55 +301,16 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
               >
                 {t.nav.shop}
               </Link>
-              <Link
-                href={`/${locale}/category/ready-to-wear-hijabs`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B]"
-              >
-                {t.nav.readyToWear}
-              </Link>
-              <Link
-                href={`/${locale}/category/ribbed-jersey-hijabs`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B]"
-              >
-                {t.nav.ribbedJersey}
-              </Link>
-              <Link
-                href={`/${locale}/category/mosscrepe-hijabs`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B]"
-              >
-                {t.nav.mosscrepe}
-              </Link>
-              <Link
-                href={`/${locale}/category/salat-suits`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B]"
-              >
-                {t.nav.salatSuits}
-              </Link>
-              <Link
-                href={`/${locale}/category/khimar-sets`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B]"
-              >
-                {t.nav.khimarSets}
-              </Link>
-              <Link
-                href={`/${locale}/category/abayas`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B]"
-              >
-                {t.nav.abayas}
-              </Link>
-              <Link
-                href={`/${locale}/category/accessories`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B]"
-              >
-                {t.nav.accessories}
-              </Link>
+              {categoryNavItems.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/${locale}/category/${cat.slug}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B]"
+                >
+                  {cat.name}
+                </Link>
+              ))}
               <Link
                 href={`/${locale}/new-arrivals`}
                 onClick={() => setMobileMenuOpen(false)}

@@ -29,7 +29,7 @@ export const PRODUCTS: Product[] = [
       bn: "সাইজ এল: সামনে ৩০ ইঞ্চি, পেছনে ৩৪ ইঞ্চি | সাইজ এক্সএল: সামনে ৩৪ ইঞ্চি, পেছনে ৩৮ ইঞ্চি",
     },
     price: 600,
-    categorySlug: "ready-to-wear-hijabs",
+    categorySlug: "ready-hijab",
     categoryName: {
       en: "Ready-to-Wear Hijabs",
       bn: "রেডি-টু-ওয়্যার হিজাব",
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
       bn: "সাইজ এল: সামনে ৩১ ইঞ্চি, পেছনে ৩৫ ইঞ্চি | সাইজ এক্সএল: সামনে ৩৫ ইঞ্চি, পেছনে ৩৯ ইঞ্চি",
     },
     price: 550,
-    categorySlug: "mosscrepe-hijabs",
+    categorySlug: "ready-hijab",
     categoryName: {
       en: "Mosscrepe Hijabs",
       bn: "মসক্রিপ হিজাব",
@@ -273,7 +273,7 @@ export const PRODUCTS: Product[] = [
       bn: "ফ্রি সাইজ (উচ্চতা ৫ ফুট থেকে ৫ ফুট ৭ ইঞ্চি পর্যন্ত উপযুক্ত)। টপ ৫০ ইঞ্চি, স্কার্ট ৪৮ ইঞ্চি।",
     },
     price: 1850,
-    categorySlug: "salat-suits",
+    categorySlug: "salat-suit",
     categoryName: {
       en: "Salat Suits",
       bn: "সালাত স্যুট",
@@ -367,7 +367,7 @@ export const PRODUCTS: Product[] = [
       bn: "সামনে ৪৪ ইঞ্চি | পেছনে ৫২ ইঞ্চি | হাত সহ ড্রেপ ৬০ ইঞ্চি",
     },
     price: 1650,
-    categorySlug: "khimar-sets",
+    categorySlug: "kaftan-khimar",
     categoryName: {
       en: "Khimar Sets",
       bn: "খিমার সেট",
@@ -444,7 +444,7 @@ export const PRODUCTS: Product[] = [
       bn: "স্ট্যান্ডার্ড: সামনে ৩২ ইঞ্চি, পেছনে ৩৬ ইঞ্চি",
     },
     price: 580,
-    categorySlug: "floral-and-textured-hijabs",
+    categorySlug: "ready-hijab",
     categoryName: {
       en: "Floral & Textured Hijabs",
       bn: "ফ্লোরাল ও টেক্সচার্ড হিজাব",
@@ -526,7 +526,7 @@ export const PRODUCTS: Product[] = [
       bn: "দৈর্ঘ্য: ৭৫ ইঞ্চি | প্রস্থ: ২৮ ইঞ্চি",
     },
     price: 580,
-    categorySlug: "plain-hijabs",
+    categorySlug: "shawl-hijab",
     categoryName: {
       en: "Plain Hijabs & Shawls",
       bn: "প্লেইন হিজাব ও শাল",
@@ -594,7 +594,7 @@ export const PRODUCTS: Product[] = [
       bn: "শর্ট সাইজ: সামনে ২৪ ইঞ্চি, পেছনে ২৮ ইঞ্চি",
     },
     price: 480,
-    categorySlug: "ready-to-wear-hijabs",
+    categorySlug: "ready-hijab",
     categoryName: {
       en: "Ready-to-Wear Hijabs",
       bn: "রেডি-টু-ওয়্যার হিজাব",
@@ -659,7 +659,7 @@ export const PRODUCTS: Product[] = [
       bn: "দৈর্ঘ্য: ১৪ ইঞ্চি, আরামদায়ক নরম ইলাস্টিক ব্যান্ড",
     },
     price: 350,
-    categorySlug: "accessories",
+    categorySlug: "hijab-accessories",
     categoryName: {
       en: "Modest Accessories",
       bn: "হিজাব এক্সেসরিজ",
@@ -724,7 +724,7 @@ export const PRODUCTS: Product[] = [
       bn: "ব্যাস: ১২ মিমি",
     },
     price: 150,
-    categorySlug: "accessories",
+    categorySlug: "hijab-accessories",
     categoryName: {
       en: "Modest Accessories",
       bn: "হিজাব এক্সেসরিজ",
@@ -789,7 +789,7 @@ export const PRODUCTS: Product[] = [
       bn: "ফ্রি সাইজ",
     },
     price: 200,
-    categorySlug: "accessories",
+    categorySlug: "hijab-accessories",
     categoryName: {
       en: "Modest Accessories",
       bn: "হিজাব এক্সেসরিজ",
@@ -850,7 +850,7 @@ export const PRODUCTS: Product[] = [
       bn: "মরিচারোধী স্টেইনলেস স্টিল ও পার্ল কোটিং",
     },
     price: 350,
-    categorySlug: "accessories",
+    categorySlug: "hijab-accessories",
     categoryName: {
       en: "Modest Accessories",
       bn: "হিজাব এক্সেসরিজ",
@@ -914,7 +914,7 @@ export const PRODUCTS: Product[] = [
       bn: "ফ্রি সাইজ (টপ: ৫২ ইঞ্চি, স্কার্ট: ৫০ ইঞ্চি)",
     },
     price: 2450,
-    categorySlug: "salat-suits",
+    categorySlug: "salat-suit",
     categoryName: {
       en: "Salat Suits",
       bn: "সালাত স্যুট",
@@ -982,7 +982,7 @@ export const PRODUCTS: Product[] = [
       bn: "দৈর্ঘ্য ৫২, ৫৪ ও ৫৬ ইঞ্চি। বডি ৪৪-৪৮ ইঞ্চি লুজ ফিট।",
     },
     price: 2250,
-    categorySlug: "abayas",
+    categorySlug: "kaftan-khimar",
     categoryName: {
       en: "Abayas",
       bn: "আবায়া কালেকশন",
