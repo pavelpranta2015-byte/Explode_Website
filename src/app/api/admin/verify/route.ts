@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
+import { generateAdminSessionToken } from "@/lib/adminAuth";
 import crypto from "crypto";
 
 function sha256(str: string): string {
@@ -27,29 +28,48 @@ export async function POST(req: NextRequest) {
 
     const storedHash = securityRow?.estimated_delivery_en;
 
+    let isMatch = false;
+    let customActive = false;
+
     if (storedHash && storedHash !== "DEFAULT") {
-      // Custom passcode is active! ONLY the new passcode works. Old passcode is permanently disconnected.
       if (enteredHash === storedHash) {
-        return NextResponse.json({ success: true, customActive: true });
+        isMatch = true;
+        customActive = true;
       }
+    } else {
+      const envPasscode = process.env.ADMIN_PASSCODE;
+      if (envPasscode && envPasscode.trim().length > 0) {
+        if (trimmed === envPasscode.trim()) {
+          isMatch = true;
+          customActive = true;
+        }
+      } else if (trimmed === "ExplodeBD#2026" || trimmed === "explode2026@") {
+        isMatch = true;
+        customActive = false;
+      }
+    }
+
+    if (!isMatch) {
       return NextResponse.json({ success: false, message: "Incorrect passcode. Access denied." }, { status: 401 });
     }
 
-    // 2. Check Vercel ADMIN_PASSCODE environment variable if configured
-    const envPasscode = process.env.ADMIN_PASSCODE;
-    if (envPasscode && envPasscode.trim().length > 0) {
-      if (trimmed === envPasscode.trim()) {
-        return NextResponse.json({ success: true, customActive: true });
-      }
-      return NextResponse.json({ success: false, message: "Incorrect passcode. Access denied." }, { status: 401 });
-    }
+    // Generate secure session token and set HttpOnly Cookie
+    const sessionToken = generateAdminSessionToken();
+    const response = NextResponse.json({
+      success: true,
+      customActive,
+      token: sessionToken,
+    });
 
-    // 3. Fallback to initial passcode only if no custom passcode has ever been set
-    if (trimmed === "ExplodeBD#2026" || trimmed === "explode2026@") {
-      return NextResponse.json({ success: true, customActive: false });
-    }
+    response.cookies.set("explode_admin_session", sessionToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      path: "/",
+      maxAge: 60 * 60 * 24, // 24 hours
+    });
 
-    return NextResponse.json({ success: false, message: "Incorrect passcode. Access denied." }, { status: 401 });
+    return response;
   } catch (err: any) {
     return NextResponse.json({ success: false, message: err?.message || "Server error" }, { status: 500 });
   }

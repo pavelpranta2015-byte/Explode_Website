@@ -70,70 +70,91 @@ export const dbService = {
         return PRODUCTS;
       }
 
-      return data.map((p: any) => ({
-        id: p.id,
-        slug: p.slug,
-        sku: p.sku || "",
-        categorySlug: p.categories?.slug || "hijabs",
-        categoryName: {
-          en: p.categories?.name_en || "Hijabs",
-          bn: p.categories?.name_bn || "হিজাব",
-        },
-        title: { en: p.title_en, bn: p.title_bn },
-        shortDescription: {
-          en: p.short_description_en || "",
-          bn: p.short_description_bn || "",
-        },
-        fullDescription: {
-          en: p.description_en || "",
-          bn: p.description_bn || "",
-        },
-        description: {
-          en: p.description_en || p.short_description_en || "",
-          bn: p.description_bn || p.short_description_bn || "",
-        },
-        material: {
-          en: p.fabric_en || "Premium Breathable Fabric",
-          bn: p.fabric_bn || "প্রিমিয়াম আরামদায়ক কাপড়",
-        },
-        price: Number(p.base_price),
-        inStock: (p.product_variants || []).some((v: any) => v.stock_quantity > 0),
-        images: p.images || [],
-        availableColors: (p.product_variants || []).map((v: any) => ({
-          en: v.color_en,
-          bn: v.color_bn,
-          hex: v.color_hex || "#68734B",
-        })),
-        availableSizes: Array.from(
-          new Set(
-            (p.product_variants || [])
-              .map((v: any) => v.size)
-              .filter(Boolean)
-          )
-        ) as string[],
-        variants: (p.product_variants || []).map((v: any) => ({
+      // Merge DB products with any local fallback products not yet in the DB
+      // This guarantees that local products NEVER disappear even when the first DB product is added!
+      const dbSlugs = new Set(data.map((p: any) => p.slug));
+      const unmigratedLocal = PRODUCTS.filter((lp) => !dbSlugs.has(lp.slug));
+
+      const mappedDbProducts: Product[] = data.map((p: any) => {
+        const variants = (p.product_variants || []).map((v: any) => ({
           id: v.id,
           sku: v.sku || "",
-          color: { en: v.color_en, bn: v.color_bn, hex: v.color_hex || "#68734B" },
+          name: { en: `${v.size || 'Standard'} - ${v.color_en || 'Default'}`, bn: `${v.size || 'স্ট্যান্ডার্ড'} - ${v.color_bn || 'ডিফল্ট'}` },
+          colorName: { en: v.color_en || 'Default', bn: v.color_bn || 'ডিফল্ট' },
+          colorHex: v.color_hex || '#68734B',
           size: v.size || "Standard",
           price: Number(v.price),
           inStock: v.stock_quantity > 0,
-        })),
-        isFeatured: p.is_featured,
-        isNewArrival: p.is_new_arrival,
-        isBestSeller: p.is_best_seller,
-        tags: ["modest", "hijab", "bangladesh"],
-        rating: 5,
-        reviewCount: 25,
-        deliveryInfo: {
-          en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
-          bn: "ঢাকা সিটিতে: ২৪–৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩–৫ দিন (৳১৩০)",
-        },
-        returnInfo: {
-          en: "7-day hassle-free replacement for defect or color mismatch.",
-          bn: "যেকোনো সমস্যায় ৭ দিনের সহজ পরিবর্তন সুবিধা।",
-        },
-      }));
+          stockCount: v.stock_quantity,
+        }));
+
+        const activeSellingPrice = Number(p.base_price);
+        const hasVariants = variants.length > 0;
+        const inStock = hasVariants ? variants.some((v: any) => v.inStock) : true;
+
+        return {
+          id: p.id,
+          slug: p.slug,
+          sku: p.sku || "",
+          categorySlug: p.categories?.slug || "ready-hijab",
+          categoryName: {
+            en: p.categories?.name_en || "Ready Hijab",
+            bn: p.categories?.name_bn || "রেডি হিজাব",
+          },
+          title: { en: p.title_en, bn: p.title_bn },
+          shortDescription: {
+            en: p.short_description_en || "",
+            bn: p.short_description_bn || "",
+          },
+          fullDescription: {
+            en: p.description_en || "",
+            bn: p.description_bn || "",
+          },
+          description: {
+            en: p.description_en || p.short_description_en || "",
+            bn: p.description_bn || p.short_description_bn || "",
+          },
+          material: {
+            en: p.fabric_en || "Premium Breathable Fabric",
+            bn: p.fabric_bn || "প্রিমিয়াম আরামদায়ক কাপড়",
+          },
+          careInstructions: {
+            en: p.care_instructions_en || "Hand wash cold. Dry in shade.",
+            bn: p.care_instructions_bn || "ঠাণ্ডা পানিতে হাত দিয়ে ধুয়ে ছায়ায় শুকান।",
+          },
+          price: activeSellingPrice,
+          inStock,
+          images: Array.isArray(p.images) && p.images.length > 0 ? p.images : ["/images/categories/ready-to-wear.jpg"],
+          availableColors: (p.product_variants || []).map((v: any) => ({
+            name: { en: v.color_en || "Default", bn: v.color_bn || "ডিফল্ট" },
+            hex: v.color_hex || "#68734B",
+          })),
+          availableSizes: Array.from(
+            new Set(
+              (p.product_variants || [])
+                .map((v: any) => v.size)
+                .filter(Boolean)
+            )
+          ) as string[],
+          variants,
+          isFeatured: Boolean(p.is_featured),
+          isNewArrival: Boolean(p.is_new_arrival),
+          isBestSeller: Boolean(p.is_best_seller),
+          tags: ["modest", "hijab", "bangladesh"],
+          rating: 5,
+          reviewCount: 25,
+          deliveryInfo: {
+            en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+            bn: "ঢাকা সিটিতে: ২৪–৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩–৫ দিন (৳১৩০)",
+          },
+          returnInfo: {
+            en: "7-day hassle-free replacement for defect or color mismatch.",
+            bn: "যেকোনো সমস্যায় ৭ দিনের সহজ পরিবর্তন সুবিধা।",
+          },
+        };
+      });
+
+      return [...mappedDbProducts, ...unmigratedLocal];
     } catch {
       return PRODUCTS;
     }
