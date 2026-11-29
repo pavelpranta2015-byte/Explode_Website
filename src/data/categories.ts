@@ -69,11 +69,11 @@ export const CATEGORIES: Category[] = [
       bn: "হিজাব এক্সেসরিজ",
     },
     description: {
-      en: "Essential modesty accessories including comfortable inner caps, underscarves, and hijab essentials.",
-      bn: "হিজাবের সাথে ব্যবহারের জন্য আরামদায়ক ইনার ক্যাপ, আন্ডারস্কার্ফ ও প্রয়োজনীয় এক্সেসরিজ।",
+      en: "Essential modesty accessories including Snow Inner Caps, Mosscrepe Ruffle Hand Socks, Magnetic Clips, Hijab Clips, and Pin Boxes.",
+      bn: "হিজাবের সাথে ব্যবহারের জন্য আরামদায়ক স্নো ইনার ক্যাপ, মসক্রেপ রাফেল হ্যান্ড সকস, ম্যাগনেটিক ক্লিপ, হিজাব ক্লিপ ও পিন বক্স।",
     },
     image: "/images/categories/accessories.jpg",
     featured: true,
-    itemCount: 1,
+    itemCount: 5,
   },
 ];
