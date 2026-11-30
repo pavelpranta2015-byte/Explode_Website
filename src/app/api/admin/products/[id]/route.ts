@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function PUT(
   req: NextRequest,
@@ -139,10 +139,9 @@ export async function PUT(
       }
     }
 
-    revalidatePath("/[locale]", "page");
-    revalidatePath("/[locale]/shop", "page");
-    revalidatePath("/[locale]/category/[slug]", "page");
-    revalidatePath("/[locale]/product/[slug]", "page");
+    revalidateTag("products", "max");
+    revalidatePath("/", "layout");
+    revalidatePath("/[locale]", "layout");
 
     return NextResponse.json({ success: true, product: updatedProduct });
   } catch (err: any) {
@@ -197,10 +196,9 @@ export async function DELETE(
       return NextResponse.json({ success: false, message: pErr.message }, { status: 500 });
     }
 
-    revalidatePath("/[locale]", "page");
-    revalidatePath("/[locale]/shop", "page");
-    revalidatePath("/[locale]/category/[slug]", "page");
-    revalidatePath("/[locale]/product/[slug]", "page");
+    revalidateTag("products", "max");
+    revalidatePath("/", "layout");
+    revalidatePath("/[locale]", "layout");
 
     return NextResponse.json({ success: true });
   } catch (err: any) {

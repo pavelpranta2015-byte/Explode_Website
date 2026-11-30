@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Locale } from "@/types";
 import { getTranslations, isValidLocale } from "@/lib/i18n";
-import { orderService } from "@/services/api";
+import { orderService } from "@/services/orderService";
 import {
   Search,
   AlertCircle,

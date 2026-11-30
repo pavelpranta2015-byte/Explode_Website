@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function GET(req: NextRequest) {
   try {
@@ -55,8 +55,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: error.message }, { status: 500 });
     }
 
-    revalidatePath("/[locale]", "page");
-    revalidatePath("/[locale]/shop", "page");
+    revalidateTag("categories", "max");
+    revalidatePath("/", "layout");
+    revalidatePath("/[locale]", "layout");
 
     return NextResponse.json({ success: true, category: data });
   } catch (err: any) {
@@ -99,8 +100,9 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ success: false, message: error.message }, { status: 500 });
     }
 
-    revalidatePath("/[locale]", "page");
-    revalidatePath("/[locale]/shop", "page");
+    revalidateTag("categories", "max");
+    revalidatePath("/", "layout");
+    revalidatePath("/[locale]", "layout");
     revalidatePath("/[locale]/category/[slug]", "page");
 
     return NextResponse.json({ success: true, category: data });
@@ -151,8 +153,9 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ success: false, message: deleteError.message }, { status: 500 });
     }
 
-    revalidatePath("/[locale]", "page");
-    revalidatePath("/[locale]/shop", "page");
+    revalidateTag("categories", "max");
+    revalidatePath("/", "layout");
+    revalidatePath("/[locale]", "layout");
     revalidatePath("/[locale]/category/[slug]", "page");
 
     return NextResponse.json({ success: true, message: "Category deleted successfully" });

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function POST(req: NextRequest) {
   const isAdmin = await authenticateAdminRequest(req);
@@ -44,8 +44,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    revalidatePath("/[locale]", "page");
-    revalidatePath("/[locale]/shop", "page");
+    revalidateTag("products", "max");
+    revalidatePath("/", "layout");
+    revalidatePath("/[locale]", "layout");
 
     return NextResponse.json({ success: true });
   } catch (err: any) {

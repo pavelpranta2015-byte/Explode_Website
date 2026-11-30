@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Locale } from "@/types";
 import { getTranslations, formatPrice } from "@/lib/i18n";
 import { useCartStore } from "@/store/useCartStore";
-import { couponService } from "@/services/api";
+import { couponService } from "@/services/couponService";
 import {
   ShoppingBag,
   Trash2,

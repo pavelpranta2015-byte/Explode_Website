@@ -9,9 +9,10 @@ import { ShopContainer } from "@/components/shop/ShopContainer";
 import { ChevronRight, Home } from "lucide-react";
 
 export async function generateStaticParams() {
+  const categories = await categoryService.getAllCategories();
   const params: { locale: string; slug: string }[] = [];
   for (const locale of LOCALES) {
-    for (const cat of CATEGORIES) {
+    for (const cat of categories) {
       params.push({ locale, slug: cat.slug });
     }
   }

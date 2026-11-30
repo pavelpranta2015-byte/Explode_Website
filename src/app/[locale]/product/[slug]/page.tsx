@@ -10,9 +10,10 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { ChevronRight, Home, ShieldCheck, Sparkles } from "lucide-react";
 
 export async function generateStaticParams() {
+  const products = await productService.getAllProducts();
   const params: { locale: string; slug: string }[] = [];
   for (const locale of LOCALES) {
-    for (const prod of PRODUCTS) {
+    for (const prod of products) {
       params.push({ locale, slug: prod.slug });
     }
   }
