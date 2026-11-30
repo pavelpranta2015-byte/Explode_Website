@@ -435,32 +435,34 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
           onClick={() => setPreviewImage(null)}
         >
+          {/* Compact Popup Card (Half Size) */}
           <div
-            className="relative max-w-lg w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#D7C5A5]"
+            className="relative max-w-xs sm:max-w-sm w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#D7C5A5]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-[#D7C5A5]/40 bg-[#FAF7F2]">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#465137]">
-                  {previewTitle || product.title[locale]}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewImage(null)}
-                className="p-1.5 rounded-full hover:bg-black/5 text-[#292B26] transition-colors"
-                title="Close"
-              >
-                <X className="w-5 h-5" />
-              </button>
+            {/* Prominent Cross Button on Top-Right Corner */}
+            <button
+              type="button"
+              onClick={() => setPreviewImage(null)}
+              className="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center backdrop-blur-sm transition-transform active:scale-95 shadow-md cursor-pointer"
+              title={locale === "bn" ? "বন্ধ করুন" : "Close"}
+              aria-label="Close Preview"
+            >
+              <X className="w-4 h-4 stroke-[2.5]" />
+            </button>
+
+            {/* Header info badge */}
+            <div className="px-3.5 py-2.5 bg-[#FAF7F2] border-b border-[#D7C5A5]/40 pr-12">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#465137] line-clamp-1">
+                {previewTitle || product.title[locale]}
+              </span>
             </div>
 
-            {/* Photo */}
-            <div className="relative aspect-4/5 w-full bg-[#FAF7F2]">
+            {/* Photo Container */}
+            <div className="relative aspect-square w-full bg-[#FAF7F2]">
               <Image
                 src={previewImage}
                 alt={previewTitle || product.title[locale]}
@@ -470,23 +472,23 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
               />
             </div>
 
-            {/* Footer with Select & Order CTA */}
-            <div className="p-4 bg-white border-t border-[#D7C5A5]/40 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="flex flex-col">
-                <span className="font-bold text-[#465137] text-sm">
+            {/* Compact Footer with Pick & Close */}
+            <div className="p-3 bg-white border-t border-[#D7C5A5]/30 flex items-center justify-between gap-2">
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-[#465137] text-xs">
                   {formatPrice(currentPrice, locale)}
                 </span>
-                <span className="text-[11px] text-[#77786F]">
+                <span className="text-[10px] text-[#77786F] truncate">
                   {selectedVariant.name[locale]}
                 </span>
               </div>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => setPreviewImage(null)}
-                  className="flex-1 sm:flex-none px-4 py-2 border border-[#D7C5A5] rounded-full text-xs font-semibold text-[#465137] hover:bg-[#FAF7F2] transition-colors"
+                  className="px-2.5 py-1.5 border border-[#D7C5A5] rounded-full text-[11px] font-medium text-[#465137] hover:bg-[#FAF7F2] transition-colors"
                 >
-                  {locale === "bn" ? "বন্ধ করুন" : "Close"}
+                  {locale === "bn" ? "অন্য দেখুন" : "Browse More"}
                 </button>
                 <button
                   type="button"
@@ -494,10 +496,10 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                     setPreviewImage(null);
                     handleAddToCart();
                   }}
-                  className="flex-1 sm:flex-none px-5 py-2 bg-[#465137] hover:bg-[#68734B] text-white rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                  className="px-3 py-1.5 bg-[#465137] hover:bg-[#68734B] text-white rounded-full text-[11px] font-semibold flex items-center gap-1 shadow-xs transition-colors cursor-pointer"
                 >
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                  <span>{locale === "bn" ? "এই কালারটি কার্টে যোগ করুন" : "Pick & Add to Cart"}</span>
+                  <ShoppingBag className="w-3 h-3" />
+                  <span>{locale === "bn" ? "অর্ডার করুন" : "Add to Cart"}</span>
                 </button>
               </div>
             </div>
