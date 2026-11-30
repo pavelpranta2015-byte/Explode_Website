@@ -188,12 +188,38 @@ export async function DELETE(
       }
     }
 
+    // Fetch slug before deleting to clean any legacy file references
+    const { data: delProd } = await supabase
+      .from("products")
+      .select("slug")
+      .eq("id", id)
+      .maybeSingle();
+
     // Safe to delete variants first then product
     await supabase.from("product_variants").delete().eq("product_id", id);
     const { error: pErr } = await supabase.from("products").delete().eq("id", id);
 
     if (pErr) {
       return NextResponse.json({ success: false, message: pErr.message }, { status: 500 });
+    }
+
+    // Clean legacy local file if present so it never resurfaces
+    try {
+      if (delProd?.slug) {
+        const fs = await import("fs");
+        const path = await import("path");
+        const pPath = path.join(process.cwd(), "src/data/products.ts");
+        if (fs.existsSync(pPath)) {
+          const pCode = fs.readFileSync(pPath, "utf8");
+          const parts = pCode.split("{\n    id:");
+          const filtered = parts.filter((pt) => !pt.includes(`slug: "${delProd.slug}"`));
+          if (filtered.length !== parts.length) {
+            fs.writeFileSync(pPath, filtered.join("{\n    id:"));
+          }
+        }
+      }
+    } catch {
+      // Non-critical file cleanup error
     }
 
     revalidateTag("products", "max");
