@@ -121,17 +121,23 @@ export async function POST(req: NextRequest) {
 
     // 2. Insert variants
     if (Array.isArray(variants) && variants.length > 0) {
-      const variantRows = variants.map((v: any) => ({
-        product_id: product.id,
-        sku: v.sku ? v.sku.trim() : null,
-        color_en: v.color_en || "Default",
-        color_bn: v.color_bn || "ডিফল্ট",
-        color_hex: v.color_hex || "#292B26",
-        size: v.size || "Standard",
-        price: Number(v.price) || Number(base_price),
-        stock_quantity: Number(v.stock_quantity) || 0,
-        is_active: v.is_active ?? true,
-      }));
+      const variantRows = variants.map((v: any) => {
+        let colorBnVal = v.color_bn || "ডিফল্ট";
+        if (v.image) {
+          colorBnVal = `${colorBnVal.split("||")[0].trim()}||${v.image.trim()}`;
+        }
+        return {
+          product_id: product.id,
+          sku: v.sku ? v.sku.trim() : null,
+          color_en: v.color_en || "Default",
+          color_bn: colorBnVal,
+          color_hex: v.color_hex || "#292B26",
+          size: v.size || "Standard",
+          price: Number(v.price) || Number(base_price),
+          stock_quantity: Number(v.stock_quantity) || 0,
+          is_active: v.is_active ?? true,
+        };
+      });
 
       const { error: vErr } = await supabase.from("product_variants").insert(variantRows);
       if (vErr) {

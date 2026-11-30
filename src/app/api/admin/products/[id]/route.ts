@@ -108,13 +108,18 @@ export async function PUT(
 
       // Upsert incoming variants
       for (const v of variants) {
+        let colorBnVal = v.color_bn || "ডিফল্ট";
+        if (v.image) {
+          colorBnVal = `${colorBnVal.split("||")[0].trim()}||${v.image.trim()}`;
+        }
+
         if (v.id && existingIds.has(v.id)) {
           await supabase
             .from("product_variants")
             .update({
               sku: v.sku ? v.sku.trim() : null,
               color_en: v.color_en || "Default",
-              color_bn: v.color_bn || "ডিফল্ট",
+              color_bn: colorBnVal,
               color_hex: v.color_hex || "#292B26",
               size: v.size || "Standard",
               price: Number(v.price) || Number(updatedProduct.base_price),
@@ -128,7 +133,7 @@ export async function PUT(
             product_id: id,
             sku: v.sku ? v.sku.trim() : null,
             color_en: v.color_en || "Default",
-            color_bn: v.color_bn || "ডিফল্ট",
+            color_bn: colorBnVal,
             color_hex: v.color_hex || "#292B26",
             size: v.size || "Standard",
             price: Number(v.price) || Number(updatedProduct.base_price),

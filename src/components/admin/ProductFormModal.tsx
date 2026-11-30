@@ -14,6 +14,7 @@ interface VariantForm {
   price: number;
   stock_quantity: number;
   is_active: boolean;
+  image?: string;
 }
 
 interface ProductFormModalProps {
@@ -75,17 +76,27 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   // Variants state
   const [variants, setVariants] = useState<VariantForm[]>(() => {
     if (product?.product_variants && product.product_variants.length > 0) {
-      return product.product_variants.map((v: any) => ({
-        id: v.id,
-        sku: v.sku || "",
-        color_en: v.color_en || "Default",
-        color_bn: v.color_bn || "ডিফল্ট",
-        color_hex: v.color_hex || "#292B26",
-        size: v.size || "Standard",
-        price: Number(v.price) || 0,
-        stock_quantity: Number(v.stock_quantity) || 0,
-        is_active: v.is_active ?? true,
-      }));
+      return product.product_variants.map((v: any) => {
+        let vImg = v.image || "";
+        let colorBn = v.color_bn || "ডিফল্ট";
+        if (!vImg && colorBn.includes("||")) {
+          const parts = colorBn.split("||");
+          colorBn = parts[0];
+          vImg = parts[1] || "";
+        }
+        return {
+          id: v.id,
+          sku: v.sku || "",
+          color_en: v.color_en || "Default",
+          color_bn: colorBn,
+          color_hex: v.color_hex || "#292B26",
+          size: v.size || "Standard",
+          price: Number(v.price) || 0,
+          stock_quantity: Number(v.stock_quantity) || 0,
+          is_active: v.is_active ?? true,
+          image: vImg || undefined,
+        };
+      });
     }
     return [
       {
@@ -97,6 +108,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         price: product?.base_price || product?.price || 0,
         stock_quantity: 15,
         is_active: true,
+        image: product?.images?.[0] || undefined,
       },
     ];
   });
@@ -550,84 +562,141 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               </div>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {variants.map((v, vIdx) => (
                 <div
                   key={vIdx}
-                  className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-center bg-white p-3 rounded-xl border border-[#D7C5A5]/40"
+                  className="bg-white p-3.5 rounded-xl border border-[#D7C5A5]/40 space-y-3"
                 >
-                  <div className="col-span-1">
-                    <label className="block text-[10px] font-bold text-[#77786F] uppercase">Color</label>
-                    <input
-                      type="text"
-                      value={v.color_en}
-                      onChange={(e) => updateVariant(vIdx, "color_en", e.target.value)}
-                      placeholder="e.g. Olive Green"
-                      className="w-full text-xs px-2 py-1.5 rounded-lg border border-[#D7C5A5]"
-                    />
-                  </div>
-
-                  <div className="col-span-1">
-                    <label className="block text-[10px] font-bold text-[#77786F] uppercase">Size</label>
-                    <input
-                      type="text"
-                      value={v.size}
-                      onChange={(e) => updateVariant(vIdx, "size", e.target.value)}
-                      placeholder="e.g. Free Size, L, XL"
-                      className="w-full text-xs px-2 py-1.5 rounded-lg border border-[#D7C5A5]"
-                    />
-                  </div>
-
-                  <div className="col-span-1">
-                    <label className="block text-[10px] font-bold text-[#77786F] uppercase">Price (BDT)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      value={v.price}
-                      onChange={(e) => updateVariant(vIdx, "price", Number(e.target.value))}
-                      className="w-full text-xs font-bold px-2 py-1.5 rounded-lg border border-[#D7C5A5]"
-                    />
-                  </div>
-
-                  <div className="col-span-1">
-                    <label className="block text-[10px] font-bold text-[#77786F] uppercase">Stock Qty</label>
-                    <input
-                      type="number"
-                      min="0"
-                      value={v.stock_quantity}
-                      onChange={(e) => updateVariant(vIdx, "stock_quantity", Number(e.target.value))}
-                      className="w-full text-xs font-bold px-2 py-1.5 rounded-lg border border-[#D7C5A5]"
-                    />
-                  </div>
-
-                  <div className="col-span-1">
-                    <label className="block text-[10px] font-bold text-[#77786F] uppercase">Color Hex</label>
-                    <div className="flex items-center gap-1.5">
-                      <input
-                        type="color"
-                        value={v.color_hex}
-                        onChange={(e) => updateVariant(vIdx, "color_hex", e.target.value)}
-                        className="w-7 h-7 rounded border border-gray-300 cursor-pointer p-0.5"
-                      />
+                  <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-center">
+                    <div className="col-span-1">
+                      <label className="block text-[10px] font-bold text-[#77786F] uppercase">Color</label>
                       <input
                         type="text"
-                        value={v.color_hex}
-                        onChange={(e) => updateVariant(vIdx, "color_hex", e.target.value)}
-                        className="w-16 font-mono text-[11px] px-1.5 py-1 rounded border border-[#D7C5A5]"
+                        value={v.color_en}
+                        onChange={(e) => updateVariant(vIdx, "color_en", e.target.value)}
+                        placeholder="e.g. Olive Green"
+                        className="w-full text-xs px-2 py-1.5 rounded-lg border border-[#D7C5A5]"
                       />
+                    </div>
+
+                    <div className="col-span-1">
+                      <label className="block text-[10px] font-bold text-[#77786F] uppercase">Size</label>
+                      <input
+                        type="text"
+                        value={v.size}
+                        onChange={(e) => updateVariant(vIdx, "size", e.target.value)}
+                        placeholder="e.g. Free Size, L, XL"
+                        className="w-full text-xs px-2 py-1.5 rounded-lg border border-[#D7C5A5]"
+                      />
+                    </div>
+
+                    <div className="col-span-1">
+                      <label className="block text-[10px] font-bold text-[#77786F] uppercase">Price (BDT)</label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={v.price}
+                        onChange={(e) => updateVariant(vIdx, "price", Number(e.target.value))}
+                        className="w-full text-xs font-bold px-2 py-1.5 rounded-lg border border-[#D7C5A5]"
+                      />
+                    </div>
+
+                    <div className="col-span-1">
+                      <label className="block text-[10px] font-bold text-[#77786F] uppercase">Stock Qty</label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={v.stock_quantity}
+                        onChange={(e) => updateVariant(vIdx, "stock_quantity", Number(e.target.value))}
+                        className="w-full text-xs font-bold px-2 py-1.5 rounded-lg border border-[#D7C5A5]"
+                      />
+                    </div>
+
+                    <div className="col-span-1">
+                      <label className="block text-[10px] font-bold text-[#77786F] uppercase">Color Hex</label>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="color"
+                          value={v.color_hex}
+                          onChange={(e) => updateVariant(vIdx, "color_hex", e.target.value)}
+                          className="w-7 h-7 rounded border border-gray-300 cursor-pointer p-0.5"
+                        />
+                        <input
+                          type="text"
+                          value={v.color_hex}
+                          onChange={(e) => updateVariant(vIdx, "color_hex", e.target.value)}
+                          className="w-16 font-mono text-[11px] px-1.5 py-1 rounded border border-[#D7C5A5]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="col-span-1 flex items-center justify-end">
+                      <button
+                        type="button"
+                        onClick={() => removeVariant(vIdx)}
+                        disabled={variants.length <= 1}
+                        className="p-1.5 text-gray-400 hover:text-red-600 disabled:opacity-20"
+                        title="Remove variant"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
 
-                  <div className="col-span-1 flex items-center justify-end">
-                    <button
-                      type="button"
-                      onClick={() => removeVariant(vIdx)}
-                      disabled={variants.length <= 1}
-                      className="p-1.5 text-gray-400 hover:text-red-600 disabled:opacity-20"
-                      title="Remove variant"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                  {/* Variant Specific Photo Selection */}
+                  <div className="pt-2 border-t border-[#D7C5A5]/20 flex flex-wrap items-center gap-3">
+                    <span className="text-[10px] font-bold uppercase text-[#77786F]">
+                      Color Photo:
+                    </span>
+                    {v.image ? (
+                      <div className="flex items-center gap-2">
+                        <div className="relative w-9 h-9 rounded-md overflow-hidden border border-[#D7C5A5] bg-[#FAF7F2] shrink-0">
+                          <Image
+                            src={v.image}
+                            alt={v.color_en}
+                            fill
+                            className="object-cover"
+                            unoptimized
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => updateVariant(vIdx, "image", "")}
+                          className="text-[11px] text-red-600 hover:underline"
+                        >
+                          Clear
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="text-[11px] text-gray-400 italic">No specific photo assigned</span>
+                    )}
+
+                    {/* Quick-pick from already uploaded product images */}
+                    {images.length > 0 && (
+                      <div className="flex items-center gap-1.5 overflow-x-auto py-1">
+                        <span className="text-[10px] text-[#77786F]">Select from images:</span>
+                        {images.map((img, imgIdx) => (
+                          <button
+                            key={imgIdx}
+                            type="button"
+                            onClick={() => updateVariant(vIdx, "image", img)}
+                            className={`relative w-7 h-7 rounded border transition-all shrink-0 overflow-hidden ${
+                              v.image === img ? "ring-2 ring-[#465137] border-transparent" : "border-[#D7C5A5]/60 hover:opacity-80"
+                            }`}
+                            title={`Assign Image #${imgIdx + 1} to this color`}
+                          >
+                            <Image
+                              src={img}
+                              alt={`Select ${imgIdx + 1}`}
+                              fill
+                              className="object-cover"
+                              unoptimized
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}

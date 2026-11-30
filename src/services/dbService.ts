@@ -82,20 +82,44 @@ export async function getLiveProducts(): Promise<Product[]> {
     }
 
     const mappedDbProducts: Product[] = (data as any[]).map((p: any) => {
-      const variants = (p.product_variants || []).map((v: any) => ({
-        id: v.id,
-        sku: v.sku || "",
-        name: {
-          en: `${v.size || "Standard"} - ${v.color_en || "Default"}`,
-          bn: `${v.size || "স্ট্যান্ডার্ড"} - ${v.color_bn || "ডিফল্ট"}`,
-        },
-        colorName: { en: v.color_en || "Default", bn: v.color_bn || "ডিফল্ট" },
-        colorHex: v.color_hex || "#68734B",
-        size: v.size || "Standard",
-        price: Number(v.price),
-        inStock: v.stock_quantity > 0,
-        stockCount: v.stock_quantity,
-      }));
+      const rawImages: string[] = Array.isArray(p.images) && p.images.length > 0
+        ? p.images
+        : ["/images/categories/ready-to-wear.jpg"];
+
+      const variants = (p.product_variants || []).map((v: any) => {
+        // Extract variant image if encoded in color_bn or sku
+        let variantImg: string | undefined = undefined;
+        let cleanColorBn = v.color_bn || "ডিফল্ট";
+        if (typeof cleanColorBn === "string" && cleanColorBn.includes("||")) {
+          const parts = cleanColorBn.split("||");
+          cleanColorBn = parts[0].trim();
+          variantImg = parts[1].trim();
+        } else if (typeof v.sku === "string" && v.sku.includes("#img:")) {
+          const parts = v.sku.split("#img:");
+          variantImg = parts[1].trim();
+        }
+
+        // If variant image exists and not yet in rawImages, add it so carousel can show it
+        if (variantImg && !rawImages.includes(variantImg)) {
+          rawImages.push(variantImg);
+        }
+
+        return {
+          id: v.id,
+          sku: (v.sku || "").split("#img:")[0],
+          name: {
+            en: `${v.size || "Standard"} - ${v.color_en || "Default"}`,
+            bn: `${v.size || "স্ট্যান্ডার্ড"} - ${cleanColorBn || "ডিফল্ট"}`,
+          },
+          colorName: { en: v.color_en || "Default", bn: cleanColorBn || "ডিফল্ট" },
+          colorHex: v.color_hex || "#68734B",
+          size: v.size || "Standard",
+          price: Number(v.price),
+          inStock: v.stock_quantity > 0,
+          stockCount: v.stock_quantity,
+          image: variantImg,
+        };
+      });
 
       const activeSellingPrice = Number(p.base_price);
       const hasVariants = variants.length > 0;
@@ -133,10 +157,7 @@ export async function getLiveProducts(): Promise<Product[]> {
         },
         price: activeSellingPrice,
         inStock,
-        images:
-          Array.isArray(p.images) && p.images.length > 0
-            ? p.images
-            : ["/images/categories/ready-to-wear.jpg"],
+        images: rawImages,
         availableColors: (p.product_variants || []).map((v: any) => ({
           name: { en: v.color_en || "Default", bn: v.color_bn || "ডিফল্ট" },
           hex: v.color_hex || "#68734B",
