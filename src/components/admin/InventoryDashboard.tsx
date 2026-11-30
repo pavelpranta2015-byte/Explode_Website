@@ -215,7 +215,7 @@ export const InventoryDashboard: React.FC<InventoryDashboardProps> = ({
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-bold">
                           <XCircle className="w-3 h-3" /> Out of Stock
                         </span>
-                      ) : activeStock <= 5 ? (
+                      ) : activeStock <= 3 ? (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
                           <AlertTriangle className="w-3 h-3" /> Low ({activeStock})
                         </span>

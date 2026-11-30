@@ -77,7 +77,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
       totalStock += stockSum;
 
       if (stockSum === 0) outOfStock++;
-      else if (stockSum <= 5) lowStock++;
+      else if (stockSum <= 3) lowStock++;
     });
 
     return {
@@ -122,7 +122,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
     if (stockFilter === "low") {
       list = list.filter((p) => {
         const s = (p.product_variants || []).reduce((acc: number, v: any) => acc + (Number(v.stock_quantity) || 0), 0);
-        return s > 0 && s <= 5;
+        return s > 0 && s <= 3;
       });
     } else if (stockFilter === "out") {
       list = list.filter((p) => {
@@ -303,7 +303,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-[#D7C5A5]/40 shadow-xs">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-amber-600">Low Stock (≤5)</p>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-amber-600">Low Stock (≤3)</p>
           <p className="text-2xl font-bold font-serif-heading text-amber-700 mt-1">{metrics.lowStock}</p>
         </div>
 
@@ -396,7 +396,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
             className="text-xs px-2.5 py-1.5 rounded-lg border border-[#D7C5A5] bg-white font-medium"
           >
             <option value="all">All Stock Levels</option>
-            <option value="low">Low Stock (≤5)</option>
+            <option value="low">Low Stock (≤3)</option>
             <option value="out">Out of Stock (0)</option>
           </select>
 
@@ -523,7 +523,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
                             className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                               totalStock === 0
                                 ? "bg-red-100 text-red-700"
-                                : totalStock <= 5
+                                : totalStock <= 3
                                 ? "bg-amber-100 text-amber-800"
                                 : "bg-emerald-100 text-emerald-800"
                             }`}

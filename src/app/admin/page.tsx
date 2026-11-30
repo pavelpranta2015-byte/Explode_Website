@@ -25,6 +25,7 @@ import {
 import { ProductManagement } from "@/components/admin/ProductManagement";
 import { CategoryManagement } from "@/components/admin/CategoryManagement";
 import { InventoryDashboard } from "@/components/admin/InventoryDashboard";
+import { ManualOrderModal } from "@/components/admin/ManualOrderModal";
 
 export default function AdminDashboardPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -52,6 +53,7 @@ export default function AdminDashboardPage() {
   // Orders Search & Filter
   const [orderSearchTerm, setOrderSearchTerm] = useState("");
   const [orderStatusFilter, setOrderStatusFilter] = useState("all");
+  const [showManualOrderModal, setShowManualOrderModal] = useState(false);
 
   const fetchLiveOrders = useCallback(async () => {
     setIsRefreshing(true);
@@ -440,7 +442,19 @@ export default function AdminDashboardPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (products.length === 0) fetchProductsAndCategories();
+                      setShowManualOrderModal(true);
+                    }}
+                    className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#465137] hover:bg-[#68734B] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <span>+ Create Manual Order</span>
+                  </button>
+
                   <div className="relative">
                     <Search className="w-4 h-4 text-[#77786F] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
@@ -678,6 +692,17 @@ export default function AdminDashboardPage() {
             </form>
           </div>
         </div>
+      )}
+
+      {/* Manual Order Creation Modal */}
+      {showManualOrderModal && (
+        <ManualOrderModal
+          products={products}
+          onClose={() => setShowManualOrderModal(false)}
+          onOrderCreated={() => {
+            fetchLiveOrders();
+          }}
+        />
       )}
     </div>
   );
