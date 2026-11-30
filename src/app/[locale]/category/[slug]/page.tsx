@@ -117,15 +117,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </div>
 
       {/* Header */}
-      <div className="bg-[#FAF7F2] py-8 md:py-12 border-b border-[#D7C5A5]/30 text-center">
-        <div className="max-w-3xl mx-auto px-4 space-y-2">
-          <span className="text-xs uppercase tracking-widest text-[#68734B] font-bold">
+      <div className="bg-[#FAF7F2] py-6 md:py-10 border-b border-[#D7C5A5]/30 text-center">
+        <div className="max-w-3xl mx-auto px-4 space-y-1.5">
+          <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#68734B] font-bold">
             {locale === "bn" ? "ক্যাটাগরি কালেকশন" : "Category Collection"}
           </span>
-          <h1 className="font-serif-heading text-3xl sm:text-4xl font-bold text-[#292B26]">
+          <h1 className="font-serif-heading text-2xl sm:text-4xl font-bold text-[#292B26] break-words">
             {category.name[locale]}
           </h1>
-          <p className="text-sm text-[#77786F]">
+          <p className="text-xs sm:text-sm text-[#77786F] max-w-xl mx-auto leading-relaxed">
             {category.description[locale]}
           </p>
         </div>

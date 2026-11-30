@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import React, { useState, useMemo, useEffect } from "react";
 import { Product, Category, Locale } from "@/types";
 import { ProductCard } from "@/components/products/ProductCard";
 import { getTranslations, formatPrice } from "@/lib/i18n";
@@ -21,23 +20,33 @@ interface ShopContainerProps {
   initialCategorySlug?: string;
 }
 
-function ShopContainerContent({
+export const ShopContainer: React.FC<ShopContainerProps> = ({
   initialProducts,
   categories,
   locale,
   initialCategorySlug,
-}: ShopContainerProps) {
+}) => {
   const t = getTranslations(locale);
-  const searchParams = useSearchParams();
-  const urlSearch = searchParams.get("search") || "";
-  const urlCategory = searchParams.get("category") || initialCategorySlug || "all";
 
-  const [searchQuery, setSearchQuery] = useState(urlSearch);
-  const [selectedCategory, setSelectedCategory] = useState<string>(urlCategory);
+  // Read search & category without blocking Suspense in embedded webviews/iOS
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategorySlug || "all");
   const [selectedSize, setSelectedSize] = useState<string>("all");
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<string>("featured");
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
+
+  // Sync from URL safely on client mount without triggering SSR Suspense bailout
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("search");
+      const cat = params.get("category");
+      if (q) setSearchQuery(q);
+      if (cat) setSelectedCategory(cat);
+      else if (initialCategorySlug) setSelectedCategory(initialCategorySlug);
+    }
+  }, [initialCategorySlug]);
 
   // Available size options
   const allSizes = useMemo(() => {
@@ -449,19 +458,5 @@ function ShopContainerContent({
         </div>
       )}
     </div>
-  );
-}
-
-export const ShopContainer: React.FC<ShopContainerProps> = (props) => {
-  return (
-    <Suspense
-      fallback={
-        <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm text-[#77786F]">
-          Loading modest collection...
-        </div>
-      }
-    >
-      <ShopContainerContent {...props} />
-    </Suspense>
   );
 };

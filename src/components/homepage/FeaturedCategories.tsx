@@ -40,9 +40,9 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
             <Link
               key={category.id}
               href={`/${locale}/category/${category.slug}`}
-              className="group flex flex-col items-center text-center transition-all duration-300"
+              className="group flex flex-col items-center text-center transition-all duration-300 cursor-pointer active:opacity-75 -webkit-tap-highlight-transparent"
             >
-              <div className="relative aspect-4/5 w-full bg-[#FAF7F2] rounded-2xl overflow-hidden border border-[#D7C5A5]/40 group-hover:border-[#68734B] shadow-2xs group-hover:shadow-md transition-all">
+              <div className="relative aspect-4/5 w-full bg-[#FAF7F2] rounded-2xl overflow-hidden border border-[#D7C5A5]/40 group-hover:border-[#68734B] shadow-2xs group-hover:shadow-md transition-all pointer-events-none">
                 <Image
                   src={category.image}
                   alt={category.name[locale]}
@@ -52,7 +52,7 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="mt-2.5 space-y-0.5">
+              <div className="mt-2.5 space-y-0.5 pointer-events-none">
                 <h3 className="font-serif-heading text-sm sm:text-base font-bold text-[#292B26] group-hover:text-[#68734B] transition-colors">
                   {category.name[locale]}
                 </h3>
