@@ -68,7 +68,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
             <p>
               {locale === "bn"
                 ? "আমাদের প্রতিটি কালেকশন তৈরির পেছনে থাকে দীর্ঘ গবেষণা ও ফেব্রিক টেস্ট। বাংলাদেশের আর্দ্র আবহাওয়াকে মাথায় রেখে আমরা নিয়ে এসেছি পিন-মুক্ত রিবড কটন জার্সি রেডি হিজাব, অস্বচ্ছ কোরিয়ান মসক্রিপ এবং সম্পূর্ণ শালীন সালাত স্যুট ও খিমার সেট।"
-                : "Every piece in our catalogue begins with exhaustive fabric research. Engineered for Bangladesh's tropical humidity, our collections feature snag-free ribbed jersey slip-on hijabs, opaque mosscrepe draperies, and lightweight prayer telekungs."}
+                : "Every piece in our catalogue begins with exhaustive fabric research. Engineered for Bangladesh's tropical humidity, our collections feature snag-free ribbed jersey slip-on hijabs, opaque mosscrepe draperies, and lightweight prayer suits."}
             </p>
           </div>
 

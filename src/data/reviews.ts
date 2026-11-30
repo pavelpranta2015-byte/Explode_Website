@@ -21,10 +21,10 @@ export const REVIEWS: Review[] = [
     location: "Uttara, Dhaka",
     rating: 5,
     comment: {
-      en: "I bought the Salat Suit (Telekung) and the Mosscrepe Hijab. The fabric of the salat suit is so soft and cooling. Full coverage during prayer, totally satisfied!",
+      en: "I bought the Salat Suit and the Mosscrepe Hijab. The fabric of the salat suit is so soft and cooling. Full coverage during prayer, totally satisfied!",
       bn: "সালাত স্যুট ও মসক্রিপ হিজাব দুটিই নিয়েছিলাম। নামাজের সময় সম্পূর্ণ কভারেজ থাকে আর কাপড়টা ভীষণ ঠাণ্ডা। ধন্যবাদ এক্সপ্লোড বিডি-কে এত সুন্দর প্রোডাক্ট দেওয়ার জন্য।",
     },
-    productTitle: "Premium Modest Salat Suit (Telekung)",
+    productTitle: "Premium Modest Salat Suit",
     date: "28 Sep 2026",
     verifiedBuyer: true,
     image: "/images/reviews/review-2.jpg",

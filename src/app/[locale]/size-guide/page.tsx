@@ -113,7 +113,7 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D7C5A5]/40 shadow-xs space-y-4">
           <div className="flex items-center gap-2 text-[#465137]">
             <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">
-              {locale === "bn" ? "২. সালাত স্যুট ও খিমার সেট" : "2. Salat Suits (Telekung) and Khimar Sets"}
+              {locale === "bn" ? "২. সালাত স্যুট ও খিমার সেট" : "2. Salat Suits and Khimar Sets"}
             </h2>
           </div>
 
@@ -129,7 +129,7 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
               </thead>
               <tbody className="divide-y divide-[#D7C5A5]/20">
                 <tr>
-                  <td className="py-3 px-4 font-bold text-[#292B26]">Salat Suit (Telekung)</td>
+                  <td className="py-3 px-4 font-bold text-[#292B26]">Salat Suit</td>
                   <td className="py-3 px-4 text-[#77786F]">50–52 Inches</td>
                   <td className="py-3 px-4 text-[#77786F]">48–50 Inches (Elastic waist)</td>
                   <td className="py-3 px-4 text-[#465137]">Fits height 5&apos;0&quot; to 5&apos;7&quot; effortlessly</td>

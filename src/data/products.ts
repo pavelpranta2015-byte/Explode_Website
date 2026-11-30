@@ -253,8 +253,8 @@ export const PRODUCTS: Product[] = [
     id: "prod-salat-suit-telekung",
     slug: "premium-modest-salat-suit-telekung",
     title: {
-      en: "Premium Modest Salat Suit (Telekung)",
-      bn: "প্রিমিয়াম মডেস্টি সালাত স্যুট (টেলিকুং)",
+      en: "Premium Modest Salat Suit",
+      bn: "প্রিমিয়াম মডেস্টি সালাত স্যুট",
     },
     shortDescription: {
       en: "Two-piece full coverage prayer dress crafted from cooling breathable fabric with lace detailing.",
@@ -944,7 +944,7 @@ export const PRODUCTS: Product[] = [
       bn: "ডিলাক্স এমব্রয়ডারি সালাত স্যুট",
     },
     shortDescription: {
-      en: "Luxury prayer telekung with detailed lace embroidery along the hem and sleeves.",
+      en: "Luxury prayer suit with detailed lace embroidery along the hem and sleeves.",
       bn: "পাড় ও হাতায় চমৎকার লেইস ও এমব্রয়ডারি করা প্রিমিয়াম লাক্সারি সালাত স্যুট।",
     },
     description: {

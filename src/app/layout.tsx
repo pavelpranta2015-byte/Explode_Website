@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "Ribbed jersey hijab",
     "Mosscrepe hijab",
     "Salat suit Dhaka",
-    "Telekung Bangladesh",
+    "Prayer suit Bangladesh",
     "Khimar set Bangladesh",
     "Modest fashion BD",
   ],
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "EXPLODE BD",
     title: "EXPLODE BD — Increase your beauty with modesty",
     description:
-      "Premium modest fashion, ready-to-wear hijabs, prayer telekungs and accessories in Bangladesh.",
+      "Premium modest fashion, ready-to-wear hijabs, prayer suits and accessories in Bangladesh.",
     images: [
       {
         url: "/images/explode-logo.png",
