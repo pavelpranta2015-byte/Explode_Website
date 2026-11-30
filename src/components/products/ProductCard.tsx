@@ -137,35 +137,35 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, locale }) => 
       </Link>
 
       {/* Product Details */}
-      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+      <div className="p-2.5 sm:p-4 flex flex-col flex-1 justify-between gap-1.5 sm:gap-3">
         <div>
           {/* Category Tag */}
-          <span className="text-[11px] font-medium text-[#77786F] uppercase tracking-wider block mb-1">
+          <span className="text-[10px] sm:text-[11px] font-medium text-[#77786F] uppercase tracking-wider block mb-0.5 sm:mb-1 truncate">
             {product.categoryName[locale]}
           </span>
 
           {/* Product Title */}
           <Link
             href={`/${locale}/product/${product.slug}`}
-            className="font-serif-heading font-medium text-sm sm:text-base text-[#292B26] hover:text-[#68734B] line-clamp-1 transition-colors"
+            className="font-serif-heading font-medium text-xs sm:text-base text-[#292B26] hover:text-[#68734B] line-clamp-1 transition-colors"
           >
             {product.title[locale]}
           </Link>
 
           {/* Color Swatches */}
           {product.availableColors && product.availableColors.length > 0 && (
-            <div className="flex items-center gap-1.5 mt-2">
-              {product.availableColors.slice(0, 5).map((color, idx) => (
+            <div className="flex items-center gap-1 sm:gap-1.5 mt-1 sm:mt-2">
+              {product.availableColors.slice(0, 4).map((color, idx) => (
                 <span
                   key={idx}
                   title={color.name[locale]}
-                  className="w-3.5 h-3.5 rounded-full border border-black/10 shadow-2xs"
+                  className="w-2.5 sm:w-3.5 h-2.5 sm:h-3.5 rounded-full border border-black/10 shadow-2xs"
                   style={{ backgroundColor: color.hex }}
                 />
               ))}
-              {product.availableColors.length > 5 && (
-                <span className="text-[10px] text-[#77786F]">
-                  +{product.availableColors.length - 5}
+              {product.availableColors.length > 4 && (
+                <span className="text-[9px] sm:text-[10px] text-[#77786F]">
+                  +{product.availableColors.length - 4}
                 </span>
               )}
             </div>
@@ -173,13 +173,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, locale }) => 
         </div>
 
         {/* Price & Mobile Add Button */}
-        <div className="flex items-center justify-between pt-2 border-t border-[#D7C5A5]/20">
-          <div className="flex items-baseline gap-2">
-            <span className="text-base sm:text-lg font-bold text-[#465137]">
+        <div className="flex items-center justify-between pt-1.5 sm:pt-2 border-t border-[#D7C5A5]/20">
+          <div className="flex items-baseline gap-1 sm:gap-2">
+            <span className="text-sm sm:text-lg font-bold text-[#465137]">
               {formatPrice(product.price, locale)}
             </span>
             {product.originalPrice && (
-              <span className="text-xs text-[#77786F] line-through">
+              <span className="text-[10px] sm:text-xs text-[#77786F] line-through">
                 {formatPrice(product.originalPrice, locale)}
               </span>
             )}
@@ -191,12 +191,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, locale }) => 
             onClick={handleQuickAdd}
             disabled={!product.inStock}
             aria-label="Add to cart"
-            className="sm:hidden p-2 rounded-full bg-[#FAF7F2] text-[#465137] hover:bg-[#68734B] hover:text-white transition-colors"
+            className="sm:hidden p-1.5 rounded-full bg-[#FAF7F2] text-[#465137] hover:bg-[#68734B] hover:text-white transition-colors"
           >
             {justAdded ? (
-              <Check className="w-4 h-4 text-[#68734B]" />
+              <Check className="w-3.5 h-3.5 text-[#68734B]" />
             ) : (
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-3.5 h-3.5" />
             )}
           </button>
         </div>

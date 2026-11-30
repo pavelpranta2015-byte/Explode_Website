@@ -34,32 +34,31 @@ export const FeaturedCategories: React.FC<FeaturedCategoriesProps> = ({
           </p>
         </div>
 
-        {/* Categories Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+        {/* Categories Grid - Clean Minimalist Style like reference */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-6">
           {categories.map((category) => (
             <Link
               key={category.id}
               href={`/${locale}/category/${category.slug}`}
-              className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-[#D7C5A5]/40 hover:border-[#68734B] shadow-xs hover:shadow-md transition-all duration-300"
+              className="group flex flex-col items-center text-center transition-all duration-300"
             >
-              <div className="relative aspect-square w-full bg-[#FAF7F2] overflow-hidden">
+              <div className="relative aspect-4/5 w-full bg-[#FAF7F2] rounded-2xl overflow-hidden border border-[#D7C5A5]/40 group-hover:border-[#68734B] shadow-2xs group-hover:shadow-md transition-all">
                 <Image
                   src={category.image}
                   alt={category.name[locale]}
                   fill
+                  unoptimized={category.image.startsWith("http")}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                  className="object-cover object-center group-hover:scale-108 transition-transform duration-500"
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-                <div className="absolute bottom-3 inset-x-3 text-white">
-                  <h3 className="font-serif-heading text-sm sm:text-base font-semibold leading-tight drop-shadow-xs">
-                    {category.name[locale]}
-                  </h3>
-                  <span className="text-[11px] text-[#D7C5A5] flex items-center gap-1 mt-1 font-medium">
-                    <span>{category.itemCount || 5} {locale === "bn" ? "পণ্য" : "items"}</span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </div>
+              </div>
+              <div className="mt-2.5 space-y-0.5">
+                <h3 className="font-serif-heading text-sm sm:text-base font-bold text-[#292B26] group-hover:text-[#68734B] transition-colors">
+                  {category.name[locale]}
+                </h3>
+                <span className="text-[11px] text-[#77786F] block">
+                  {category.itemCount || 5} {locale === "bn" ? "পণ্য" : "items"}
+                </span>
               </div>
             </Link>
           ))}
