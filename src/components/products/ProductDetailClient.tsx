@@ -64,7 +64,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
   const currentOriginalPrice = selectedVariant.originalPrice || product.originalPrice;
   const isAvailable = product.inStock && selectedVariant.inStock;
 
-  const handleVariantChange = (variant: ProductVariant, openModal = false) => {
+  const handleVariantChange = (variant: ProductVariant, openModal = true) => {
     setSelectedVariant(variant);
     // If variant has its own image, switch active carousel image
     if (variant.image) {
@@ -245,27 +245,25 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {product.variants.map((v) => {
                 const isSelected = selectedVariant.id === v.id;
                 return (
-                  <div
+                  <button
                     key={v.id}
-                    className={`flex items-center justify-between p-2.5 rounded-xl border text-xs font-medium text-left transition-all ${
+                    type="button"
+                    onClick={() => handleVariantChange(v, Boolean(v.image))}
+                    disabled={!v.inStock}
+                    className={`flex items-center justify-between p-3 rounded-2xl border text-xs font-medium text-left transition-all cursor-pointer shadow-2xs ${
                       isSelected
-                        ? "border-[#68734B] bg-[#68734B]/5 text-[#465137] ring-1 ring-[#68734B]"
-                        : "border-[#D7C5A5]/60 bg-white hover:border-[#68734B] text-[#292B26]"
-                    } ${!v.inStock ? "opacity-40 bg-gray-50" : ""}`}
+                        ? "border-[#68734B] bg-[#68734B]/10 text-[#465137] ring-2 ring-[#68734B]"
+                        : "border-[#D7C5A5]/60 bg-white hover:border-[#68734B] hover:bg-[#FAF7F2]/60 text-[#292B26]"
+                    } ${!v.inStock ? "opacity-40 cursor-not-allowed bg-gray-50" : ""}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => handleVariantChange(v, false)}
-                      disabled={!v.inStock}
-                      className="flex-1 flex items-center gap-2.5 text-left cursor-pointer"
-                    >
+                    <div className="flex items-center gap-2.5">
                       {/* Color Thumbnail or Hex circle */}
                       {v.image ? (
-                        <div className="relative w-7 h-7 rounded-md overflow-hidden border border-[#D7C5A5] shrink-0 bg-[#FAF7F2]">
+                        <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-[#D7C5A5] shrink-0 bg-[#FAF7F2] shadow-2xs">
                           <Image
                             src={v.image}
                             alt={v.name[locale]}
@@ -276,34 +274,34 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                         </div>
                       ) : v.colorHex ? (
                         <span
-                          className="w-4 h-4 rounded-full border border-black/10 shrink-0"
+                          className="w-4 h-4 rounded-full border border-black/10 shrink-0 shadow-2xs"
                           style={{ backgroundColor: v.colorHex }}
                         />
                       ) : null}
 
                       <div className="flex flex-col">
-                        <span>{v.name[locale]}</span>
+                        <span className="font-semibold text-xs text-[#292B26]">{v.name[locale]}</span>
                         <span className="font-bold text-[#465137] text-[11px]">
                           {formatPrice(v.price, locale)}
                         </span>
                       </div>
-                    </button>
+                    </div>
 
-                    {/* Preview / Zoom Pop-up Button for Variant Image */}
-                    {v.image && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleVariantChange(v, true);
-                        }}
-                        className="p-1.5 rounded-lg text-[#68734B] hover:bg-[#68734B]/10 transition-colors"
-                        title={locale === "bn" ? "ছবির পপআপ প্রিভিউ" : "View photo popup"}
-                      >
-                        <Eye className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
+                    <div className="flex items-center gap-1.5">
+                      {v.image && (
+                        <span
+                          className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#68734B]/10 text-[#465137] text-[10px] font-semibold"
+                          title="Click to preview color picture"
+                        >
+                          <Eye className="w-3 h-3 text-[#68734B]" />
+                          <span>{locale === "bn" ? "ছবি" : "Photo"}</span>
+                        </span>
+                      )}
+                      {isSelected && (
+                        <span className="w-2 h-2 rounded-full bg-[#68734B]" />
+                      )}
+                    </div>
+                  </button>
                 );
               })}
             </div>
@@ -472,18 +470,36 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
               />
             </div>
 
-            {/* Footer */}
-            <div className="p-4 bg-white flex items-center justify-between gap-3">
-              <span className="text-xs text-[#77786F]">
-                {locale === "bn" ? "রং ও সাইজ ভিউ" : "Variant Visual Preview"}
-              </span>
-              <button
-                type="button"
-                onClick={() => setPreviewImage(null)}
-                className="px-4 py-1.5 bg-[#465137] text-white text-xs font-semibold rounded-full hover:bg-[#68734B] transition-colors"
-              >
-                {locale === "bn" ? "বন্ধ করুন" : "Close"}
-              </button>
+            {/* Footer with Select & Order CTA */}
+            <div className="p-4 bg-white border-t border-[#D7C5A5]/40 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="flex flex-col">
+                <span className="font-bold text-[#465137] text-sm">
+                  {formatPrice(currentPrice, locale)}
+                </span>
+                <span className="text-[11px] text-[#77786F]">
+                  {selectedVariant.name[locale]}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setPreviewImage(null)}
+                  className="flex-1 sm:flex-none px-4 py-2 border border-[#D7C5A5] rounded-full text-xs font-semibold text-[#465137] hover:bg-[#FAF7F2] transition-colors"
+                >
+                  {locale === "bn" ? "বন্ধ করুন" : "Close"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPreviewImage(null);
+                    handleAddToCart();
+                  }}
+                  className="flex-1 sm:flex-none px-5 py-2 bg-[#465137] hover:bg-[#68734B] text-white rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>{locale === "bn" ? "এই কালারটি কার্টে যোগ করুন" : "Pick & Add to Cart"}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

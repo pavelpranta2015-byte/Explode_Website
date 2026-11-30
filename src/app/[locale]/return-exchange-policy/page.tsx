@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PolicyPageProps) {
 
   return {
     title: `${t.footer.policies.returns} | EXPLODE BD`,
-    description: "7-day return and exchange policy terms for modest fashion items at EXPLODE BD.",
+    description: "3-day return and exchange policy terms for modest fashion items at EXPLODE BD.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/return-exchange-policy`,
       languages: {
@@ -50,11 +50,11 @@ export default async function ReturnExchangePolicyPage({ params }: PolicyPagePro
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D7C5A5]/40 shadow-xs space-y-8 text-sm sm:text-base text-[#77786F] leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "৭ দিনের সহজ এক্সচেঞ্জ সুবিধা" : "7-Day Exchange Window"}</h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "৩ দিনের সহজ এক্সচেঞ্জ সুবিধা" : "3-Day Exchange Window"}</h2>
             <p>
               {locale === "bn"
-                ? "EXPLODE BD গ্রাহকদের সন্তুষ্টিকে সর্বোচ্চ গুরুত্ব দিয়ে থাকে। আপনি পার্সেল হাতে পাওয়ার দিন থেকে পরবর্তী ৭ (সাত) দিনের মধ্যে যেকোনো ত্রুটি বা সাইজ পরিবর্তনের জন্য এক্সচেঞ্জের আবেদন করতে পারবেন।"
-                : "At EXPLODE BD, your peace of mind is paramount. You can initiate an exchange request within 7 calendar days of parcel delivery if there is a defect or size mismatch."}
+                ? "EXPLODE BD গ্রাহকদের সন্তুষ্টিকে সর্বোচ্চ গুরুত্ব দিয়ে থাকে। আপনি পার্সেল হাতে পাওয়ার দিন থেকে পরবর্তী ৩ (তিন) দিনের মধ্যে যেকোনো ত্রুটি বা সাইজ পরিবর্তনের জন্য এক্সচেঞ্জের আবেদন করতে পারবেন।"
+                : "At EXPLODE BD, your peace of mind is paramount. You can initiate an exchange request within 3 calendar days of parcel delivery if there is a defect or size mismatch."}
             </p>
           </section>
 

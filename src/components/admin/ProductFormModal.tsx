@@ -72,6 +72,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [images, setImages] = useState<string[]>(product?.images || []);
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploadingVariantIndex, setUploadingVariantIndex] = useState<number | null>(null);
+  const variantFileInputRef = useRef<HTMLInputElement>(null);
+  const currentVariantIndexRef = useRef<number | null>(null);
 
   // Variants state
   const [variants, setVariants] = useState<VariantForm[]>(() => {
@@ -174,6 +177,46 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       copy.unshift(selected);
       return copy;
     });
+  };
+
+  // Upload single image for a specific variant
+  const handleVariantFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    const targetIdx = currentVariantIndexRef.current;
+    if (!file || targetIdx === null) return;
+
+    setUploadingVariantIndex(targetIdx);
+    setErrorMsg(null);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.url) {
+        // Set variant image
+        updateVariant(targetIdx, "image", data.url);
+        // Also add to product gallery if not already present
+        setImages((prev) => (prev.includes(data.url) ? prev : [...prev, data.url]));
+      } else {
+        setErrorMsg(data.message || `Failed to upload photo for variant`);
+      }
+    } catch {
+      setErrorMsg("Network error during variant image upload.");
+    } finally {
+      setUploadingVariantIndex(null);
+      currentVariantIndexRef.current = null;
+      if (variantFileInputRef.current) variantFileInputRef.current.value = "";
+    }
+  };
+
+  const triggerVariantUpload = (vIdx: number) => {
+    currentVariantIndexRef.current = vIdx;
+    variantFileInputRef.current?.click();
   };
 
   // Variant operations
@@ -459,6 +502,14 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 className="hidden"
                 id="product-images-upload"
               />
+              {/* Variant specific upload input */}
+              <input
+                ref={variantFileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleVariantFileUpload}
+                className="hidden"
+              />
               <label
                 htmlFor="product-images-upload"
                 className={`flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#D7C5A5] text-xs font-semibold text-[#465137] hover:bg-[#FAF7F2] cursor-pointer shadow-2xs transition-colors ${
@@ -644,11 +695,24 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Variant Specific Photo Selection */}
+                  {/* Variant Specific Photo Selection & Direct Upload */}
                   <div className="pt-2 border-t border-[#D7C5A5]/20 flex flex-wrap items-center gap-3">
                     <span className="text-[10px] font-bold uppercase text-[#77786F]">
                       Color Photo:
                     </span>
+
+                    {/* Direct Upload Button for this Variant */}
+                    <button
+                      type="button"
+                      onClick={() => triggerVariantUpload(vIdx)}
+                      disabled={uploadingVariantIndex === vIdx}
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#D7C5A5] text-[11px] font-semibold text-[#465137] hover:bg-white hover:border-[#68734B] transition-all disabled:opacity-50"
+                      title="Upload a specific photo for this color"
+                    >
+                      <Upload className="w-3 h-3 text-[#68734B]" />
+                      <span>{uploadingVariantIndex === vIdx ? "Uploading..." : "Upload Photo"}</span>
+                    </button>
+
                     {v.image ? (
                       <div className="flex items-center gap-2">
                         <div className="relative w-9 h-9 rounded-md overflow-hidden border border-[#D7C5A5] bg-[#FAF7F2] shrink-0">
@@ -669,13 +733,13 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                         </button>
                       </div>
                     ) : (
-                      <span className="text-[11px] text-gray-400 italic">No specific photo assigned</span>
+                      <span className="text-[11px] text-gray-400 italic">No photo assigned</span>
                     )}
 
                     {/* Quick-pick from already uploaded product images */}
                     {images.length > 0 && (
-                      <div className="flex items-center gap-1.5 overflow-x-auto py-1">
-                        <span className="text-[10px] text-[#77786F]">Select from images:</span>
+                      <div className="flex items-center gap-1.5 overflow-x-auto py-1 pl-2 border-l border-[#D7C5A5]/30">
+                        <span className="text-[10px] text-[#77786F]">Or pick:</span>
                         {images.map((img, imgIdx) => (
                           <button
                             key={imgIdx}

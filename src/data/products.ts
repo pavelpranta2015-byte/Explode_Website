@@ -133,8 +133,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
-      en: "7-day return and exchange policy for any manufacturing flaw or size issue.",
-      bn: "সাইজ বা যে কোনো ত্রুটিতে সহজ ৭ দিনের রিটার্ন ও এক্সচেঞ্জ গ্যারান্টি।",
+      en: "3-day return and exchange policy for any manufacturing flaw or size issue.",
+      bn: "সাইজ বা যে কোনো ত্রুটিতে সহজ ৩ দিনের রিটার্ন ও এক্সচেঞ্জ গ্যারান্টি।",
     },
   },
   {
@@ -245,8 +245,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
-      en: "7-day easy exchange guarantee.",
-      bn: "সহজ ৭ দিনের এক্সচেঞ্জ সুবিধা।",
+      en: "3-day easy exchange guarantee.",
+      bn: "সহজ ৩ দিনের এক্সচেঞ্জ সুবিধা।",
     },
   },
   {
@@ -339,8 +339,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
-      en: "Hassle-free 7-day exchange.",
-      bn: "সহজ ৭ দিনের এক্সচেঞ্জ সুবিধা।",
+      en: "Hassle-free 3-day exchange.",
+      bn: "সহজ ৩ দিনের এক্সচেঞ্জ সুবিধা।",
     },
   },
   {
@@ -416,8 +416,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
-      en: "7-day return policy for sizing or defects.",
-      bn: "৭ দিনের সহজ রিটার্ন পলিসি।",
+      en: "3-day return policy for sizing or defects.",
+      bn: "৩ দিনের সহজ রিটার্ন পলিসি।",
     },
   },
   {
@@ -498,8 +498,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
-      en: "7-day return guarantee.",
-      bn: "৭ দিনের রিটার্ন গ্যারান্টি।",
+      en: "3-day return guarantee.",
+      bn: "৩ দিনের রিটার্ন গ্যারান্টি।",
     },
   },
   {
@@ -566,8 +566,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
-      en: "7-day exchange available.",
-      bn: "৭ দিনের এক্সচেঞ্জ সুবিধা।",
+      en: "3-day exchange available.",
+      bn: "৩ দিনের এক্সচেঞ্জ সুবিধা।",
     },
   },
   {
@@ -1000,8 +1000,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
-      en: "7-day return policy.",
-      bn: "৭ দিনের রিটার্ন পলিসি।",
+      en: "3-day return policy.",
+      bn: "৩ দিনের রিটার্ন পলিসি।",
     },
   },
   {
@@ -1069,8 +1069,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
-      en: "7-day size exchange guarantee.",
-      bn: "৭ দিনের সাইজ এক্সচেঞ্জ সুবিধা।",
+      en: "3-day size exchange guarantee.",
+      bn: "৩ দিনের সাইজ এক্সচেঞ্জ সুবিধা।",
     },
   },
 ];

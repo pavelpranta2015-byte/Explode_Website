@@ -206,8 +206,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <ShieldCheck className="w-5 h-5 text-[#68734B] shrink-0" />
             <span>
               {locale === "bn"
-                ? "এক্সপ্লোড বিডি নিশ্চয়তা: শতভাগ অরিজিনাল ফেব্রিক এবং পার্সেল পাওয়ার ৭ দিনের মধ্যে যেকোনো সাইজ বা রঙ পরিবর্তন সুবিধা।"
-                : "EXPLODE BD Guarantee: 100% genuine modest fabric with hassle-free 7-day exchange support."}
+                ? "এক্সপ্লোড বিডি নিশ্চয়তা: শতভাগ অরিজিনাল ফেব্রিক এবং পার্সেল পাওয়ার ৩ দিনের মধ্যে যেকোনো সাইজ বা রঙ পরিবর্তন সুবিধা।"
+                : "EXPLODE BD Guarantee: 100% genuine modest fabric with hassle-free 3-day exchange support."}
             </span>
           </div>
         </div>

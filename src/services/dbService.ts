@@ -181,8 +181,8 @@ export async function getLiveProducts(): Promise<Product[]> {
           bn: "ঢাকা সিটিতে: ২৪–৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩–৫ দিন (৳১৩০)",
         },
         returnInfo: {
-          en: "7-day hassle-free replacement for defect or color mismatch.",
-          bn: "যেকোনো সমস্যায় ৭ দিনের সহজ পরিবর্তন সুবিধা।",
+          en: "3-day hassle-free replacement for defect or color mismatch.",
+          bn: "যেকোনো সমস্যায় ৩ দিনের সহজ পরিবর্তন সুবিধা।",
         },
       };
     });
