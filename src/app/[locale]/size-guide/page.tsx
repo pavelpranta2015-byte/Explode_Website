@@ -58,13 +58,13 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
           <div className="flex items-center gap-2 text-[#465137]">
             <Ruler className="w-5 h-5 text-[#68734B]" />
             <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">
-              {locale === "bn" ? "১. রেডি হিজাব সাইজ চার্ট (L ও XL)" : "1. Ready-to-Wear Hijabs (L & XL)"}
+              {locale === "bn" ? "১. রেডি হিজাব সাইজ চার্ট (M, L ও XL)" : "1. Ready-to-Wear Hijabs (M, L & XL)"}
             </h2>
           </div>
           <p className="text-xs text-[#77786F]">
             {locale === "bn"
-              ? "আমাদের রেডি হিজাবগুলো থুতনির নিচ থেকে সামনে এবং মাথার ওপর থেকে পেছনের অংশ পর্যন্ত পরিমাপ করা হয়।"
-              : "Measured from beneath the chin down the front, and from crown of head down the back."}
+              ? "আমাদের রেডি হিজাবগুলো ফেস গ্যাপসহ থুতনির নিচ থেকে সামনে এবং মাথার ওপর থেকে পেছনের অংশ পর্যন্ত পরিমাপ করা হয়। (পরিমাপ আনুমানিক / Measurements are approximate)"
+              : "Measured from beneath the chin down the front (with face gap), and from crown of head down the back. Measurements are approximate."}
           </p>
 
           <div className="overflow-x-auto">
@@ -72,27 +72,42 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
               <thead>
                 <tr className="bg-[#FAF7F2] text-[#465137] border-b border-[#D7C5A5]/60">
                   <th className="py-3 px-4 font-bold">Size</th>
-                  <th className="py-3 px-4 font-bold">Front Length (ইঞ্চি)</th>
-                  <th className="py-3 px-4 font-bold">Back Length (ইঞ্চি)</th>
+                  <th className="py-3 px-4 font-bold">Front Length ({locale === "bn" ? "ইঞ্চি" : "Inches"})</th>
+                  <th className="py-3 px-4 font-bold">Back Length ({locale === "bn" ? "ইঞ্চি" : "Inches"})</th>
                   <th className="py-3 px-4 font-bold">Recommended Modest Coverage</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#D7C5A5]/20">
                 <tr>
+                  <td className="py-3 px-4 font-bold text-[#292B26]">Size M</td>
+                  <td className="py-3 px-4 text-[#77786F]">28&quot; (with face gap)</td>
+                  <td className="py-3 px-4 text-[#77786F]">30&quot;</td>
+                  <td className="py-3 px-4 text-[#465137]">
+                    {locale === "bn" ? "কম্প্যাক্ট ও আরামদায়ক কাভারেজ" : "Compact comfortable chest coverage"}
+                  </td>
+                </tr>
+                <tr>
                   <td className="py-3 px-4 font-bold text-[#292B26]">Size L</td>
-                  <td className="py-3 px-4 text-[#77786F]">30–31 Inches</td>
-                  <td className="py-3 px-4 text-[#77786F]">34–35 Inches</td>
-                  <td className="py-3 px-4 text-[#465137]">Regular everyday chest coverage</td>
+                  <td className="py-3 px-4 text-[#77786F]">30&quot; (with face gap)</td>
+                  <td className="py-3 px-4 text-[#77786F]">32&quot;</td>
+                  <td className="py-3 px-4 text-[#465137]">
+                    {locale === "bn" ? "রেগুলার প্রাত্যহিক চেস্ট কাভারেজ" : "Regular everyday chest coverage"}
+                  </td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-bold text-[#292B26]">Size XL</td>
-                  <td className="py-3 px-4 text-[#77786F]">34–35 Inches</td>
-                  <td className="py-3 px-4 text-[#77786F]">38–39 Inches</td>
-                  <td className="py-3 px-4 text-[#465137]">Extended full chest & waist coverage</td>
+                  <td className="py-3 px-4 text-[#77786F]">30&quot; (with face gap)</td>
+                  <td className="py-3 px-4 text-[#77786F]">34&quot;</td>
+                  <td className="py-3 px-4 text-[#465137]">
+                    {locale === "bn" ? "এক্সটেন্ডেড ফুল ব্যাক ও চেস্ট কাভারেজ" : "Extended full back & chest coverage"}
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p className="text-[11px] text-[#77786F] italic">
+            * Measurements are approximate.
+          </p>
         </div>
 
         {/* Salat Suits & Khimar Chart */}

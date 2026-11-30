@@ -25,8 +25,8 @@ export const PRODUCTS: Product[] = [
       bn: "ঠাণ্ডা পানিতে সাধারণ ডিটারজেন্ট দিয়ে হাত ধোয়া অথবা জেন্টল মেশিন ওয়াশ। ছায়ায় শুকান।",
     },
     measurements: {
-      en: "Size L: Front length 30 inches, Back length 34 inches | Size XL: Front length 34 inches, Back length 38 inches",
-      bn: "সাইজ এল: সামনে ৩০ ইঞ্চি, পেছনে ৩৪ ইঞ্চি | সাইজ এক্সএল: সামনে ৩৪ ইঞ্চি, পেছনে ৩৮ ইঞ্চি",
+      en: "Size M: Front 28\" (with face gap), Back 30\" | Size L: Front 30\" (with face gap), Back 32\" | Size XL: Front 30\" (with face gap), Back 34\" (Measurements approximate)",
+      bn: "সাইজ এম: সামনে ২৮\" (ফেস গ্যাপসহ), পেছনে ৩০\" | সাইজ এল: সামনে ৩০\" (ফেস গ্যাপসহ), পেছনে ৩২\" | সাইজ এক্সএল: সামনে ৩০\" (ফেস গ্যাপসহ), পেছনে ৩৪\" (পরিমাপ আনুমানিক)",
     },
     price: 600,
     categorySlug: "ready-hijab",
@@ -161,8 +161,8 @@ export const PRODUCTS: Product[] = [
       bn: "মেশিন ওয়াশ করা যাবে। কুঁচকে যায় না বললেই চলে, প্রয়োজনে মৃদু ইস্ত্রি করুন।",
     },
     measurements: {
-      en: "Size L: Front length 31 inches, Back length 35 inches | Size XL: Front length 35 inches, Back length 39 inches",
-      bn: "সাইজ এল: সামনে ৩১ ইঞ্চি, পেছনে ৩৫ ইঞ্চি | সাইজ এক্সএল: সামনে ৩৫ ইঞ্চি, পেছনে ৩৯ ইঞ্চি",
+      en: "Size M: Front 28\" (with face gap), Back 30\" | Size L: Front 30\" (with face gap), Back 32\" | Size XL: Front 30\" (with face gap), Back 34\" (Measurements approximate)",
+      bn: "সাইজ এম: সামনে ২৮\" (ফেস গ্যাপসহ), পেছনে ৩০\" | সাইজ এল: সামনে ৩০\" (ফেস গ্যাপসহ), পেছনে ৩২\" | সাইজ এক্সএল: সামনে ৩০\" (ফেস গ্যাপসহ), পেছনে ৩৪\" (পরিমাপ আনুমানিক)",
     },
     price: 600,
     categorySlug: "ready-hijab",
