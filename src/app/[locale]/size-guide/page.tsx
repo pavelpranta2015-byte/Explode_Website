@@ -2,7 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { Locale } from "@/types";
 import { isValidLocale, getTranslations } from "@/lib/i18n";
-import { Ruler, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 interface SizeGuidePageProps {
   params: Promise<{ locale: string }>;
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: SizeGuidePageProps) {
 
   return {
     title: `${t.footer.policies.sizeGuide} | EXPLODE BD`,
-    description: "Detailed measurement and sizing charts for EXPLODE BD ready hijabs, salat suits, khimars, and abayas.",
+    description: "Detailed measurement and sizing charts for EXPLODE BD ready hijabs, salat suits, and khimars.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/size-guide`,
       languages: {
@@ -56,9 +56,8 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
         {/* Ready Hijabs Chart */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D7C5A5]/40 shadow-xs space-y-4">
           <div className="flex items-center gap-2 text-[#465137]">
-            <Ruler className="w-5 h-5 text-[#68734B]" />
             <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">
-              {locale === "bn" ? "১. রেডি হিজাব সাইজ চার্ট (M, L ও XL)" : "1. Ready-to-Wear Hijabs (M, L & XL)"}
+              {locale === "bn" ? "১. রেডি হিজাব সাইজ চার্ট (M, L ও XL)" : "1. Ready-to-Wear Hijabs (M, L and XL)"}
             </h2>
           </div>
           <p className="text-xs text-[#77786F]">
@@ -113,9 +112,8 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
         {/* Salat Suits & Khimar Chart */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D7C5A5]/40 shadow-xs space-y-4">
           <div className="flex items-center gap-2 text-[#465137]">
-            <Ruler className="w-5 h-5 text-[#68734B]" />
             <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">
-              {locale === "bn" ? "২. সালাত স্যুট ও খিমার সেট" : "2. Salat Suits (Telekung) & Khimar Sets"}
+              {locale === "bn" ? "২. সালাত স্যুট ও খিমার সেট" : "2. Salat Suits (Telekung) and Khimar Sets"}
             </h2>
           </div>
 
@@ -141,45 +139,6 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
                   <td className="py-3 px-4 text-[#77786F]">Front 44&quot; / Back 52&quot;</td>
                   <td className="py-3 px-4 text-[#77786F]">60&quot; Wingspan Drape</td>
                   <td className="py-3 px-4 text-[#465137]">Universal Free Drape with Tie-backs</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Abayas Chart */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D7C5A5]/40 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 text-[#465137]">
-            <Ruler className="w-5 h-5 text-[#68734B]" />
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">
-              {locale === "bn" ? "৩. আবায়া দৈর্ঘ্য নির্দেশিকা" : "3. Abaya Length & Height Guide"}
-            </h2>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs sm:text-sm text-left border-collapse">
-              <thead>
-                <tr className="bg-[#FAF7F2] text-[#465137] border-b border-[#D7C5A5]/60">
-                  <th className="py-3 px-4 font-bold">Abaya Size</th>
-                  <th className="py-3 px-4 font-bold">Total Length</th>
-                  <th className="py-3 px-4 font-bold">Recommended Body Height</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#D7C5A5]/20">
-                <tr>
-                  <td className="py-3 px-4 font-bold text-[#292B26]">Size 52</td>
-                  <td className="py-3 px-4 text-[#77786F]">52 Inches</td>
-                  <td className="py-3 px-4 text-[#465137]">5&apos;0&quot; – 5&apos;2&quot;</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-bold text-[#292B26]">Size 54</td>
-                  <td className="py-3 px-4 text-[#77786F]">54 Inches</td>
-                  <td className="py-3 px-4 text-[#465137]">5&apos;3&quot; – 5&apos;4&quot;</td>
-                </tr>
-                <tr>
-                  <td className="py-3 px-4 font-bold text-[#292B26]">Size 56</td>
-                  <td className="py-3 px-4 text-[#77786F]">56 Inches</td>
-                  <td className="py-3 px-4 text-[#465137]">5&apos;5&quot; – 5&apos;7&quot;</td>
                 </tr>
               </tbody>
             </table>

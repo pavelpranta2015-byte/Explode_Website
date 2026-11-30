@@ -95,7 +95,7 @@
   },
   "shop": {
     "title": "All Modest Fashion Products",
-    "subtitle": "Browse our curated collection of hijabs, prayer sets, abayas, and modest accessories.",
+    "subtitle": "Browse our curated collection of hijabs, prayer sets, khimars, and modest accessories.",
     "allProducts": "All Products",
     "filterByCategory": "Category",
     "filterByPrice": "Price Range",
@@ -225,7 +225,7 @@
       "returns": "Return & Exchange Policy",
       "privacy": "Privacy Policy",
       "terms": "Terms & Conditions",
-      "sizeGuide": "Size & Measurement Guide",
+      "sizeGuide": "Size and Measurement Guide",
       "faq": "Frequently Asked Questions"
     }
   }
