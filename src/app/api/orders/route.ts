@@ -1,17 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
-
-// Helper to normalize phone numbers
-function normalizePhone(phone: string): string {
-  let cleaned = phone.replace(/[^0-9]/g, "");
-  if (cleaned.startsWith("880")) {
-    cleaned = cleaned.slice(2);
-  }
-  if (!cleaned.startsWith("0")) {
-    cleaned = "0" + cleaned;
-  }
-  return cleaned;
-}
+import { authenticateAdminRequest } from "@/lib/adminAuth";
+import { normalizeBdPhone } from "@/lib/steadfast";
+import { PRODUCTS } from "@/data/products";
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -42,8 +33,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const cleanPhone = normalizePhone(phone);
-    const cleanAltPhone = altPhone ? normalizePhone(altPhone) : null;
+    const cleanPhone = normalizeBdPhone(phone);
+    const cleanAltPhone = altPhone ? normalizeBdPhone(altPhone) : null;
     const zoneCode =
       deliveryZone === "inside"
         ? "inside_dhaka"
@@ -51,7 +42,67 @@ export async function POST(req: NextRequest) {
         ? "dhaka_suburbs"
         : "outside_dhaka";
 
+    const serverShippingFee = deliveryZone === "inside" ? 80 : 130;
     const supabase = await createAdminClient();
+
+    // Calculate item prices & subtotal strictly on the server
+    const verifiedItems: any[] = [];
+    let serverSubtotal = 0;
+
+    for (const i of items) {
+      const qty = Math.max(1, Math.min(100, Math.floor(Number(i.quantity) || 1)));
+      let unitPrice = 0;
+
+      if (i.variantId && UUID_REGEX.test(i.variantId)) {
+        const { data: vData } = await supabase
+          .from("product_variants")
+          .select("price")
+          .eq("id", i.variantId)
+          .maybeSingle();
+        if (vData?.price) unitPrice = Number(vData.price);
+      }
+
+      if (!unitPrice && i.productId && UUID_REGEX.test(i.productId)) {
+        const { data: pData } = await supabase
+          .from("products")
+          .select("base_price")
+          .eq("id", i.productId)
+          .maybeSingle();
+        if (pData?.base_price) unitPrice = Number(pData.base_price);
+      }
+
+      if (!unitPrice) {
+        const staticProd = PRODUCTS.find(
+          (p) => p.id === i.productId || p.slug === i.slug
+        );
+        if (staticProd) {
+          const staticVar = staticProd.variants?.find((v) => v.id === i.variantId);
+          unitPrice = Number(staticVar?.price || staticProd.price || 0);
+        }
+      }
+
+      if (!unitPrice || unitPrice <= 0) {
+        return NextResponse.json(
+          { success: false, message: "Invalid product or price in cart." },
+          { status: 400 }
+        );
+      }
+
+      const lineTotal = unitPrice * qty;
+      serverSubtotal += lineTotal;
+      verifiedItems.push({
+        variantId: i.variantId && UUID_REGEX.test(i.variantId) ? i.variantId : null,
+        title: String(i.title || "Product").slice(0, 200),
+        color: i.color ? String(i.color).slice(0, 100) : null,
+        size: i.size ? String(i.size).slice(0, 50) : null,
+        image: i.image ? String(i.image).slice(0, 500) : null,
+        unitPrice,
+        quantity: qty,
+        totalPrice: lineTotal,
+      });
+    }
+
+    const serverTotalAmount = serverSubtotal + serverShippingFee;
 
     // 1. Find or create canonical customer
     let customerId: string | null = null;
@@ -133,14 +184,15 @@ export async function POST(req: NextRequest) {
         order_number: orderNumber,
         customer_id: customerId,
         status: "pending",
-        payment_status: paymentMethod === "cod" ? "unpaid" : claimedTrxId ? "paid" : "unpaid",
+        payment_status: "unpaid",
+        verified_paid_amount: 0,
         payment_method: paymentMethod,
         delivery_zone: zoneCode,
         delivery_address: addressPayload,
-        subtotal: Number(subtotal) || 0,
-        shipping_fee: Number(shippingFee) || 0,
-        discount_amount: Number(discountAmount) || 0,
-        total_amount: Number(totalAmount) || 0,
+        subtotal: serverSubtotal,
+        shipping_fee: serverShippingFee,
+        discount_amount: 0,
+        total_amount: serverTotalAmount,
       })
       .select("id, order_number, total_amount, created_at")
       .single();
@@ -151,16 +203,16 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Insert order items snapshot (variant_id must be valid UUID or null)
-    const orderItemsPayload = items.map((i: any) => ({
+    const orderItemsPayload = verifiedItems.map((i) => ({
       order_id: order.id,
-      variant_id: i.variantId && UUID_REGEX.test(i.variantId) ? i.variantId : null,
-      snapshot_title: i.title || "Product",
-      snapshot_color: i.color || null,
-      snapshot_size: i.size || null,
-      snapshot_image: i.image || null,
-      unit_price: Number(i.unitPrice || i.price) || 0,
-      quantity: Number(i.quantity) || 1,
-      total_price: (Number(i.unitPrice || i.price) || 0) * (Number(i.quantity) || 1),
+      variant_id: i.variantId,
+      snapshot_title: i.title,
+      snapshot_color: i.color,
+      snapshot_size: i.size,
+      snapshot_image: i.image,
+      unit_price: i.unitPrice,
+      quantity: i.quantity,
+      total_price: i.totalPrice,
     }));
 
     const { error: itemsError } = await supabase
@@ -203,6 +255,11 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
+    const isAdmin = await authenticateAdminRequest(req);
+    if (!isAdmin) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    }
+
     const supabase = await createAdminClient();
 
     const { data: orders, error } = await supabase
@@ -212,6 +269,7 @@ export async function GET(req: NextRequest) {
         order_number,
         status,
         payment_status,
+        verified_paid_amount,
         payment_method,
         delivery_zone,
         delivery_address,
@@ -219,6 +277,13 @@ export async function GET(req: NextRequest) {
         shipping_fee,
         discount_amount,
         total_amount,
+        steadfast_consignment_id,
+        steadfast_tracking_code,
+        steadfast_tracking_link,
+        steadfast_status,
+        steadfast_error,
+        steadfast_last_checked_at,
+        steadfast_booking_in_progress,
         created_at,
         customer:customers (
           id,
@@ -253,6 +318,11 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
+    const isAdmin = await authenticateAdminRequest(req);
+    if (!isAdmin) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    }
+
     const body = await req.json();
     const { orderId, status, paymentStatus } = body;
 

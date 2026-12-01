@@ -54,6 +54,57 @@ export default function AdminDashboardPage() {
   const [orderSearchTerm, setOrderSearchTerm] = useState("");
   const [orderStatusFilter, setOrderStatusFilter] = useState("all");
   const [showManualOrderModal, setShowManualOrderModal] = useState(false);
+  const [steadfastBusyId, setSteadfastBusyId] = useState<string | null>(null);
+  const [verifiedPaidInputs, setVerifiedPaidInputs] = useState<{ [orderId: string]: string }>({});
+
+  const handleConfirmAndBook = async (orderId: string) => {
+    setSteadfastBusyId(orderId);
+    try {
+      const paidVal = verifiedPaidInputs[orderId];
+      const res = await fetch("/api/admin/steadfast/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId,
+          verifiedPaidAmount: paidVal !== undefined && paidVal !== "" ? Number(paidVal) : undefined,
+        }),
+      });
+      await res.json();
+      await fetchLiveOrders();
+    } catch (err) {
+      console.error("Confirm & book failed:", err);
+    } finally {
+      setSteadfastBusyId(null);
+    }
+  };
+
+  const handleRetrySteadfast = async (orderId: string) => {
+    setSteadfastBusyId(orderId);
+    try {
+      await fetch("/api/admin/steadfast/retry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId }),
+      });
+      await fetchLiveOrders();
+    } catch (err) {
+      console.error("Retry failed:", err);
+    } finally {
+      setSteadfastBusyId(null);
+    }
+  };
+
+  const handleCheckSteadfastStatus = async (orderId: string) => {
+    setSteadfastBusyId(orderId);
+    try {
+      await fetch(`/api/admin/steadfast/status?orderId=${encodeURIComponent(orderId)}`);
+      await fetchLiveOrders();
+    } catch (err) {
+      console.error("Status check failed:", err);
+    } finally {
+      setSteadfastBusyId(null);
+    }
+  };
 
   const fetchLiveOrders = useCallback(async () => {
     setIsRefreshing(true);
@@ -499,6 +550,7 @@ export default function AdminDashboardPage() {
                         <th className="px-6 py-3.5">Total (BDT)</th>
                         <th className="px-6 py-3.5">Payment</th>
                         <th className="px-6 py-3.5">Status</th>
+                        <th className="px-6 py-3.5">Steadfast Courier</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#D7C5A5]/20">
@@ -543,7 +595,7 @@ export default function AdminDashboardPage() {
 
                             <td className="px-6 py-4">
                               <div className="space-y-1">
-                                {(order.order_items || []).map((item: any) => (
+                                {(order.items || order.order_items || []).map((item: any) => (
                                   <div key={item.id} className="text-[11px]">
                                     <span className="font-medium text-[#292B26]">{item.snapshot_title}</span>
                                     <span className="text-[#77786F] ml-1">
@@ -585,6 +637,90 @@ export default function AdminDashboardPage() {
                                 <option value="delivered">Delivered</option>
                                 <option value="cancelled">Cancelled</option>
                               </select>
+                            </td>
+
+                            {/* Steadfast Courier Column */}
+                            <td className="px-6 py-4 min-w-[210px]">
+                              {order.steadfast_consignment_id || order.steadfast_status ? (
+                                <div className="space-y-1.5">
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase">
+                                      {order.steadfast_status || "in_review"}
+                                    </span>
+                                    {order.steadfast_consignment_id && (
+                                      <span className="text-[10px] font-mono text-[#77786F]">
+                                        CID: {order.steadfast_consignment_id}
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  {order.steadfast_tracking_link ? (
+                                    <a
+                                      href={order.steadfast_tracking_link}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#465137] hover:underline"
+                                    >
+                                      <span>Track: {order.steadfast_tracking_code || "Link"}</span>
+                                      <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                  ) : (
+                                    <span className="block text-[10px] text-[#77786F] italic">
+                                      Synced via invoice (see Steadfast Portal)
+                                    </span>
+                                  )}
+
+                                  <button
+                                    type="button"
+                                    disabled={steadfastBusyId === order.id}
+                                    onClick={() => handleCheckSteadfastStatus(order.id)}
+                                    className="block px-2.5 py-1 rounded-full bg-[#FAF7F2] border border-[#D7C5A5] text-[10px] font-semibold text-[#465137] hover:bg-white disabled:opacity-50 cursor-pointer"
+                                  >
+                                    {steadfastBusyId === order.id ? "Checking..." : "Check Status"}
+                                  </button>
+                                </div>
+                              ) : order.steadfast_error ? (
+                                <div className="space-y-1.5">
+                                  <p className="text-[10px] text-red-600 font-medium leading-snug">
+                                    {order.steadfast_error}
+                                  </p>
+                                  <button
+                                    type="button"
+                                    disabled={steadfastBusyId === order.id}
+                                    onClick={() => handleRetrySteadfast(order.id)}
+                                    className="px-3 py-1 rounded-full bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold disabled:opacity-50 cursor-pointer"
+                                  >
+                                    {steadfastBusyId === order.id ? "Retrying..." : "Retry"}
+                                  </button>
+                                </div>
+                              ) : (
+                                <div className="space-y-1.5">
+                                  <div className="flex items-center gap-1">
+                                    <input
+                                      type="number"
+                                      min="0"
+                                      placeholder={`Paid (৳${order.verified_paid_amount || 0})`}
+                                      value={verifiedPaidInputs[order.id] ?? ""}
+                                      onChange={(e) =>
+                                        setVerifiedPaidInputs((prev) => ({
+                                          ...prev,
+                                          [order.id]: e.target.value,
+                                        }))
+                                      }
+                                      className="w-24 px-2 py-1 rounded-lg border border-[#D7C5A5] text-[10px] bg-white"
+                                      title="Verified Paid / Advance Amount (BDT)"
+                                    />
+                                  </div>
+                                  <button
+                                    type="button"
+                                    disabled={steadfastBusyId === order.id}
+                                    onClick={() => handleConfirmAndBook(order.id)}
+                                    className="px-3 py-1.5 rounded-full bg-[#465137] hover:bg-[#68734B] text-white text-[10px] font-bold disabled:opacity-50 cursor-pointer"
+                                  >
+                                    {steadfastBusyId === order.id ? "Booking..." : "Confirm & Book Parcel"}
+                                  </button>
+                                </div>
+                              )}
                             </td>
                           </tr>
                         );
