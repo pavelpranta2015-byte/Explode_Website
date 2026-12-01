@@ -198,8 +198,21 @@ export async function bookOrderWithSteadfastLock(orderId: string): Promise<BookO
       throw new Error("Recipient phone must be 11 digits starting with 01.");
     }
 
-    const fullAddrParts = [addr.address, addr.city_area, addr.district].filter(Boolean);
-    const recipientAddress = fullAddrParts.join(", ").trim().slice(0, 490);
+    const rawAddr = String(addr.address || "").trim();
+    const rawCity = String(addr.city_area || "").trim();
+    const rawDist = String(addr.district || "").trim();
+    const fullAddrParts = [rawAddr];
+    if (rawCity && !rawAddr.toLowerCase().includes(rawCity.toLowerCase())) {
+      fullAddrParts.push(rawCity);
+    }
+    if (
+      rawDist &&
+      rawDist.toLowerCase() !== rawCity.toLowerCase() &&
+      !rawAddr.toLowerCase().includes(rawDist.toLowerCase())
+    ) {
+      fullAddrParts.push(rawDist);
+    }
+    const recipientAddress = fullAddrParts.filter(Boolean).join(", ").trim().slice(0, 490);
     if (!recipientAddress) {
       throw new Error("Recipient address is required.");
     }

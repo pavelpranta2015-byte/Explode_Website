@@ -23,7 +23,21 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) =>
     ? `88${rawPhone}`
     : rawPhone;
 
-  const fullAddress = [addr.address, addr.city_area, addr.district].filter(Boolean).join(", ");
+  const rawAddr = String(addr.address || "").trim();
+  const rawCity = String(addr.city_area || "").trim();
+  const rawDist = String(addr.district || "").trim();
+  const addrParts = [rawAddr];
+  if (rawCity && !rawAddr.toLowerCase().includes(rawCity.toLowerCase())) {
+    addrParts.push(rawCity);
+  }
+  if (
+    rawDist &&
+    rawDist.toLowerCase() !== rawCity.toLowerCase() &&
+    !rawAddr.toLowerCase().includes(rawDist.toLowerCase())
+  ) {
+    addrParts.push(rawDist);
+  }
+  const fullAddress = addrParts.filter(Boolean).join(", ");
   const isInsideDhaka =
     order.delivery_zone === "inside_dhaka" ||
     String(addr.district || "").toLowerCase().includes("dhaka");
