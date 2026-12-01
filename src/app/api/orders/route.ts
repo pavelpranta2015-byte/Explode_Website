@@ -265,26 +265,7 @@ export async function GET(req: NextRequest) {
     const { data: orders, error } = await supabase
       .from("orders")
       .select(`
-        id,
-        order_number,
-        status,
-        payment_status,
-        verified_paid_amount,
-        payment_method,
-        delivery_zone,
-        delivery_address,
-        subtotal,
-        shipping_fee,
-        discount_amount,
-        total_amount,
-        steadfast_consignment_id,
-        steadfast_tracking_code,
-        steadfast_tracking_link,
-        steadfast_status,
-        steadfast_error,
-        steadfast_last_checked_at,
-        steadfast_booking_in_progress,
-        created_at,
+        *,
         customer:customers (
           id,
           full_name,
