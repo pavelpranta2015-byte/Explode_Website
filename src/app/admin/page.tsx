@@ -22,11 +22,13 @@ import {
   Boxes,
   ShoppingBag,
   Trash2,
+  FileText,
 } from "lucide-react";
 import { ProductManagement } from "@/components/admin/ProductManagement";
 import { CategoryManagement } from "@/components/admin/CategoryManagement";
 import { InventoryDashboard } from "@/components/admin/InventoryDashboard";
 import { ManualOrderModal } from "@/components/admin/ManualOrderModal";
+import { InvoiceModal } from "@/components/admin/InvoiceModal";
 
 export default function AdminDashboardPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -55,6 +57,7 @@ export default function AdminDashboardPage() {
   const [orderSearchTerm, setOrderSearchTerm] = useState("");
   const [orderStatusFilter, setOrderStatusFilter] = useState("all");
   const [showManualOrderModal, setShowManualOrderModal] = useState(false);
+  const [invoiceOrder, setInvoiceOrder] = useState<any | null>(null);
   const [steadfastBusyId, setSteadfastBusyId] = useState<string | null>(null);
   const [verifiedPaidInputs, setVerifiedPaidInputs] = useState<{ [orderId: string]: string }>({});
 
@@ -743,15 +746,25 @@ export default function AdminDashboardPage() {
                             </td>
 
                             <td className="px-4 py-4 text-right">
-                              <button
-                                type="button"
-                                disabled={steadfastBusyId === order.id}
-                                onClick={() => handleDeleteOrder(order.id, order.order_number)}
-                                className="p-2 rounded-full text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40 cursor-pointer"
-                                title="Delete Order"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
+                              <div className="flex items-center justify-end gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => setInvoiceOrder(order)}
+                                  className="p-2 rounded-full text-[#465137] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
+                                  title="Invoice & Send to WhatsApp"
+                                >
+                                  <FileText className="w-4 h-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={steadfastBusyId === order.id}
+                                  onClick={() => handleDeleteOrder(order.id, order.order_number)}
+                                  className="p-2 rounded-full text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40 cursor-pointer"
+                                  title="Delete Order"
+                                >
+                                  <Trash2 className="w-4 h-4" />
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -869,6 +882,14 @@ export default function AdminDashboardPage() {
           onOrderCreated={() => {
             fetchLiveOrders();
           }}
+        />
+      )}
+
+      {/* Invoice & WhatsApp Modal */}
+      {invoiceOrder && (
+        <InvoiceModal
+          order={invoiceOrder}
+          onClose={() => setInvoiceOrder(null)}
         />
       )}
     </div>
