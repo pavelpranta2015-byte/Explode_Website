@@ -122,7 +122,6 @@ export async function POST(req: NextRequest) {
         customer_id: customerId,
         status: "confirmed",
         payment_status: paymentStatus === "paid" ? "paid" : "unpaid",
-        verified_paid_amount: Math.max(0, Number(verifiedPaidAmount) || 0),
         payment_method: paymentMethod,
         delivery_zone: zoneCode,
         delivery_address: addressPayload,

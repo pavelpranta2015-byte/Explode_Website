@@ -36,7 +36,6 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
   const [deliveryNotes, setDeliveryNotes] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [paymentStatus, setPaymentStatus] = useState<"unpaid" | "paid">("unpaid");
-  const [verifiedPaidAmount, setVerifiedPaidAmount] = useState<number>(0);
   const [customShippingFee, setCustomShippingFee] = useState<number>(80);
 
   // Items
@@ -124,7 +123,6 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
       },
       paymentMethod,
       paymentStatus,
-      verifiedPaidAmount: Number(verifiedPaidAmount) || 0,
       subtotal,
       shippingFee: Number(customShippingFee),
       discountAmount: 0,
@@ -426,19 +424,8 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
               <span className="text-[#77786F]">Shipping Fee:</span>
               <span className="font-bold text-[#292B26]">৳{customShippingFee}</span>
             </div>
-            <div className="flex justify-between items-center text-xs pt-1">
-              <label className="text-[#77786F]">Verified Paid / Advance (BDT):</label>
-              <input
-                type="number"
-                min="0"
-                max={totalAmount}
-                value={verifiedPaidAmount}
-                onChange={(e) => setVerifiedPaidAmount(Number(e.target.value) || 0)}
-                className="w-24 px-2 py-1 rounded-lg border border-[#D7C5A5] bg-white text-right font-bold text-[#292B26]"
-              />
-            </div>
             <div className="flex justify-between items-center text-sm font-bold pt-2 border-t border-[#D7C5A5]/40 text-[#465137]">
-              <span>Grand Total (COD: ৳{Math.max(0, totalAmount - verifiedPaidAmount)}):</span>
+              <span>Grand Total:</span>
               <span>৳{totalAmount}</span>
             </div>
           </div>
