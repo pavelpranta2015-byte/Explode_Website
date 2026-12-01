@@ -335,3 +335,30 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ success: false, message: err?.message || "Update failed" }, { status: 500 });
   }
 }
+
+export async function DELETE(req: NextRequest) {
+  try {
+    const isAdmin = await authenticateAdminRequest(req);
+    if (!isAdmin) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    }
+
+    const orderId = req.nextUrl.searchParams.get("orderId");
+    if (!orderId) {
+      return NextResponse.json({ success: false, message: "orderId is required" }, { status: 400 });
+    }
+
+    const supabase = await createAdminClient();
+    await supabase.from("order_items").delete().eq("order_id", orderId);
+    await supabase.from("payments").delete().eq("order_id", orderId);
+
+    const { error } = await supabase.from("orders").delete().eq("id", orderId);
+    if (error) {
+      return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    }
+
+    return NextResponse.json({ success: true });
+  } catch (err: any) {
+    return NextResponse.json({ success: false, message: err?.message || "Delete failed" }, { status: 500 });
+  }
+}

@@ -21,6 +21,7 @@ import {
   FolderTree,
   Boxes,
   ShoppingBag,
+  Trash2,
 } from "lucide-react";
 import { ProductManagement } from "@/components/admin/ProductManagement";
 import { CategoryManagement } from "@/components/admin/CategoryManagement";
@@ -101,6 +102,23 @@ export default function AdminDashboardPage() {
       await fetchLiveOrders();
     } catch (err) {
       console.error("Status check failed:", err);
+    } finally {
+      setSteadfastBusyId(null);
+    }
+  };
+
+  const handleDeleteOrder = async (orderId: string, orderNumber: string) => {
+    if (!confirm(`Are you sure you want to permanently delete order ${orderNumber}?`)) return;
+    setSteadfastBusyId(orderId);
+    try {
+      const res = await fetch(`/api/orders?orderId=${encodeURIComponent(orderId)}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        await fetchLiveOrders();
+      }
+    } catch (err) {
+      console.error("Delete order failed:", err);
     } finally {
       setSteadfastBusyId(null);
     }
@@ -551,6 +569,7 @@ export default function AdminDashboardPage() {
                         <th className="px-6 py-3.5">Payment</th>
                         <th className="px-6 py-3.5">Status</th>
                         <th className="px-6 py-3.5">Steadfast Courier</th>
+                        <th className="px-4 py-3.5 text-right">Action</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#D7C5A5]/20">
@@ -721,6 +740,18 @@ export default function AdminDashboardPage() {
                                   </button>
                                 </div>
                               )}
+                            </td>
+
+                            <td className="px-4 py-4 text-right">
+                              <button
+                                type="button"
+                                disabled={steadfastBusyId === order.id}
+                                onClick={() => handleDeleteOrder(order.id, order.order_number)}
+                                className="p-2 rounded-full text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-40 cursor-pointer"
+                                title="Delete Order"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
                             </td>
                           </tr>
                         );
