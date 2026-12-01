@@ -30,7 +30,7 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [orderSource, setOrderSource] = useState<"whatsapp" | "messenger" | "phone" | "other">("whatsapp");
-  const [deliveryZone, setDeliveryZone] = useState<"inside" | "outside">("inside");
+  const [deliveryZone, setDeliveryZone] = useState<"inside" | "suburbs" | "outside">("inside");
   const [district, setDistrict] = useState("Dhaka");
   const [address, setAddress] = useState("");
   const [deliveryNotes, setDeliveryNotes] = useState("");
@@ -51,10 +51,10 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
   const activeProduct = products.find((p) => p.id === selectedProductId) || products[0];
   const activeVariants = activeProduct?.product_variants || [];
 
-  const handleDeliveryZoneChange = (zone: "inside" | "outside") => {
+  const handleDeliveryZoneChange = (zone: "inside" | "suburbs" | "outside") => {
     setDeliveryZone(zone);
-    setCustomShippingFee(zone === "inside" ? 80 : 130);
-    if (zone === "inside") {
+    setCustomShippingFee(zone === "inside" ? 80 : zone === "suburbs" ? 100 : 130);
+    if (zone === "inside" || zone === "suburbs") {
       setDistrict("Dhaka");
     } else if (district === "Dhaka") {
       setDistrict("Chittagong");
@@ -255,6 +255,7 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
                   className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5] focus:outline-hidden bg-white"
                 >
                   <option value="inside">Inside Dhaka (৳80)</option>
+                  <option value="suburbs">Dhaka Suburbs (৳100)</option>
                   <option value="outside">Outside Dhaka (৳130)</option>
                 </select>
               </div>
