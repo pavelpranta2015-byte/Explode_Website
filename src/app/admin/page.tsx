@@ -900,6 +900,7 @@ export default function AdminDashboardPage() {
       {invoiceOrder && (
         <InvoiceModal
           order={invoiceOrder}
+          products={products}
           onClose={() => setInvoiceOrder(null)}
         />
       )}

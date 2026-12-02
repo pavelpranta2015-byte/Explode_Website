@@ -2,13 +2,19 @@
 
 import React, { useState } from "react";
 import { X, MessageCircle, Download, Copy, Check, FileText } from "lucide-react";
+import { getCategoryDiscountPercent } from "@/lib/discounts";
 
 interface InvoiceModalProps {
   order: any;
+  products?: any[];
   onClose: () => void;
 }
 
-export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) => {
+export const InvoiceModal: React.FC<InvoiceModalProps> = ({
+  order,
+  products = [],
+  onClose,
+}) => {
   const [copied, setCopied] = useState(false);
 
   const customer = order.customer || {};
@@ -49,13 +55,34 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) =>
   const codAmount =
     order.payment_status === "paid" ? 0 : Math.max(0, totalAmount - verifiedPaid);
 
+  const getItemPricing = (item: any) => {
+    const qty = Number(item.quantity) || 1;
+    const paidTotal = Number(item.total_price) || 0;
+    const matchedProd = products.find(
+      (p) =>
+        (p.title_en || p.title?.en || "").toLowerCase() ===
+        String(item.snapshot_title || "").toLowerCase()
+    );
+    const catSlug = matchedProd?.categories?.slug || matchedProd?.categorySlug || null;
+    const pct = getCategoryDiscountPercent(catSlug);
+    if (pct > 0 && paidTotal > 0) {
+      const regularTotal = Math.round(paidTotal / (1 - pct / 100));
+      return { regularTotal, pct, paidTotal, qty };
+    }
+    return { regularTotal: paidTotal, pct: 0, paidTotal, qty };
+  };
+
   const itemsText = items
-    .map(
-      (item: any, idx: number) =>
-        `${idx + 1}. ${item.snapshot_title} (${item.snapshot_color || "Standard"}${
-          item.snapshot_size ? ` - ${item.snapshot_size}` : ""
-        }) × ${item.quantity} = ৳${item.total_price}`
-    )
+    .map((item: any, idx: number) => {
+      const { regularTotal, pct, paidTotal, qty } = getItemPricing(item);
+      const base = `${idx + 1}. ${item.snapshot_title} (${
+        item.snapshot_color || "Standard"
+      }${item.snapshot_size ? ` - ${item.snapshot_size}` : ""}) × ${qty}`;
+      if (pct > 0) {
+        return `${base}\n   Regular: ~৳${regularTotal}~ | *${pct}% OFF* → *৳${paidTotal}*`;
+      }
+      return `${base} = ৳${paidTotal}`;
+    })
     .join("\n");
 
   const invoiceText = [
@@ -175,15 +202,26 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) =>
     y += 18;
     ctx.fillStyle = "#292B26";
     items.forEach((item: any, idx: number) => {
+      const { regularTotal, pct, paidTotal, qty } = getItemPricing(item);
       y += 28;
       ctx.font = "15px sans-serif";
       const label = `${idx + 1}. ${item.snapshot_title} (${item.snapshot_color || "Standard"}${
         item.snapshot_size ? ` - ${item.snapshot_size}` : ""
-      }) × ${item.quantity}`;
-      ctx.fillText(label.slice(0, 62), 40, y);
+      }) × ${qty}`;
+      ctx.fillText(label.slice(0, 52), 40, y);
       ctx.textAlign = "right";
-      ctx.font = "bold 15px sans-serif";
-      ctx.fillText(`BDT ${item.total_price}`, width - 40, y);
+      if (pct > 0) {
+        ctx.fillStyle = "#77786F";
+        ctx.font = "13px sans-serif";
+        ctx.fillText(`Reg: BDT ${regularTotal} (${pct}% OFF)`, width - 130, y);
+        ctx.fillStyle = "#465137";
+        ctx.font = "bold 15px sans-serif";
+        ctx.fillText(`BDT ${paidTotal}`, width - 40, y);
+      } else {
+        ctx.font = "bold 15px sans-serif";
+        ctx.fillText(`BDT ${paidTotal}`, width - 40, y);
+      }
+      ctx.fillStyle = "#292B26";
       ctx.textAlign = "left";
     });
 
