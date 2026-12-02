@@ -124,6 +124,7 @@ export const ShopContainer: React.FC<ShopContainerProps> = ({
     searchQuery,
     selectedSize,
     inStockOnly,
+    saleOnly,
     sortBy,
   ]);
 
