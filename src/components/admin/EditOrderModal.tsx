@@ -46,6 +46,18 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
   const [paymentStatus, setPaymentStatus] = useState<string>(
     order.payment_status || "unpaid"
   );
+  const [steadfastConsignmentId, setSteadfastConsignmentId] = useState<string>(
+    order.steadfast_consignment_id ? String(order.steadfast_consignment_id) : ""
+  );
+  const [steadfastTrackingCode, setSteadfastTrackingCode] = useState<string>(
+    order.steadfast_tracking_code || ""
+  );
+  const [steadfastTrackingLink, setSteadfastTrackingLink] = useState<string>(
+    order.steadfast_tracking_link || ""
+  );
+  const [steadfastStatus, setSteadfastStatus] = useState<string>(
+    order.steadfast_status || ""
+  );
 
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -82,6 +94,10 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
           totalAmount: Number(totalAmount) || 0,
           verifiedPaidAmount: Number(verifiedPaidAmount) || 0,
           paymentStatus,
+          steadfastConsignmentId: steadfastConsignmentId.trim(),
+          steadfastTrackingCode: steadfastTrackingCode.trim(),
+          steadfastTrackingLink: steadfastTrackingLink.trim(),
+          steadfastStatus: steadfastStatus.trim(),
         }),
       });
 
@@ -319,6 +335,73 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                   <option value="unpaid">Unpaid</option>
                   <option value="paid">Paid</option>
                 </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Manual Steadfast Parcel Update / Sync */}
+          <div className="space-y-3 pt-3 border-t border-[#D7C5A5]/30">
+            <h3 className="font-bold uppercase tracking-wider text-[11px] text-[#465137]">
+              Steadfast Parcel (Manual Update / Already Added in Portal)
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block font-semibold text-[#292B26] mb-1">
+                  Parcel Status
+                </label>
+                <select
+                  value={steadfastStatus}
+                  onChange={(e) => setSteadfastStatus(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5] bg-white font-semibold"
+                >
+                  <option value="">Not Booked</option>
+                  <option value="in_review">In Review</option>
+                  <option value="pending">Pending</option>
+                  <option value="hold">Hold</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="partial_delivered">Partial Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[#292B26] mb-1">
+                  Consignment ID
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. 328115793"
+                  value={steadfastConsignmentId}
+                  onChange={(e) => setSteadfastConsignmentId(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5] font-mono"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[#292B26] mb-1">
+                  Tracking Code
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. SFR261201..."
+                  value={steadfastTrackingCode}
+                  onChange={(e) => setSteadfastTrackingCode(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5] font-mono"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[#292B26] mb-1">
+                  Tracking Link
+                </label>
+                <input
+                  type="text"
+                  placeholder="https://steadfast.com.bd/tl/..."
+                  value={steadfastTrackingLink}
+                  onChange={(e) => setSteadfastTrackingLink(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5]"
+                />
               </div>
             </div>
           </div>

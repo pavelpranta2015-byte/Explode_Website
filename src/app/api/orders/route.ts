@@ -331,6 +331,10 @@ export async function PATCH(req: NextRequest) {
       discountAmount,
       totalAmount,
       verifiedPaidAmount,
+      steadfastConsignmentId,
+      steadfastTrackingCode,
+      steadfastTrackingLink,
+      steadfastStatus,
     } = body;
 
     if (!orderId) {
@@ -350,6 +354,25 @@ export async function PATCH(req: NextRequest) {
     if (totalAmount !== undefined) updates.total_amount = Number(totalAmount) || 0;
     if (verifiedPaidAmount !== undefined) {
       updates.verified_paid_amount = Math.max(0, Number(verifiedPaidAmount) || 0);
+    }
+    if (steadfastConsignmentId !== undefined) {
+      updates.steadfast_consignment_id = steadfastConsignmentId
+        ? Number(steadfastConsignmentId) || null
+        : null;
+    }
+    if (steadfastTrackingCode !== undefined) {
+      updates.steadfast_tracking_code = steadfastTrackingCode
+        ? String(steadfastTrackingCode).trim()
+        : null;
+    }
+    if (steadfastTrackingLink !== undefined) {
+      updates.steadfast_tracking_link = steadfastTrackingLink
+        ? String(steadfastTrackingLink).trim()
+        : null;
+    }
+    if (steadfastStatus !== undefined) {
+      updates.steadfast_status = steadfastStatus ? String(steadfastStatus).trim() : null;
+      if (steadfastStatus) updates.steadfast_error = null;
     }
 
     if (

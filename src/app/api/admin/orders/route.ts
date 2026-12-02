@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
-import { bookOrderWithSteadfastLock, normalizeBdPhone } from "@/lib/steadfast";
+import { normalizeBdPhone } from "@/lib/steadfast";
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
       .insert({
         order_number: orderNumber,
         customer_id: customerId,
-        status: "confirmed",
+        status: "pending",
         payment_status: paymentStatus === "paid" ? "paid" : "unpaid",
         payment_method: paymentMethod,
         delivery_zone: zoneCode,
@@ -151,9 +151,6 @@ export async function POST(req: NextRequest) {
 
     await supabase.from("order_items").insert(orderItemsPayload);
 
-    // 3. Automatically book Steadfast parcel for manual admin orders
-    const steadfastResult = await bookOrderWithSteadfastLock(order.id);
-
     return NextResponse.json(
       {
         success: true,
@@ -163,7 +160,6 @@ export async function POST(req: NextRequest) {
           totalAmount: order.total_amount,
           createdAt: order.created_at,
         },
-        steadfast: steadfastResult,
       },
       { status: 201 }
     );
