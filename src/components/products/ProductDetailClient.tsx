@@ -612,21 +612,32 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
         );
       })()}
 
-      {/* Magnifying Fabric Texture Zoom Modal */}
+      {/* Magnifying Fabric Texture Zoom Modal (Compact Pop-up) */}
       {zoomImage && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
           onClick={() => setZoomImage(null)}
         >
           <div
-            className="relative max-w-xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#D7C5A5]"
+            className="relative max-w-sm w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#D7C5A5]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-2.5 bg-[#FAF7F2] border-b border-[#D7C5A5]/40 flex items-center justify-between">
-              <span className="text-xs font-bold text-[#465137]">
-                {locale === "bn" ? "ফেব্রিক জুম ভিউ" : "Fabric Texture Zoom"} ({Math.round(zoomLevel * 100)}%)
+            {/* Prominent Cross Button on Top-Right Corner */}
+            <button
+              type="button"
+              onClick={() => setZoomImage(null)}
+              className="absolute top-2.5 right-2.5 z-30 w-8 h-8 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center shadow-md cursor-pointer"
+              title="Close"
+              aria-label="Close Zoom"
+            >
+              <X className="w-4 h-4 stroke-[2.5]" />
+            </button>
+
+            <div className="px-3.5 py-2.5 bg-[#FAF7F2] border-b border-[#D7C5A5]/40 flex items-center justify-between pr-12">
+              <span className="text-[11px] font-bold text-[#465137]">
+                {locale === "bn" ? "জুম" : "Zoom"} ({Math.round(zoomLevel * 100)}%)
               </span>
               <div className="flex items-center gap-1.5">
                 <button
@@ -635,7 +646,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                   className="p-1.5 rounded-full bg-white border border-[#D7C5A5] text-[#465137] hover:bg-[#FAF7F2] cursor-pointer"
                   title="Zoom Out"
                 >
-                  <ZoomOut className="w-4 h-4" />
+                  <ZoomOut className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
@@ -643,20 +654,12 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                   className="p-1.5 rounded-full bg-white border border-[#D7C5A5] text-[#465137] hover:bg-[#FAF7F2] cursor-pointer"
                   title="Zoom In"
                 >
-                  <ZoomIn className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setZoomImage(null)}
-                  className="p-1.5 rounded-full bg-black/70 text-white hover:bg-black ml-1 cursor-pointer"
-                  title="Close"
-                >
-                  <X className="w-4 h-4" />
+                  <ZoomIn className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
 
-            <div className="relative aspect-4/5 w-full bg-[#FAF7F2] overflow-auto">
+            <div className="relative h-[340px] sm:h-[380px] w-full bg-[#FAF7F2] overflow-auto">
               <div
                 className="relative w-full h-full transition-transform duration-200 origin-center"
                 style={{ transform: `scale(${zoomLevel})` }}
