@@ -537,9 +537,16 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
               {/* Size Selection inside Pop-up */}
               <div className="p-3.5 space-y-3 bg-white border-t border-[#D7C5A5]/30">
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#465137] block">
-                    {locale === "bn" ? "সাইজ বেছে নিন:" : "Choose Size:"}
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#465137]">
+                      {locale === "bn" ? "সাইজ বেছে নিন:" : "Choose Size:"}
+                    </span>
+                    <span className="text-[10px] text-[#77786F]">
+                      {locale === "bn"
+                        ? "M: ২৮\"/৩০\" • L: ৩০\"/৩২\" • XL: ৩০\"/৩৪\""
+                        : "M: 28\"/30\" • L: 30\"/32\" • XL: 30\"/34\""}
+                    </span>
+                  </div>
                   <div className="grid grid-cols-2 gap-2">
                     {activeGroup.variants.map((v) => {
                       const isSel = selectedVariant.id === v.id;
