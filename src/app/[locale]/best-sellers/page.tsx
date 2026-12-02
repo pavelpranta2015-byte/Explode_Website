@@ -47,10 +47,10 @@ export default async function BestSellersPage({ params }: BestSellersPageProps) 
           <span className="text-xs uppercase tracking-widest text-[#68734B] font-bold">
             {locale === "bn" ? "সর্বাধিক প্রশংসিত" : "Customer Favorites"}
           </span>
-          <h1 className="font-serif-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#292B26]">
+          <h1 className="font-serif-heading text-xl sm:text-2xl font-bold text-[#292B26]">
             {t.nav.bestSellers}
           </h1>
-          <p className="text-sm text-[#77786F] max-w-xl mx-auto">
+          <p className="text-xs text-[#77786F] max-w-xl mx-auto line-clamp-1">
             {locale === "bn"
               ? "হাজারো বোনের বিশ্বস্ত পছন্দ: রিবড জার্সি হিজাব ও সালাত স্যুট কালেকশন।"
               : "Our most popular modest wear items trusted by sisters all across Bangladesh."}
