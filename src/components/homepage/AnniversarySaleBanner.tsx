@@ -65,7 +65,7 @@ export const AnniversarySaleBanner: React.FC<AnniversarySaleBannerProps> = ({
 
             {/* Right: CTA */}
             <Link
-              href={`/${locale}/shop`}
+              href={`/${locale}/shop?sale=true`}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#465137] hover:bg-[#68734B] text-white text-xs sm:text-sm font-bold shadow-sm transition-all shrink-0 group"
             >
               <Gift className="w-4 h-4 text-[#D7C5A5]" />

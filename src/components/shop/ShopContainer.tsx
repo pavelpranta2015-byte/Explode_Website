@@ -33,6 +33,7 @@ export const ShopContainer: React.FC<ShopContainerProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategorySlug || "all");
   const [selectedSize, setSelectedSize] = useState<string>("all");
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
+  const [saleOnly, setSaleOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<string>("featured");
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
 
@@ -42,9 +43,11 @@ export const ShopContainer: React.FC<ShopContainerProps> = ({
       const params = new URLSearchParams(window.location.search);
       const q = params.get("search");
       const cat = params.get("category");
+      const sale = params.get("sale");
       if (q) setSearchQuery(q);
       if (cat) setSelectedCategory(cat);
       else if (initialCategorySlug) setSelectedCategory(initialCategorySlug);
+      setSaleOnly(sale === "true");
     }
   }, [initialCategorySlug]);
 
@@ -87,6 +90,11 @@ export const ShopContainer: React.FC<ShopContainerProps> = ({
     // In Stock filter
     if (inStockOnly) {
       list = list.filter((p) => p.inStock);
+    }
+
+    // Sale / Discounted Only filter
+    if (saleOnly) {
+      list = list.filter((p) => (p.discountPercentage || 0) > 0);
     }
 
     // Sorting
