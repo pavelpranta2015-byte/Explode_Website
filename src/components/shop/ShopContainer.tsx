@@ -143,9 +143,9 @@ export const ShopContainer: React.FC<ShopContainerProps> = ({
     inStockOnly;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-5">
       {/* Search and Mobile Filter Trigger Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#D7C5A5]/40">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-[#D7C5A5]/40">
         {/* Search Input */}
         <div className="relative flex-1 max-w-lg">
           <Search className="w-4 h-4 text-[#77786F] absolute left-3.5 top-1/2 -translate-y-1/2" />
