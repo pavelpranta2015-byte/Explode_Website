@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { X, Plus, Trash2, ShoppingBag, User, Phone, MapPin, Truck, Check } from "lucide-react";
+import { X, Plus, Trash2, ShoppingBag, User, Truck, Check } from "lucide-react";
+import { applyCategoryDiscount } from "@/lib/discounts";
 
 interface ManualOrderModalProps {
   products: any[];
@@ -75,6 +76,10 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
       variantImg = variant.image;
     }
 
+    const rawPrice = Number(variant?.price || activeProduct.base_price || 0);
+    const catSlug = activeProduct.categories?.slug || activeProduct.categorySlug || null;
+    const discountedPrice = applyCategoryDiscount(rawPrice, catSlug).price;
+
     const newItem: OrderItemRow = {
       productId: activeProduct.id,
       variantId: variant?.id || "",
@@ -82,7 +87,7 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
       color: variant?.color_en || "Default",
       size: variant?.size || "Standard",
       image: variantImg,
-      price: Number(variant?.price || activeProduct.base_price || 0),
+      price: discountedPrice,
       quantity: Number(itemQty) > 0 ? Number(itemQty) : 1,
     };
 

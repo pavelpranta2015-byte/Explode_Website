@@ -44,6 +44,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) =>
   const deliveryTimeline = isInsideDhaka ? "24–48 hours" : "48–72 hours";
 
   const totalAmount = Number(order.total_amount) || 0;
+  const discountAmount = Number(order.discount_amount) || 0;
   const verifiedPaid = Number(order.verified_paid_amount) || 0;
   const codAmount =
     order.payment_status === "paid" ? 0 : Math.max(0, totalAmount - verifiedPaid);
@@ -75,6 +76,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) =>
     ``,
     `Subtotal: ৳${Number(order.subtotal) || 0}`,
     `Delivery Charge: ৳${Number(order.shipping_fee) || 0}`,
+    discountAmount > 0 ? `Discount: -৳${discountAmount}` : null,
     verifiedPaid > 0 ? `Advance Paid: -৳${verifiedPaid}` : null,
     `*Total Payable (COD): ৳${codAmount}*`,
     ``,
@@ -205,6 +207,14 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({ order, onClose }) =>
     ctx.textAlign = "right";
     ctx.fillText(`BDT ${Number(order.shipping_fee) || 0}`, width - 40, y);
     ctx.textAlign = "left";
+
+    if (discountAmount > 0) {
+      y += 26;
+      ctx.fillText("Discount:", 40, y);
+      ctx.textAlign = "right";
+      ctx.fillText(`-BDT ${discountAmount}`, width - 40, y);
+      ctx.textAlign = "left";
+    }
 
     if (verifiedPaid > 0) {
       y += 26;
