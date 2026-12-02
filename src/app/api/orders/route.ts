@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
 import { normalizeBdPhone } from "@/lib/steadfast";
+import { applyCategoryDiscount } from "@/lib/discounts";
 import { PRODUCTS } from "@/data/products";
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -52,23 +53,30 @@ export async function POST(req: NextRequest) {
     for (const i of items) {
       const qty = Math.max(1, Math.min(100, Math.floor(Number(i.quantity) || 1)));
       let unitPrice = 0;
+      let categorySlug: string | null = null;
 
       if (i.variantId && UUID_REGEX.test(i.variantId)) {
         const { data: vData } = await supabase
           .from("product_variants")
-          .select("price")
+          .select("price, products ( categories ( slug ) )")
           .eq("id", i.variantId)
           .maybeSingle();
-        if (vData?.price) unitPrice = Number(vData.price);
+        if (vData?.price) {
+          unitPrice = Number(vData.price);
+          categorySlug = (vData as any).products?.categories?.slug || null;
+        }
       }
 
       if (!unitPrice && i.productId && UUID_REGEX.test(i.productId)) {
         const { data: pData } = await supabase
           .from("products")
-          .select("base_price")
+          .select("base_price, categories ( slug )")
           .eq("id", i.productId)
           .maybeSingle();
-        if (pData?.base_price) unitPrice = Number(pData.base_price);
+        if (pData?.base_price) {
+          unitPrice = Number(pData.base_price);
+          categorySlug = (pData as any).categories?.slug || null;
+        }
       }
 
       if (!unitPrice) {
@@ -78,6 +86,7 @@ export async function POST(req: NextRequest) {
         if (staticProd) {
           const staticVar = staticProd.variants?.find((v) => v.id === i.variantId);
           unitPrice = Number(staticVar?.price || staticProd.price || 0);
+          categorySlug = staticProd.categorySlug || null;
         }
       }
 
@@ -87,6 +96,8 @@ export async function POST(req: NextRequest) {
           { status: 400 }
         );
       }
+
+      unitPrice = applyCategoryDiscount(unitPrice, categorySlug).price;
 
       const lineTotal = unitPrice * qty;
       serverSubtotal += lineTotal;

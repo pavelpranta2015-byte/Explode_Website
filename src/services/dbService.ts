@@ -1,4 +1,5 @@
 import { getPublicSupabaseClient } from "@/lib/supabase/publicClient";
+import { applyCategoryDiscount } from "@/lib/discounts";
 import { PRODUCTS } from "@/data/products";
 import { CATEGORIES } from "@/data/categories";
 import { Product, Category } from "@/types";
@@ -114,14 +115,15 @@ export async function getLiveProducts(): Promise<Product[]> {
           colorName: { en: v.color_en || "Default", bn: cleanColorBn || "ডিফল্ট" },
           colorHex: v.color_hex || "#68734B",
           size: v.size || "Standard",
-          price: Number(v.price),
+          ...applyCategoryDiscount(Number(v.price), p.categories?.slug || "ready-hijab"),
           inStock: v.stock_quantity > 0,
           stockCount: v.stock_quantity,
           image: variantImg,
         };
       });
 
-      const activeSellingPrice = Number(p.base_price);
+      const catSlug = p.categories?.slug || "ready-hijab";
+      const basePricing = applyCategoryDiscount(Number(p.base_price), catSlug);
       const hasVariants = variants.length > 0;
       const inStock = hasVariants ? variants.some((v: any) => v.inStock) : true;
 
@@ -129,7 +131,7 @@ export async function getLiveProducts(): Promise<Product[]> {
         id: p.id,
         slug: p.slug,
         sku: p.sku || "",
-        categorySlug: p.categories?.slug || "ready-hijab",
+        categorySlug: catSlug,
         categoryName: {
           en: p.categories?.name_en || "Ready Hijab",
           bn: p.categories?.name_bn || "রেডি হিজাব",
@@ -155,7 +157,9 @@ export async function getLiveProducts(): Promise<Product[]> {
           en: p.care_instructions_en || "Hand wash cold. Dry in shade.",
           bn: p.care_instructions_bn || "ঠাণ্ডা পানিতে হাত দিয়ে ধুয়ে ছায়ায় শুকান।",
         },
-        price: activeSellingPrice,
+        price: basePricing.price,
+        originalPrice: basePricing.originalPrice,
+        discountPercentage: basePricing.discountPercentage,
         inStock,
         images: rawImages,
         availableColors: (p.product_variants || []).map((v: any) => ({
