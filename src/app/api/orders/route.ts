@@ -305,7 +305,22 @@ export async function PATCH(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { orderId, status, paymentStatus } = body;
+    const {
+      orderId,
+      status,
+      paymentStatus,
+      customerName,
+      phone,
+      district,
+      cityArea,
+      address,
+      deliveryNotes,
+      subtotal,
+      shippingFee,
+      discountAmount,
+      totalAmount,
+      verifiedPaidAmount,
+    } = body;
 
     if (!orderId) {
       return NextResponse.json({ success: false, message: "orderId required" }, { status: 400 });
@@ -318,6 +333,48 @@ export async function PATCH(req: NextRequest) {
     };
     if (status) updates.status = status;
     if (paymentStatus) updates.payment_status = paymentStatus;
+    if (subtotal !== undefined) updates.subtotal = Number(subtotal) || 0;
+    if (shippingFee !== undefined) updates.shipping_fee = Number(shippingFee) || 0;
+    if (discountAmount !== undefined) updates.discount_amount = Number(discountAmount) || 0;
+    if (totalAmount !== undefined) updates.total_amount = Number(totalAmount) || 0;
+    if (verifiedPaidAmount !== undefined) {
+      updates.verified_paid_amount = Math.max(0, Number(verifiedPaidAmount) || 0);
+    }
+
+    if (
+      customerName !== undefined ||
+      phone !== undefined ||
+      district !== undefined ||
+      cityArea !== undefined ||
+      address !== undefined ||
+      deliveryNotes !== undefined
+    ) {
+      const { data: existingOrder } = await supabase
+        .from("orders")
+        .select("customer_id, delivery_address")
+        .eq("id", orderId)
+        .single();
+
+      const prevAddr = existingOrder?.delivery_address || {};
+      const cleanPhone = phone !== undefined ? normalizeBdPhone(phone) : prevAddr.phone;
+
+      updates.delivery_address = {
+        ...prevAddr,
+        ...(customerName !== undefined ? { full_name: String(customerName).trim() } : {}),
+        ...(phone !== undefined ? { phone: cleanPhone } : {}),
+        ...(district !== undefined ? { district: String(district).trim() } : {}),
+        ...(cityArea !== undefined ? { city_area: String(cityArea).trim() } : {}),
+        ...(address !== undefined ? { address: String(address).trim() } : {}),
+        ...(deliveryNotes !== undefined ? { delivery_instructions: String(deliveryNotes).trim() } : {}),
+      };
+
+      if (existingOrder?.customer_id && (customerName !== undefined || phone !== undefined)) {
+        const custUpdates: any = { updated_at: new Date().toISOString() };
+        if (customerName !== undefined) custUpdates.full_name = String(customerName).trim();
+        if (phone !== undefined && cleanPhone) custUpdates.canonical_phone = cleanPhone;
+        await supabase.from("customers").update(custUpdates).eq("id", existingOrder.customer_id);
+      }
+    }
 
     const { data, error } = await supabase
       .from("orders")

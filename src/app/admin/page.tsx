@@ -23,12 +23,14 @@ import {
   ShoppingBag,
   Trash2,
   FileText,
+  Pencil,
 } from "lucide-react";
 import { ProductManagement } from "@/components/admin/ProductManagement";
 import { CategoryManagement } from "@/components/admin/CategoryManagement";
 import { InventoryDashboard } from "@/components/admin/InventoryDashboard";
 import { ManualOrderModal } from "@/components/admin/ManualOrderModal";
 import { InvoiceModal } from "@/components/admin/InvoiceModal";
+import { EditOrderModal } from "@/components/admin/EditOrderModal";
 
 export default function AdminDashboardPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -58,6 +60,7 @@ export default function AdminDashboardPage() {
   const [orderStatusFilter, setOrderStatusFilter] = useState("all");
   const [showManualOrderModal, setShowManualOrderModal] = useState(false);
   const [invoiceOrder, setInvoiceOrder] = useState<any | null>(null);
+  const [editingOrder, setEditingOrder] = useState<any | null>(null);
   const [steadfastBusyId, setSteadfastBusyId] = useState<string | null>(null);
   const [verifiedPaidInputs, setVerifiedPaidInputs] = useState<{ [orderId: string]: string }>({});
 
@@ -749,6 +752,14 @@ export default function AdminDashboardPage() {
                               <div className="flex items-center justify-end gap-1">
                                 <button
                                   type="button"
+                                  onClick={() => setEditingOrder(order)}
+                                  className="p-2 rounded-full text-[#465137] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
+                                  title="Edit Customer & Amount"
+                                >
+                                  <Pencil className="w-4 h-4" />
+                                </button>
+                                <button
+                                  type="button"
                                   onClick={() => setInvoiceOrder(order)}
                                   className="p-2 rounded-full text-[#465137] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
                                   title="Invoice & Send to WhatsApp"
@@ -890,6 +901,17 @@ export default function AdminDashboardPage() {
         <InvoiceModal
           order={invoiceOrder}
           onClose={() => setInvoiceOrder(null)}
+        />
+      )}
+
+      {/* Edit Order Modal */}
+      {editingOrder && (
+        <EditOrderModal
+          order={editingOrder}
+          onClose={() => setEditingOrder(null)}
+          onSaved={() => {
+            fetchLiveOrders();
+          }}
         />
       )}
     </div>
