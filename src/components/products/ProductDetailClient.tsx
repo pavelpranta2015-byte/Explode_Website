@@ -20,7 +20,8 @@ import {
   Share2,
   Maximize2,
   X,
-  Eye,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 
 interface ProductDetailClientProps {
@@ -38,9 +39,11 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
   // Active image index
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  // Popup Modal State for Color / Image Preview
-  const [previewImage, setPreviewImage] = useState<string | null>(null);
-  const [previewTitle, setPreviewTitle] = useState<string>("");
+  // Popup Modal State for Color & Size Quick-Pick
+  const [colorModalColor, setColorModalColor] = useState<string | null>(null);
+  // Magnifying Zoom Modal State for Main Image
+  const [zoomImage, setZoomImage] = useState<string | null>(null);
+  const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [stockOutVariantName, setStockOutVariantName] = useState<string | null>(null);
 
   // Selected Variant state
@@ -65,19 +68,43 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
   const currentOriginalPrice = selectedVariant.originalPrice || product.originalPrice;
   const isAvailable = product.inStock && selectedVariant.inStock;
 
-  const handleVariantChange = (variant: ProductVariant, openModal = true) => {
+  // Group variants by unique color
+  const colorGroups = React.useMemo(() => {
+    const map = new Map<string, { colorName: { en: string; bn: string }; colorHex?: string; image?: string; variants: ProductVariant[] }>();
+    for (const v of product.variants) {
+      const key = (v.colorName?.en || "Default").trim();
+      if (!map.has(key)) {
+        map.set(key, {
+          colorName: v.colorName || { en: key, bn: key },
+          colorHex: v.colorHex,
+          image: v.image,
+          variants: [],
+        });
+      }
+      const group = map.get(key)!;
+      if (!group.image && v.image) group.image = v.image;
+      group.variants.push(v);
+    }
+    // Sort sizes within each color: M -> L -> XL -> others
+    const sizeRank = (s?: string) => {
+      const u = (s || "").toUpperCase();
+      if (u === "M") return 1;
+      if (u === "L") return 2;
+      if (u === "XL") return 3;
+      return 4;
+    };
+    for (const g of map.values()) {
+      g.variants.sort((a, b) => sizeRank(a.size) - sizeRank(b.size));
+    }
+    return Array.from(map.values());
+  }, [product.variants]);
+
+  const handleVariantChange = (variant: ProductVariant) => {
     setSelectedVariant(variant);
-    // If variant has its own image, switch active carousel image
     if (variant.image) {
       const imgIdx = product.images.indexOf(variant.image);
       if (imgIdx > -1) {
         setActiveImageIndex(imgIdx);
-      }
-      if (openModal) {
-        setPreviewImage(variant.image);
-        setPreviewTitle(
-          variant.colorName ? variant.colorName[locale] : variant.name[locale]
-        );
       }
     }
   };
@@ -121,37 +148,46 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
   const whatsappUrl = `https://wa.me/8801999101157?text=${whatsappText}`;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-      {/* Left: Gallery */}
-      <div className="lg:col-span-7 space-y-4">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      {/* Left: Compact Gallery */}
+      <div className="lg:col-span-5 space-y-3 max-w-md mx-auto w-full">
         {/* Main Image Frame */}
-        <div className="relative aspect-4/5 w-full bg-white rounded-3xl overflow-hidden border border-[#D7C5A5]/40 shadow-xs">
+        <div
+          onClick={() => {
+            const currentImg = product.images[activeImageIndex] || product.images[0];
+            if (currentImg) {
+              setZoomImage(currentImg);
+              setZoomLevel(1.5);
+            }
+          }}
+          className="relative aspect-4/5 w-full bg-white rounded-2xl overflow-hidden border border-[#D7C5A5]/40 shadow-xs cursor-zoom-in group"
+        >
           <Image
             src={product.images[activeImageIndex] || product.images[0]}
             alt={product.title[locale]}
             fill
             priority
             unoptimized={(product.images[activeImageIndex] || product.images[0] || "").startsWith("http")}
-            sizes="(max-width: 1024px) 100vw, 55vw"
-            className="object-cover object-center"
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="object-cover object-center group-hover:scale-103 transition-transform duration-300"
           />
-
-          
 
           <button
             type="button"
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               const currentImg = product.images[activeImageIndex] || product.images[0];
               if (currentImg) {
-                setPreviewImage(currentImg);
-                setPreviewTitle(product.title[locale]);
+                setZoomImage(currentImg);
+                setZoomLevel(1.5);
               }
             }}
             aria-label="Zoom image"
-            className="absolute top-4 left-4 p-3 rounded-full backdrop-blur-md bg-white/80 text-[#292B26] hover:bg-white hover:text-[#68734B] transition-all shadow-xs cursor-pointer"
-            title={locale === "bn" ? "বড় করে দেখুন" : "Click to view full photo"}
+            className="absolute top-3 left-3 p-2.5 rounded-full backdrop-blur-md bg-white/85 text-[#292B26] hover:bg-white hover:text-[#68734B] transition-all shadow-xs cursor-pointer flex items-center gap-1.5 text-[11px] font-semibold"
+            title={locale === "bn" ? "জুম করে দেখুন" : "Zoom texture"}
           >
-            <Maximize2 className="w-5 h-5" />
+            <Maximize2 className="w-4 h-4" />
+            <span className="hidden sm:inline">{locale === "bn" ? "জুম" : "Zoom"}</span>
           </button>
 
           <button
@@ -170,24 +206,31 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
 
         {/* Thumbnail Selector */}
         {product.images.length > 1 && (
-          <div className="flex items-center gap-3 overflow-x-auto pb-2">
+          <div className="flex items-center gap-2.5 overflow-x-auto pb-2">
             {product.images.map((img, idx) => (
               <button
                 key={idx}
                 type="button"
-                onClick={() => setActiveImageIndex(idx)}
-                className={`relative w-20 h-24 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
+                onClick={() => {
+                  setActiveImageIndex(idx);
+                  const matchedGroup = colorGroups.find((g) => g.image === img);
+                  if (matchedGroup) {
+                    setColorModalColor(matchedGroup.colorName.en);
+                  }
+                }}
+                className={`relative w-16 h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
                   activeImageIndex === idx
                     ? "border-[#68734B] ring-2 ring-[#68734B]/30"
-                    : "border-transparent opacity-70 hover:opacity-100"
+                    : "border-transparent opacity-75 hover:opacity-100"
                 }`}
               >
                 <Image
                   src={img}
                   alt={`${product.title[locale]} thumbnail ${idx + 1}`}
                   fill
+                  loading="lazy"
                   unoptimized={img.startsWith("http")}
-                  sizes="80px"
+                  sizes="64px"
                   className="object-cover"
                 />
               </button>
@@ -197,7 +240,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
       </div>
 
       {/* Right: Product Buy Box & Details */}
-      <div className="lg:col-span-5 space-y-6">
+      <div className="lg:col-span-7 space-y-5">
         {/* Category & Title */}
         <div>
           <Link
@@ -232,95 +275,60 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
           {product.shortDescription[locale]}
         </p>
 
-        {/* Variant Selection (Sizes & Colors) */}
-        {product.variants.length > 1 && (
-          <div className="space-y-4 border-t border-[#D7C5A5]/30 pt-4">
+        {/* Color Selection (Clean Color-Only Grid; tapping opens Size & Order Pop-up) */}
+        {colorGroups.length > 0 && (
+          <div className="space-y-3 border-t border-[#D7C5A5]/30 pt-4">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold uppercase tracking-wider text-[#465137]">
-                {locale === "bn" ? "ভেরিয়েন্ট নির্বাচন করুন:" : "Select Option / Size / Color:"}
+                {locale === "bn" ? "রং নির্বাচন করুন:" : "Select Color:"}
               </label>
-              {selectedVariant.colorName && (
-                <span className="text-xs text-[#68734B] font-medium">
-                  {selectedVariant.colorName[locale]}
-                </span>
-              )}
+              <span className="text-xs text-[#68734B] font-semibold">
+                {selectedVariant.colorName?.[locale] || ""} ({selectedVariant.size})
+              </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {[...product.variants]
-                .sort((a, b) => {
-                  const colorA = (a.colorName?.en || "").toLowerCase();
-                  const colorB = (b.colorName?.en || "").toLowerCase();
-                  if (colorA !== colorB) return colorA.localeCompare(colorB);
-                  const sizeRank = (s?: string) => {
-                    const u = (s || "").toUpperCase();
-                    if (u === "M") return 1;
-                    if (u === "L") return 2;
-                    if (u === "XL") return 3;
-                    return 4;
-                  };
-                  return sizeRank(a.size) - sizeRank(b.size);
-                })
-                .map((v) => {
-                const isSelected = selectedVariant.id === v.id;
+            <div className="flex flex-wrap gap-2">
+              {colorGroups.map((group) => {
+                const isColorSelected =
+                  (selectedVariant.colorName?.en || "Default") === group.colorName.en;
+                const allOutOfStock = group.variants.every((v) => !v.inStock);
+
                 return (
                   <button
-                    key={v.id}
+                    key={group.colorName.en}
                     type="button"
                     onClick={() => {
-                      if (!v.inStock) {
-                        setStockOutVariantName(v.name[locale]);
-                        return;
+                      const firstAvailable =
+                        group.variants.find((v) => v.inStock) || group.variants[0];
+                      if (firstAvailable) {
+                        handleVariantChange(firstAvailable);
                       }
-                      handleVariantChange(v, Boolean(v.image));
+                      setColorModalColor(group.colorName.en);
                     }}
-                    className={`flex items-center justify-between p-3 rounded-2xl border text-xs font-medium text-left transition-all cursor-pointer shadow-2xs ${
-                      isSelected
-                        ? "border-[#68734B] bg-[#68734B]/10 text-[#465137] ring-2 ring-[#68734B]"
-                        : "border-[#D7C5A5]/60 bg-white hover:border-[#68734B] hover:bg-[#FAF7F2]/60 text-[#292B26]"
-                    } ${!v.inStock ? "opacity-55 bg-gray-50" : ""}`}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
+                      isColorSelected
+                        ? "border-[#68734B] bg-[#68734B]/10 text-[#465137] ring-1 ring-[#68734B]"
+                        : "border-[#D7C5A5]/60 bg-white hover:border-[#68734B] text-[#292B26]"
+                    } ${allOutOfStock ? "opacity-55" : ""}`}
                   >
-                    <div className="flex items-center gap-2.5">
-                      {/* Color Thumbnail or Hex circle */}
-                      {v.image ? (
-                        <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-[#D7C5A5] shrink-0 bg-[#FAF7F2] shadow-2xs">
-                          <Image
-                            src={v.image}
-                            alt={v.name[locale]}
-                            fill
-                            className="object-cover"
-                            unoptimized={v.image.startsWith("http")}
-                          />
-                        </div>
-                      ) : v.colorHex ? (
-                        <span
-                          className="w-4 h-4 rounded-full border border-black/10 shrink-0 shadow-2xs"
-                          style={{ backgroundColor: v.colorHex }}
+                    {group.image ? (
+                      <div className="relative w-6 h-6 rounded-md overflow-hidden border border-[#D7C5A5] shrink-0">
+                        <Image
+                          src={group.image}
+                          alt={group.colorName[locale]}
+                          fill
+                          loading="lazy"
+                          className="object-cover"
+                          unoptimized={group.image.startsWith("http")}
                         />
-                      ) : null}
-
-                      <div className="flex flex-col">
-                        <span className="font-semibold text-xs text-[#292B26]">{v.name[locale]}</span>
-                        <span className="font-bold text-[#465137] text-[11px]">
-                          {formatPrice(v.price, locale)}
-                        </span>
                       </div>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      {v.image && (
-                        <span
-                          className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#68734B]/10 text-[#465137] text-[10px] font-semibold"
-                          title="Click to preview color picture"
-                        >
-                          <Eye className="w-3 h-3 text-[#68734B]" />
-                          <span>{locale === "bn" ? "ছবি" : "Photo"}</span>
-                        </span>
-                      )}
-                      {isSelected && (
-                        <span className="w-2 h-2 rounded-full bg-[#68734B]" />
-                      )}
-                    </div>
+                    ) : group.colorHex ? (
+                      <span
+                        className="w-4 h-4 rounded-full border border-black/10 shrink-0"
+                        style={{ backgroundColor: group.colorHex }}
+                      />
+                    ) : null}
+                    <span className="font-semibold">{group.colorName[locale]}</span>
                   </button>
                 );
               })}
@@ -484,77 +492,182 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
         </div>
       )}
 
-      {/* Color / Variant Image Lightbox Modal */}
-      {previewImage && (
+      {/* Color & Size Quick-Pick Pop-up Modal */}
+      {colorModalColor && (() => {
+        const activeGroup = colorGroups.find((g) => g.colorName.en === colorModalColor);
+        if (!activeGroup) return null;
+        const modalImg = activeGroup.image || product.images[activeImageIndex] || product.images[0];
+
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
+            onClick={() => setColorModalColor(null)}
+          >
+            <div
+              className="relative max-w-sm w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#D7C5A5]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setColorModalColor(null)}
+                className="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center shadow-md cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="w-4 h-4 stroke-[2.5]" />
+              </button>
+
+              <div className="px-4 py-2.5 bg-[#FAF7F2] border-b border-[#D7C5A5]/40 pr-12">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#465137] line-clamp-1">
+                  {activeGroup.colorName[locale]}
+                </span>
+              </div>
+
+              <div className="relative aspect-square w-full bg-[#FAF7F2]">
+                <Image
+                  src={modalImg}
+                  alt={activeGroup.colorName[locale]}
+                  fill
+                  className="object-cover"
+                  unoptimized={modalImg.startsWith("http")}
+                />
+              </div>
+
+              {/* Size Selection inside Pop-up */}
+              <div className="p-3.5 space-y-3 bg-white border-t border-[#D7C5A5]/30">
+                <div className="space-y-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#465137] block">
+                    {locale === "bn" ? "সাইজ বেছে নিন:" : "Choose Size:"}
+                  </span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {activeGroup.variants.map((v) => {
+                      const isSel = selectedVariant.id === v.id;
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => {
+                            if (!v.inStock) {
+                              setStockOutVariantName(v.name[locale]);
+                              return;
+                            }
+                            handleVariantChange(v);
+                          }}
+                          className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
+                            isSel
+                              ? "border-[#68734B] bg-[#68734B]/10 text-[#465137] ring-1 ring-[#68734B]"
+                              : "border-[#D7C5A5]/60 bg-white hover:border-[#68734B] text-[#292B26]"
+                          } ${!v.inStock ? "opacity-50 bg-gray-50" : ""}`}
+                        >
+                          <span>{v.size || "Standard"}</span>
+                          <span className="font-bold text-[#465137]">
+                            {v.inStock ? formatPrice(v.price, locale) : "Out"}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Add to Cart, Proceed, Keep Shopping */}
+                <div className="flex flex-col gap-2 pt-1">
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      disabled={!isAvailable}
+                      onClick={() => {
+                        handleAddToCart();
+                        setColorModalColor(null);
+                      }}
+                      className="py-2 px-3 rounded-full bg-[#68734B] hover:bg-[#465137] text-white text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5" />
+                      <span>{t.common.addToCart}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!isAvailable}
+                      onClick={() => {
+                        setColorModalColor(null);
+                        handleBuyNow();
+                      }}
+                      className="py-2 px-3 rounded-full bg-[#292B26] hover:bg-black text-white text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                    >
+                      <Zap className="w-3.5 h-3.5 text-[#D7C5A5]" />
+                      <span>{locale === "bn" ? "অর্ডার করুন" : "Proceed"}</span>
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setColorModalColor(null)}
+                    className="w-full py-1.5 rounded-full border border-[#D7C5A5] text-[11px] font-semibold text-[#465137] hover:bg-[#FAF7F2] cursor-pointer"
+                  >
+                    {locale === "bn" ? "শপিং চালিয়ে যান" : "Keep Shopping"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Magnifying Fabric Texture Zoom Modal */}
+      {zoomImage && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150"
-          onClick={() => setPreviewImage(null)}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150"
+          onClick={() => setZoomImage(null)}
         >
-          {/* Compact Popup Card (Half Size) */}
           <div
-            className="relative max-w-xs sm:max-w-sm w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#D7C5A5]"
+            className="relative max-w-xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#D7C5A5]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Prominent Cross Button on Top-Right Corner */}
-            <button
-              type="button"
-              onClick={() => setPreviewImage(null)}
-              className="absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center backdrop-blur-sm transition-transform active:scale-95 shadow-md cursor-pointer"
-              title={locale === "bn" ? "বন্ধ করুন" : "Close"}
-              aria-label="Close Preview"
-            >
-              <X className="w-4 h-4 stroke-[2.5]" />
-            </button>
-
-            {/* Header info badge */}
-            <div className="px-3.5 py-2.5 bg-[#FAF7F2] border-b border-[#D7C5A5]/40 pr-12">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#465137] line-clamp-1">
-                {previewTitle || product.title[locale]}
+            <div className="px-4 py-2.5 bg-[#FAF7F2] border-b border-[#D7C5A5]/40 flex items-center justify-between">
+              <span className="text-xs font-bold text-[#465137]">
+                {locale === "bn" ? "ফেব্রিক জুম ভিউ" : "Fabric Texture Zoom"} ({Math.round(zoomLevel * 100)}%)
               </span>
-            </div>
-
-            {/* Photo Container */}
-            <div className="relative aspect-square w-full bg-[#FAF7F2]">
-              <Image
-                src={previewImage}
-                alt={previewTitle || product.title[locale]}
-                fill
-                className="object-cover"
-                unoptimized={previewImage.startsWith("http")}
-              />
-            </div>
-
-            {/* Compact Footer with Pick & Close */}
-            <div className="p-3 bg-white border-t border-[#D7C5A5]/30 flex items-center justify-between gap-2">
-              <div className="flex flex-col min-w-0">
-                <span className="font-bold text-[#465137] text-xs">
-                  {formatPrice(currentPrice, locale)}
-                </span>
-                <span className="text-[10px] text-[#77786F] truncate">
-                  {selectedVariant.name[locale]}
-                </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel((z) => Math.max(1, Number((z - 0.5).toFixed(1))))}
+                  className="p-1.5 rounded-full bg-white border border-[#D7C5A5] text-[#465137] hover:bg-[#FAF7F2] cursor-pointer"
+                  title="Zoom Out"
+                >
+                  <ZoomOut className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomLevel((z) => Math.min(2.5, Number((z + 0.5).toFixed(1))))}
+                  className="p-1.5 rounded-full bg-white border border-[#D7C5A5] text-[#465137] hover:bg-[#FAF7F2] cursor-pointer"
+                  title="Zoom In"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomImage(null)}
+                  className="p-1.5 rounded-full bg-black/70 text-white hover:bg-black ml-1 cursor-pointer"
+                  title="Close"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setPreviewImage(null)}
-                  className="px-2.5 py-1.5 border border-[#D7C5A5] rounded-full text-[11px] font-medium text-[#465137] hover:bg-[#FAF7F2] transition-colors"
-                >
-                  {locale === "bn" ? "অন্য দেখুন" : "Browse More"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPreviewImage(null);
-                    handleAddToCart();
-                  }}
-                  className="px-3 py-1.5 bg-[#465137] hover:bg-[#68734B] text-white rounded-full text-[11px] font-semibold flex items-center gap-1 shadow-xs transition-colors cursor-pointer"
-                >
-                  <ShoppingBag className="w-3 h-3" />
-                  <span>{locale === "bn" ? "অর্ডার করুন" : "Add to Cart"}</span>
-                </button>
+            </div>
+
+            <div className="relative aspect-4/5 w-full bg-[#FAF7F2] overflow-auto">
+              <div
+                className="relative w-full h-full transition-transform duration-200 origin-center"
+                style={{ transform: `scale(${zoomLevel})` }}
+              >
+                <Image
+                  src={zoomImage}
+                  alt={product.title[locale]}
+                  fill
+                  className="object-cover"
+                  unoptimized={zoomImage.startsWith("http")}
+                />
               </div>
             </div>
           </div>
