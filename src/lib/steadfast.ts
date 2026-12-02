@@ -412,14 +412,19 @@ export async function checkSteadfastOrderStatus(orderId: string): Promise<{
 
     const data = await res.json().catch(() => null);
     if (res.ok && data?.delivery_status) {
-      await supabase
-        .from("orders")
-        .update({
-          steadfast_status: data.delivery_status,
-          steadfast_last_checked_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", orderId);
+      const updates: Record<string, any> = {
+        steadfast_status: data.delivery_status,
+        steadfast_last_checked_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      if (data.delivery_status === "delivered") {
+        updates.status = "delivered";
+        updates.payment_status = "paid";
+      } else if (data.delivery_status === "cancelled") {
+        updates.status = "cancelled";
+      }
+
+      await supabase.from("orders").update(updates).eq("id", orderId);
 
       return {
         success: true,
