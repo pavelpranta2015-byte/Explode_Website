@@ -41,6 +41,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
   // Popup Modal State for Color / Image Preview
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [previewTitle, setPreviewTitle] = useState<string>("");
+  const [stockOutVariantName, setStockOutVariantName] = useState<string | null>(null);
 
   // Selected Variant state
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
@@ -246,19 +247,38 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {product.variants.map((v) => {
+              {[...product.variants]
+                .sort((a, b) => {
+                  const colorA = (a.colorName?.en || "").toLowerCase();
+                  const colorB = (b.colorName?.en || "").toLowerCase();
+                  if (colorA !== colorB) return colorA.localeCompare(colorB);
+                  const sizeRank = (s?: string) => {
+                    const u = (s || "").toUpperCase();
+                    if (u === "M") return 1;
+                    if (u === "L") return 2;
+                    if (u === "XL") return 3;
+                    return 4;
+                  };
+                  return sizeRank(a.size) - sizeRank(b.size);
+                })
+                .map((v) => {
                 const isSelected = selectedVariant.id === v.id;
                 return (
                   <button
                     key={v.id}
                     type="button"
-                    onClick={() => handleVariantChange(v, Boolean(v.image))}
-                    disabled={!v.inStock}
+                    onClick={() => {
+                      if (!v.inStock) {
+                        setStockOutVariantName(v.name[locale]);
+                        return;
+                      }
+                      handleVariantChange(v, Boolean(v.image));
+                    }}
                     className={`flex items-center justify-between p-3 rounded-2xl border text-xs font-medium text-left transition-all cursor-pointer shadow-2xs ${
                       isSelected
                         ? "border-[#68734B] bg-[#68734B]/10 text-[#465137] ring-2 ring-[#68734B]"
                         : "border-[#D7C5A5]/60 bg-white hover:border-[#68734B] hover:bg-[#FAF7F2]/60 text-[#292B26]"
-                    } ${!v.inStock ? "opacity-40 cursor-not-allowed bg-gray-50" : ""}`}
+                    } ${!v.inStock ? "opacity-55 bg-gray-50" : ""}`}
                   >
                     <div className="flex items-center gap-2.5">
                       {/* Color Thumbnail or Hex circle */}
@@ -429,6 +449,40 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Stock Out Pop-out Modal */}
+      {stockOutVariantName && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+          onClick={() => setStockOutVariantName(null)}
+        >
+          <div
+            className="max-w-xs w-full bg-white rounded-2xl p-5 shadow-2xl border border-red-200 text-center space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto font-bold text-lg">
+              !
+            </div>
+            <h3 className="font-serif-heading font-bold text-base text-[#292B26]">
+              {locale === "bn" ? "স্টক শেষ!" : "Stock Out"}
+            </h3>
+            <p className="text-xs text-[#77786F]">
+              {locale === "bn"
+                ? `দুঃখিত, "${stockOutVariantName}" বর্তমানে স্টকে নেই। অনুগ্রহ করে অন্য কালার বা সাইজ বেছে নিন।`
+                : `Sorry, "${stockOutVariantName}" is currently out of stock. Please choose another color or size.`}
+            </p>
+            <button
+              type="button"
+              onClick={() => setStockOutVariantName(null)}
+              className="w-full py-2 rounded-full bg-[#465137] hover:bg-[#68734B] text-white text-xs font-bold cursor-pointer"
+            >
+              {locale === "bn" ? "ঠিক আছে" : "Okay"}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Color / Variant Image Lightbox Modal */}
       {previewImage && (

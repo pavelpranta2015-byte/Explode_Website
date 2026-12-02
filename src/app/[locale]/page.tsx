@@ -94,9 +94,9 @@ export default async function HomePage({ params }: HomePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <HeroBanner locale={locale} />
-
       <AnniversarySaleBanner locale={locale} />
+
+      <HeroBanner locale={locale} />
 
       <FeaturedCategories categories={categories} locale={locale} />
 

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Locale } from "@/types";
-import { ArrowRight, Calendar, Gift, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, Gift } from "lucide-react";
 
 interface AnniversarySaleBannerProps {
   locale: Locale;
@@ -22,7 +22,6 @@ export const AnniversarySaleBanner: React.FC<AnniversarySaleBannerProps> = ({
             {/* Left: Anniversary Message */}
             <div className="text-center md:text-left space-y-1.5 max-w-xl">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#68734B]">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                 <span>
                   {locale === "bn"
                     ? "আমাদের সাথে থাকার জন্য ধন্যবাদ!"
@@ -45,7 +44,7 @@ export const AnniversarySaleBanner: React.FC<AnniversarySaleBannerProps> = ({
 
             {/* Center: Discount Ticket & Date */}
             <div className="flex flex-col sm:flex-row items-center gap-3">
-              <div className="px-5 py-2.5 rounded-2xl bg-[#465137] text-white border border-dashed border-[#D7C5A5]/70 text-center shadow-xs">
+              <div className="px-5 py-2.5 rounded-2xl bg-[#465137] text-white border border-dashed border-[#D7C5A5]/70 text-center shadow-sm animate-pulse">
                 <span className="block text-[10px] uppercase tracking-wider text-[#D7C5A5] font-semibold">
                   {locale === "bn" ? "উপভোগ করুন" : "Enjoy"}
                 </span>
