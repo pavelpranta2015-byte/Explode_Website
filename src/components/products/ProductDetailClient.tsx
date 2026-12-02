@@ -167,7 +167,6 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
             alt={product.title[locale]}
             fill
             priority
-            unoptimized={(product.images[activeImageIndex] || product.images[0] || "").startsWith("http")}
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover object-center group-hover:scale-103 transition-transform duration-300"
           />
@@ -229,7 +228,6 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                   alt={`${product.title[locale]} thumbnail ${idx + 1}`}
                   fill
                   loading="lazy"
-                  unoptimized={img.startsWith("http")}
                   sizes="64px"
                   className="object-cover"
                 />
@@ -318,8 +316,8 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                           alt={group.colorName[locale]}
                           fill
                           loading="lazy"
+                          sizes="32px"
                           className="object-cover"
-                          unoptimized={group.image.startsWith("http")}
                         />
                       </div>
                     ) : group.colorHex ? (
