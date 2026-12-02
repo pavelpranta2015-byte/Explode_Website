@@ -5,6 +5,7 @@ import { Locale } from "@/types";
 import { isValidLocale, getTranslations } from "@/lib/i18n";
 import { productService, categoryService, reviewService } from "@/services/api";
 import { HeroBanner } from "@/components/homepage/HeroBanner";
+import { AnniversarySaleBanner } from "@/components/homepage/AnniversarySaleBanner";
 import { FeaturedCategories } from "@/components/homepage/FeaturedCategories";
 import { BrandStory } from "@/components/homepage/BrandStory";
 import { WhyChooseUs } from "@/components/homepage/WhyChooseUs";
@@ -94,6 +95,8 @@ export default async function HomePage({ params }: HomePageProps) {
       />
 
       <HeroBanner locale={locale} />
+
+      <AnniversarySaleBanner locale={locale} />
 
       <FeaturedCategories categories={categories} locale={locale} />
 
