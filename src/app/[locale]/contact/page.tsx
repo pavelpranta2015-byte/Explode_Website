@@ -47,7 +47,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
       <div className="bg-[#FAF7F2] border-b border-[#D7C5A5]/40 py-10 md:py-14 text-center">
         <div className="max-w-3xl mx-auto px-4 space-y-2">
           <span className="text-xs uppercase tracking-widest text-[#68734B] font-bold">
-            {locale === "bn" ? "যোগাযোগ ও কাস্টমার কেয়ার" : "Customer Support & Inquiries"}
+            {locale === "bn" ? "যোগাযোগ ও কাস্টমার কেয়ার" : "Customer Support and Inquiries"}
           </span>
           <h1 className="font-serif-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#292B26]">
             {t.nav.contact}

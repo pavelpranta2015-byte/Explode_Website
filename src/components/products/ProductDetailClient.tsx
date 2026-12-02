@@ -39,7 +39,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
   // Active image index
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  // Popup Modal State for Color & Size Quick-Pick
+  // Popup Modal State for Color and Size Quick-Pick
   const [colorModalColor, setColorModalColor] = useState<string | null>(null);
   // Magnifying Zoom Modal State for Main Image
   const [zoomImage, setZoomImage] = useState<string | null>(null);
@@ -239,9 +239,9 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
         )}
       </div>
 
-      {/* Right: Product Buy Box & Details */}
+      {/* Right: Product Buy Box and Details */}
       <div className="lg:col-span-7 space-y-5">
-        {/* Category & Title */}
+        {/* Category and Title */}
         <div>
           <Link
             href={`/${locale}/category/${product.categorySlug}`}
@@ -275,7 +275,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
           {product.shortDescription[locale]}
         </p>
 
-        {/* Color Selection (Clean Color-Only Grid; tapping opens Size & Order Pop-up) */}
+        {/* Color Selection (Clean Color-Only Grid; tapping opens Size and Order Pop-up) */}
         {colorGroups.length > 0 && (
           <div className="space-y-3 border-t border-[#D7C5A5]/30 pt-4">
             <div className="flex items-center justify-between">
@@ -336,7 +336,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
           </div>
         )}
 
-        {/* Quantity Selector & Stock Indicator */}
+        {/* Quantity Selector and Stock Indicator */}
         <div className="flex items-center gap-4 pt-2">
           <div className="flex items-center border border-[#D7C5A5]/60 rounded-full bg-white p-1 shadow-2xs">
             <button
@@ -372,7 +372,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
           </div>
         </div>
 
-        {/* Action Buttons: Add to Cart & Buy Now */}
+        {/* Action Buttons: Add to Cart and Buy Now */}
         <div className="space-y-3 pt-2">
           <div className="flex flex-col sm:flex-row gap-3">
             <button
@@ -425,7 +425,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
 
         {/* Product Attributes Accordion / Cards */}
         <div className="space-y-3 pt-4 border-t border-[#D7C5A5]/30 text-xs">
-          {/* Material & Fabric */}
+          {/* Material and Fabric */}
           <div className="bg-white p-3.5 rounded-xl border border-[#D7C5A5]/40 space-y-1">
             <span className="font-bold text-[#465137] block">
               {t.product.fabricMaterial}:
@@ -443,7 +443,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
             </div>
           )}
 
-          {/* Delivery & Returns Info */}
+          {/* Delivery and Returns Info */}
           <div className="bg-[#FAF7F2] p-3.5 rounded-xl border border-[#D7C5A5]/40 space-y-2">
             <div className="flex items-center gap-2 text-[#465137] font-semibold">
               <Truck className="w-4 h-4 text-[#68734B]" />
@@ -492,7 +492,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
         </div>
       )}
 
-      {/* Color & Size Quick-Pick Pop-up Modal */}
+      {/* Color and Size Quick-Pick Pop-up Modal */}
       {colorModalColor && (() => {
         const activeGroup = colorGroups.find((g) => g.colorName.en === colorModalColor);
         if (!activeGroup) return null;

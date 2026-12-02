@@ -14,7 +14,7 @@ export const AnniversarySaleBanner: React.FC<AnniversarySaleBannerProps> = ({
     <section className="py-6 sm:py-8 bg-[#FAF7F2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-white border border-[#D7C5A5]/60 shadow-sm">
-          {/* Subtle decorative olive & gold accents */}
+          {/* Subtle decorative olive and gold accents */}
           <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#465137]/10 pointer-events-none" />
           <div className="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-[#D7C5A5]/20 pointer-events-none" />
 
@@ -42,7 +42,7 @@ export const AnniversarySaleBanner: React.FC<AnniversarySaleBannerProps> = ({
               </p>
             </div>
 
-            {/* Center: Discount Ticket & Date */}
+            {/* Center: Discount Ticket and Date */}
             <div className="flex flex-col sm:flex-row items-center gap-3">
               <div className="px-5 py-2.5 rounded-2xl bg-[#465137] text-white border border-dashed border-[#D7C5A5]/70 text-center shadow-sm animate-pulse">
                 <span className="block text-[10px] uppercase tracking-wider text-[#D7C5A5] font-semibold">

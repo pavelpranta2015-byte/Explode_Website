@@ -17,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
     <footer className="bg-[#292B26] text-[#FAF7F2] border-t border-[#465137]/30 pt-16 pb-8 overflow-hidden w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#465137]/40">
-          {/* Brand Info & Official Logo */}
+          {/* Brand Info and Official Logo */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <div className="relative w-14 h-14 shrink-0 rounded-full overflow-hidden bg-black border border-[#68734B]/40 shadow-xs">
@@ -65,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
             </div>
           </div>
 
-          {/* Customer Service & Policies */}
+          {/* Customer Service and Policies */}
           <div className="space-y-4">
             <h4 className="font-serif-heading text-base font-semibold text-[#D7C5A5]">
               {t.footer.customerService}
@@ -166,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
           </div>
         </div>
 
-        {/* Bottom Bar: Payments & Copyright */}
+        {/* Bottom Bar: Payments and Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/60">
           <p>© 2026 {t.footer.allRights}</p>
           <div className="flex items-center gap-3">

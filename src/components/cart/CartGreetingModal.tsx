@@ -53,7 +53,7 @@ export const CartGreetingModal: React.FC<CartGreetingModalProps> = ({ locale }) 
           <X className="w-5 h-5" />
         </button>
 
-        {/* Greeting Icon & Title */}
+        {/* Greeting Icon and Title */}
         <div className="flex flex-col items-center space-y-2">
           <div className="w-13 h-13 rounded-full bg-[#68734B]/10 text-[#68734B] flex items-center justify-center">
             <CheckCircle2 className="w-7 h-7" />

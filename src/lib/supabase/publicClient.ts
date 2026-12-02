@@ -1,7 +1,7 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 /**
- * Clean, Universal Supabase Read-Client for data queries (Server & Client safe)
+ * Clean, Universal Supabase Read-Client for data queries (Server and Client safe)
  * Uses public anon key so it can run during static generation, server components,
  * and client components without depending on next/headers cookies.
  */

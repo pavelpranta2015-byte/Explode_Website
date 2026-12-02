@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     const serverShippingFee = deliveryZone === "inside" ? 80 : 130;
     const supabase = await createAdminClient();
 
-    // Calculate item prices & subtotal strictly on the server
+    // Calculate item prices and subtotal strictly on the server
     const verifiedItems: any[] = [];
     let serverSubtotal = 0;
 

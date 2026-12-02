@@ -181,7 +181,7 @@ export async function bookOrderWithSteadfastLock(orderId: string): Promise<BookO
   }
 
   try {
-    // 2. Validate & prepare Steadfast payload from DB order record
+    // 2. Validate and prepare Steadfast payload from DB order record
     const invoice = String(lockedOrder.order_number || "").trim();
     if (!/^[a-zA-Z0-9_-]{1,100}$/.test(invoice)) {
       throw new Error("Invalid invoice format for Steadfast.");

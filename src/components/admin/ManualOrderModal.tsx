@@ -27,7 +27,7 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
   onClose,
   onOrderCreated,
 }) => {
-  // Customer & Delivery Info
+  // Customer and Delivery Info
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [orderSource, setOrderSource] = useState<"whatsapp" | "messenger" | "phone" | "other">("whatsapp");
@@ -196,11 +196,11 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
             </div>
           )}
 
-          {/* Customer & Order Source */}
+          {/* Customer and Order Source */}
           <div className="space-y-3">
             <h3 className="font-bold uppercase tracking-wider text-[11px] text-[#465137] flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-[#68734B]" />
-              <span>Customer & Channel</span>
+              <span>Customer and Channel</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -244,7 +244,7 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
             </div>
           </div>
 
-          {/* Delivery & Address */}
+          {/* Delivery and Address */}
           <div className="space-y-3 pt-3 border-t border-[#D7C5A5]/30">
             <h3 className="font-bold uppercase tracking-wider text-[11px] text-[#465137] flex items-center gap-1.5">
               <Truck className="w-3.5 h-3.5 text-[#68734B]" />
@@ -420,7 +420,7 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
             )}
           </div>
 
-          {/* Payment & Order Summary */}
+          {/* Payment and Order Summary */}
           <div className="p-4 bg-[#FAF7F2] rounded-2xl border border-[#D7C5A5]/40 space-y-2.5">
             <div className="flex justify-between items-center text-xs">
               <span className="text-[#77786F]">Items Subtotal:</span>

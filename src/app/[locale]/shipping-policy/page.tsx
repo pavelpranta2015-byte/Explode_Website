@@ -50,7 +50,7 @@ export default async function ShippingPolicyPage({ params }: PolicyPageProps) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D7C5A5]/40 shadow-xs space-y-8 text-sm sm:text-base text-[#77786F] leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "ডেলিভারি চার্জ ও সময়সীমা" : "Rates & Delivery Timelines"}</h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "ডেলিভারি চার্জ ও সময়সীমা" : "Rates and Delivery Timelines"}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#D7C5A5]/40 space-y-1">
                 <span className="font-bold text-[#292B26] block">Inside Dhaka</span>
@@ -65,13 +65,13 @@ export default async function ShippingPolicyPage({ params }: PolicyPageProps) {
               <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-[#D7C5A5]/40 space-y-1">
                 <span className="font-bold text-[#292B26] block">Outside Dhaka (All BD)</span>
                 <p className="text-xs text-[#465137] font-semibold">৳130 (3–5 Working Days)</p>
-                <p className="text-[11px] text-[#77786F]">All 64 district headquarters & upazilas</p>
+                <p className="text-[11px] text-[#77786F]">All 64 district headquarters and upazilas</p>
               </div>
             </div>
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "অর্ডার প্রসেসিং ও কনফার্মেশন" : "Order Processing & Call Confirmation"}</h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "অর্ডার প্রসেসিং ও কনফার্মেশন" : "Order Processing and Call Confirmation"}</h2>
             <p>
               {locale === "bn"
                 ? "আমাদের ওয়েবসাইটে অর্ডার সাবমিট করার পর, কুরিয়ারে পার্সেল হ্যান্ডওভার করার পূর্বে আমাদের কাস্টমার কেয়ার টিম ফোন করে ঠিকানা ও প্রোডাক্ট কনফার্ম করে নেবে। কোনো কারণে ফোনে সংযোগ না পাওয়া গেলে অর্ডারটি হোল্ড রাখা হতে পারে।"
@@ -80,7 +80,7 @@ export default async function ShippingPolicyPage({ params }: PolicyPageProps) {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "পার্সেল রিসিভ ও ডেলিভারি পার্টনার" : "Parcel Inspection & Couriers"}</h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "পার্সেল রিসিভ ও ডেলিভারি পার্টনার" : "Parcel Inspection and Couriers"}</h2>
             <p>
               {locale === "bn"
                 ? "আমরা বিশ্বস্ত কুরিয়ার পার্টনারদের (Steadfast Courier, RedX, Pathao) মাধ্যমে পণ্য ডেলিভারি করি। ডেলিভারিম্যানের সামনে পার্সেলটি দেখে চেক করে নেওয়ার অনুরোধ করা হচ্ছে।"

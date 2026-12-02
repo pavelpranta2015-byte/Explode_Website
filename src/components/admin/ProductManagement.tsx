@@ -43,7 +43,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any | null>(null);
 
-  // Quick edit state (inline price & stock)
+  // Quick edit state (inline price and stock)
   const [quickEditingId, setQuickEditingId] = useState<string | null>(null);
   const [quickPrice, setQuickPrice] = useState<number>(0);
   const [quickStock, setQuickStock] = useState<number>(0);
@@ -90,7 +90,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
     };
   }, [products]);
 
-  // Filtered & Sorted Products
+  // Filtered and Sorted Products
   const filteredProducts = useMemo(() => {
     let list = [...products];
 
@@ -313,7 +313,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
         </div>
       </div>
 
-      {/* Action Header & Search Bar */}
+      {/* Action Header and Search Bar */}
       <div className="bg-white p-5 rounded-2xl border border-[#D7C5A5]/40 shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
@@ -454,7 +454,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
 
                   return (
                     <tr key={p.id} className="hover:bg-[#FAF7F2]/40 transition-colors">
-                      {/* Product Thumbnail & Title */}
+                      {/* Product Thumbnail and Title */}
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
                           <div className="relative w-12 h-14 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-200">
@@ -577,7 +577,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
                               type="button"
                               onClick={() => startQuickEdit(p)}
                               className="px-2 py-1 rounded border border-[#D7C5A5] hover:bg-[#FAF7F2] text-[10px] font-semibold text-[#465137]"
-                              title="Quick Edit Price & Stock"
+                              title="Quick Edit Price and Stock"
                             >
                               Quick Edit
                             </button>

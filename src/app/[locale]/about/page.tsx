@@ -42,7 +42,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <div className="bg-[#465137] text-white py-14 md:py-20 text-center">
         <div className="max-w-4xl mx-auto px-4 space-y-4">
           <span className="text-xs uppercase tracking-widest text-[#D7C5A5] font-semibold">
-            {locale === "bn" ? "আমাদের পরিচিতি ও অঙ্গীকার" : "Our Heritage & Story"}
+            {locale === "bn" ? "আমাদের পরিচিতি ও অঙ্গীকার" : "Our Heritage and Story"}
           </span>
           <h1 className="font-serif-heading text-3xl sm:text-4xl md:text-5xl font-bold">
             {t.brand.name}

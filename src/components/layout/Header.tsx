@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
-            {/* Left: Mobile Menu Button & Official Logo */}
+            {/* Left: Mobile Menu Button and Official Logo */}
             <div className="flex items-center gap-3">
               <button
                 type="button"

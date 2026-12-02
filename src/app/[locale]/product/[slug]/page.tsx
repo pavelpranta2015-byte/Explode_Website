@@ -171,7 +171,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <ProductDetailClient product={product} locale={locale} />
       </div>
 
-      {/* Product In-Depth Description & Specifications */}
+      {/* Product In-Depth Description and Specifications */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D7C5A5]/40 shadow-xs space-y-8">
           <div>

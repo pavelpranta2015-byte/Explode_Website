@@ -19,7 +19,7 @@
     "mosscrepe": "Mosscrepe Hijabs",
     "printed": "Printed Hijabs",
     "plain": "Shawl Hijabs",
-    "floralTextured": "Floral & Textured",
+    "floralTextured": "Floral and Textured",
     "salatSuits": "Salat Suit",
     "khimarSets": "Kaftan Khimar",
     "abayas": "Abayas",
@@ -167,15 +167,15 @@
   "product": {
     "sku": "SKU",
     "category": "Category",
-    "fabricMaterial": "Fabric & Material",
-    "measurements": "Measurements & Dimensions",
+    "fabricMaterial": "Fabric and Material",
+    "measurements": "Measurements and Dimensions",
     "care": "Care Instructions",
-    "deliveryReturn": "Delivery & Returns",
+    "deliveryReturn": "Delivery and Returns",
     "dhakaDelivery": "Dhaka Delivery: 24–48 hours (৳80)",
     "outsideDhakaDelivery": "Outside Dhaka: 3–5 working days (৳130)",
     "returnPolicy": "Easy 3-day exchange for defect or size mismatch.",
     "relatedProducts": "You May Also Like",
-    "customerReviews": "Customer Feedback & Photos",
+    "customerReviews": "Customer Feedback and Photos",
     "authenticTag": "100% Genuine EXPLODE Design"
   },
   "wishlist": {
@@ -222,9 +222,9 @@
     "allRights": "All rights reserved. EXPLODE.",
     "policies": {
       "shipping": "Shipping Policy",
-      "returns": "Return & Exchange Policy",
+      "returns": "Return and Exchange Policy",
       "privacy": "Privacy Policy",
-      "terms": "Terms & Conditions",
+      "terms": "Terms and Conditions",
       "sizeGuide": "Size and Measurement Guide",
       "faq": "Frequently Asked Questions"
     }

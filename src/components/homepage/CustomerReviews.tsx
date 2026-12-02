@@ -17,7 +17,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
           <span className="text-xs font-bold uppercase tracking-widest text-[#68734B]">
-            {locale === "bn" ? "বাস্তব গ্রাহকদের অভিজ্ঞতা" : "Sisterhood Love & Feedback"}
+            {locale === "bn" ? "বাস্তব গ্রাহকদের অভিজ্ঞতা" : "Sisterhood Love and Feedback"}
           </span>
           <h2 className="font-serif-heading text-2xl sm:text-3xl md:text-4xl font-bold text-[#292B26]">
             {locale === "bn" ? "গ্রাহকেরা যা বলছেন" : "What Our Valued Customers Say"}
@@ -50,7 +50,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({
                 </p>
               </div>
 
-              {/* Author & Verification */}
+              {/* Author and Verification */}
               <div className="pt-3 border-t border-[#D7C5A5]/30 flex items-center justify-between">
                 <div>
                   <h4 className="font-semibold text-xs text-[#292B26]">

@@ -112,7 +112,7 @@ export const InventoryDashboard: React.FC<InventoryDashboardProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#D7C5A5]/40 shadow-xs">
         <div>
           <h2 className="text-xl font-bold font-serif-heading text-[#292B26]">
-            Variant Inventory & Stock Control
+            Variant Inventory and Stock Control
           </h2>
           <p className="text-xs text-[#77786F] mt-1">
             Monitor real-time inventory per size and color. Edit quantities in bulk and click Save.
@@ -168,7 +168,7 @@ export const InventoryDashboard: React.FC<InventoryDashboardProps> = ({
           <table className="w-full text-left text-xs text-[#292B26]">
             <thead className="bg-[#FAF7F2] border-b border-[#D7C5A5]/30 uppercase tracking-wider text-[11px] font-bold text-[#465137]">
               <tr>
-                <th className="px-5 py-3.5">Product & Variant</th>
+                <th className="px-5 py-3.5">Product and Variant</th>
                 <th className="px-5 py-3.5">Color</th>
                 <th className="px-5 py-3.5">Size</th>
                 <th className="px-5 py-3.5">Price</th>

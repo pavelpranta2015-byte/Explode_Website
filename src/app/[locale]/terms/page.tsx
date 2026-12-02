@@ -60,7 +60,7 @@ export default async function TermsPage({ params }: PolicyPageProps) {
 
           <section className="space-y-3">
             <h3 className="font-serif-heading font-bold text-lg text-[#292B26]">
-              {locale === "bn" ? "২. পণ্যের বিবরণ ও রঙ" : "2. Product Imagery & Color Accuracy"}
+              {locale === "bn" ? "২. পণ্যের বিবরণ ও রঙ" : "2. Product Imagery and Color Accuracy"}
             </h3>
             <p>
               {locale === "bn"
@@ -71,7 +71,7 @@ export default async function TermsPage({ params }: PolicyPageProps) {
 
           <section className="space-y-3">
             <h3 className="font-serif-heading font-bold text-lg text-[#292B26]">
-              {locale === "bn" ? "৩. অর্ডার ও বাতিলকরণ" : "3. Orders & Cancellations"}
+              {locale === "bn" ? "৩. অর্ডার ও বাতিলকরণ" : "3. Orders and Cancellations"}
             </h3>
             <p>
               {locale === "bn"

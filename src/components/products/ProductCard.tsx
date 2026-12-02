@@ -176,7 +176,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, locale }) => 
           )}
         </div>
 
-        {/* Price & Mobile Add Button */}
+        {/* Price and Mobile Add Button */}
         <div className="flex items-center justify-between pt-1.5 sm:pt-2 border-t border-[#D7C5A5]/20">
           <div className="flex items-baseline gap-1 sm:gap-2">
             <span className="text-sm sm:text-lg font-bold text-[#465137]">

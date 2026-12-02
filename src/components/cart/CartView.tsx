@@ -147,7 +147,7 @@ export const CartView: React.FC<CartViewProps> = ({ locale }) => {
                   key={item.id}
                   className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  {/* Thumbnail & Title */}
+                  {/* Thumbnail and Title */}
                   <div className="flex items-center gap-4">
                     <div className="relative w-20 h-24 rounded-xl overflow-hidden bg-[#FAF7F2] shrink-0 border border-[#D7C5A5]/30">
                       <Image
@@ -192,7 +192,7 @@ export const CartView: React.FC<CartViewProps> = ({ locale }) => {
                     </div>
                   </div>
 
-                  {/* Quantity & Total */}
+                  {/* Quantity and Total */}
                   <div className="flex items-center justify-between sm:justify-end gap-6 pt-2 sm:pt-0">
                     <div className="flex items-center border border-[#D7C5A5]/60 rounded-full bg-white p-0.5 shadow-2xs">
                       <button
@@ -357,7 +357,7 @@ export const CartView: React.FC<CartViewProps> = ({ locale }) => {
             <p className="text-[11px] text-[#77786F] text-center">
               {locale === "bn"
                 ? "ক্যাশ অন ডেলিভারি এবং বিকাশ/নগদ ম্যানুয়াল পেমেন্ট সুবিধা রয়েছে।"
-                : "Supports Cash on Delivery & bKash / Nagad payment."}
+                : "Supports Cash on Delivery and bKash / Nagad payment."}
             </p>
           </div>
         </div>

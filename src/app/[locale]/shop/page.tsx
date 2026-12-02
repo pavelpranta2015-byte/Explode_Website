@@ -57,7 +57,7 @@ export default async function ShopPage({ params }: ShopPageProps) {
         </div>
       </div>
 
-      {/* Interactive Shop Filters & Grid wrapped in Suspense */}
+      {/* Interactive Shop Filters and Grid wrapped in Suspense */}
       <Suspense
         fallback={
           <div className="max-w-7xl mx-auto px-4 py-16 text-center text-sm text-[#77786F]">

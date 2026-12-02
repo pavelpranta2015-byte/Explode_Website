@@ -446,7 +446,7 @@ export const PRODUCTS: Product[] = [
     price: 580,
     categorySlug: "ready-hijab",
     categoryName: {
-      en: "Floral & Textured Hijabs",
+      en: "Floral and Textured Hijabs",
       bn: "ফ্লোরাল ও টেক্সচার্ড হিজাব",
     },
     tags: ["floral", "textured", "ready-to-wear", "new-arrival"],
@@ -528,7 +528,7 @@ export const PRODUCTS: Product[] = [
     price: 580,
     categorySlug: "shawl-hijab",
     categoryName: {
-      en: "Plain Hijabs & Shawls",
+      en: "Plain Hijabs and Shawls",
       bn: "প্লেইন হিজাব ও শাল",
     },
     tags: ["satin", "shawl", "party-wear"],
@@ -586,7 +586,7 @@ export const PRODUCTS: Product[] = [
       bn: "পোশাকের হাতা উঠার চিন্তামুক্ত থাকতে এই আরামদায়ক মসক্রেপ রাফেল হ্যান্ড সকস অত্যন্ত উপযোগী। ১৮ ইঞ্চি দৈর্ঘ্যে কনুই পর্যন্ত সুরক্ষিত থাকে এবং সুন্দর রাফেল ডিজাইনে দেখতে মার্জিত লাগে।",
     },
     material: {
-      en: "Premium Moss Crepe (Breathable & Gentle Stretch)",
+      en: "Premium Moss Crepe (Breathable and Gentle Stretch)",
       bn: "প্রিমিয়াম মসক্রেপ ফেব্রিক (ব্রিদেবল ও হালকা স্ট্রেচেবল)",
     },
     measurements: {
@@ -727,7 +727,7 @@ export const PRODUCTS: Product[] = [
       bn: "হিজাবকে সহজে এবং নিরাপদে আটকে রাখতে এই ক্লিপগুলো অতুলনীয়। কোনো প্রকার সুতো না কেটে বা কাপড় না ছিঁড়ে সহজেই আটকে থাকে। ৬ পিস বা ১২ পিসের সাশ্রয়ী প্যাকে বেছে নিন।",
     },
     material: {
-      en: "Smooth Coated Alloy & Soft-Grip Plastic",
+      en: "Smooth Coated Alloy and Soft-Grip Plastic",
       bn: "মসৃণ কোটিং যুক্ত অ্যালয় ও সফট-গ্রিপ প্লাস্টিক",
     },
     measurements: {
@@ -883,7 +883,7 @@ export const PRODUCTS: Product[] = [
       bn: "গোছানো ব্যবহারের জন্য আকর্ষণীয় কমপ্যাক্ট বক্সে মজবুত স্টেইনলেস পার্ল-হেডেড পিন সেট। ফেব্রিক নষ্ট না করে নিখুঁতভাবে হিজাব পিন-আপ করার জন্য আদর্শ অনুষঙ্গ।",
     },
     material: {
-      en: "Stainless Steel with Pearlized Coating & Storage Box",
+      en: "Stainless Steel with Pearlized Coating and Storage Box",
       bn: "মরিচারোধী স্টেইনলেস স্টিল, পার্ল কোটিং ও কমপ্যাক্ট স্টোরেজ বক্স",
     },
     measurements: {

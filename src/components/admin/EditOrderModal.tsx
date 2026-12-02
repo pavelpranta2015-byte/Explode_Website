@@ -156,7 +156,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
           <div className="space-y-3">
             <h3 className="font-bold uppercase tracking-wider text-[11px] text-[#465137] flex items-center gap-1.5">
               <User className="w-3.5 h-3.5 text-[#68734B]" />
-              <span>Customer & Delivery Details</span>
+              <span>Customer and Delivery Details</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

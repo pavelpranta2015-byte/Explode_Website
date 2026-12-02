@@ -28,7 +28,7 @@ export const ShopContainer: React.FC<ShopContainerProps> = ({
 }) => {
   const t = getTranslations(locale);
 
-  // Read search & category without blocking Suspense in embedded webviews/iOS
+  // Read search and category without blocking Suspense in embedded webviews/iOS
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategorySlug || "all");
   const [selectedSize, setSelectedSize] = useState<string>("all");
@@ -303,7 +303,7 @@ export const ShopContainer: React.FC<ShopContainerProps> = ({
           </div>
         </aside>
 
-        {/* Product Grid & States */}
+        {/* Product Grid and States */}
         <main className="md:col-span-3">
           {/* Active Filter Pills Bar */}
           {isFiltered && (

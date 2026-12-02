@@ -119,7 +119,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Handle title change & auto-generate slug for new products
+  // Handle title change and auto-generate slug for new products
   const handleTitleEnChange = (val: string) => {
     setTitleEn(val);
     if (!isEdit) {
@@ -330,7 +330,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               {isEdit ? "Edit Product" : "Add New Product"}
             </h2>
             <p className="text-xs text-[#77786F]">
-              {isEdit ? `Updating: ${titleEn}` : "Fill in product info, pricing, colors & sizes."}
+              {isEdit ? `Updating: ${titleEn}` : "Fill in product info, pricing, colors and sizes."}
             </p>
           </div>
           <button
@@ -582,7 +582,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#465137]">
-                  Color & Size Variants ({variants.length})
+                  Color and Size Variants ({variants.length})
                 </h3>
                 <p className="text-[11px] text-[#77786F]">
                   Manage stock and prices for each individual color and size combination.
@@ -695,7 +695,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Variant Specific Photo Selection & Direct Upload */}
+                  {/* Variant Specific Photo Selection and Direct Upload */}
                   <div className="pt-2 border-t border-[#D7C5A5]/20 flex flex-wrap items-center gap-3">
                     <span className="text-[10px] font-bold uppercase text-[#77786F]">
                       Color Photo:
@@ -767,9 +767,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
             </div>
           </div>
 
-          {/* Section 5: Descriptions & Fabric */}
+          {/* Section 5: Descriptions and Fabric */}
           <div className="bg-[#FAF7F2]/60 p-5 rounded-2xl border border-[#D7C5A5]/30 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#465137]">Descriptions & Fabric</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#465137]">Descriptions and Fabric</h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -826,9 +826,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
             </div>
           </div>
 
-          {/* Section 6: Visibility & Badges */}
+          {/* Section 6: Visibility and Badges */}
           <div className="bg-[#FAF7F2]/60 p-5 rounded-2xl border border-[#D7C5A5]/30">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#465137] mb-3">Visibility & Badges</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#465137] mb-3">Visibility and Badges</h3>
             <div className="flex flex-wrap items-center gap-6">
               <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-[#292B26]">
                 <input

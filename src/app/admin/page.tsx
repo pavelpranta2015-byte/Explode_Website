@@ -55,7 +55,7 @@ export default function AdminDashboardPage() {
   const [categories, setCategories] = useState<any[]>([]);
   const [showExitToast, setShowExitToast] = useState(false);
 
-  // Orders Search & Filter
+  // Orders Search and Filter
   const [orderSearchTerm, setOrderSearchTerm] = useState("");
   const [orderStatusFilter, setOrderStatusFilter] = useState("all");
   const [showManualOrderModal, setShowManualOrderModal] = useState(false);
@@ -79,7 +79,7 @@ export default function AdminDashboardPage() {
       await res.json();
       await fetchLiveOrders();
     } catch (err) {
-      console.error("Confirm & book failed:", err);
+      console.error("Confirm and book failed:", err);
     } finally {
       setSteadfastBusyId(null);
     }
@@ -433,7 +433,7 @@ export default function AdminDashboardPage() {
             }`}
           >
             <Layers className="w-4 h-4" />
-            <span>Products & Catalogue ({products.length})</span>
+            <span>Products and Catalogue ({products.length})</span>
           </button>
 
           <button
@@ -742,7 +742,7 @@ export default function AdminDashboardPage() {
                                     onClick={() => handleConfirmAndBook(order.id)}
                                     className="px-3 py-1.5 rounded-full bg-[#465137] hover:bg-[#68734B] text-white text-[10px] font-bold disabled:opacity-50 cursor-pointer"
                                   >
-                                    {steadfastBusyId === order.id ? "Booking..." : "Confirm & Book Parcel"}
+                                    {steadfastBusyId === order.id ? "Booking..." : "Confirm and Book Parcel"}
                                   </button>
                                 </div>
                               )}
@@ -754,7 +754,7 @@ export default function AdminDashboardPage() {
                                   type="button"
                                   onClick={() => setEditingOrder(order)}
                                   className="p-2 rounded-full text-[#465137] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
-                                  title="Edit Customer & Amount"
+                                  title="Edit Customer and Amount"
                                 >
                                   <Pencil className="w-4 h-4" />
                                 </button>
@@ -762,7 +762,7 @@ export default function AdminDashboardPage() {
                                   type="button"
                                   onClick={() => setInvoiceOrder(order)}
                                   className="p-2 rounded-full text-[#465137] hover:bg-[#FAF7F2] transition-colors cursor-pointer"
-                                  title="Invoice & Send to WhatsApp"
+                                  title="Invoice and Send to WhatsApp"
                                 >
                                   <FileText className="w-4 h-4" />
                                 </button>
@@ -896,7 +896,7 @@ export default function AdminDashboardPage() {
         />
       )}
 
-      {/* Invoice & WhatsApp Modal */}
+      {/* Invoice and WhatsApp Modal */}
       {invoiceOrder && (
         <InvoiceModal
           order={invoiceOrder}

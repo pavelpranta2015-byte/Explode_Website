@@ -98,7 +98,7 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
                   <td className="py-3 px-4 text-[#77786F]">30&quot; (with face gap)</td>
                   <td className="py-3 px-4 text-[#77786F]">34&quot;</td>
                   <td className="py-3 px-4 text-[#465137]">
-                    {locale === "bn" ? "এক্সটেন্ডেড ফুল ব্যাক ও চেস্ট কাভারেজ" : "Extended full back & chest coverage"}
+                    {locale === "bn" ? "এক্সটেন্ডেড ফুল ব্যাক ও চেস্ট কাভারেজ" : "Extended full back and chest coverage"}
                   </td>
                 </tr>
               </tbody>
@@ -109,7 +109,7 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
           </p>
         </div>
 
-        {/* Salat Suits & Khimar Chart */}
+        {/* Salat Suits and Khimar Chart */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D7C5A5]/40 shadow-xs space-y-4">
           <div className="flex items-center gap-2 text-[#465137]">
             <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">

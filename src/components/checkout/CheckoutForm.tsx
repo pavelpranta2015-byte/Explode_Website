@@ -285,7 +285,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({ locale }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Customer Info & Payment */}
+        {/* Left: Customer Info and Payment */}
         <div className="lg:col-span-7 space-y-8">
           {/* Section 1: Delivery Information */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D7C5A5]/40 shadow-xs space-y-5">
@@ -412,7 +412,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({ locale }) => {
               )}
             </div>
 
-            {/* Optional Fields: Alt Phone & Delivery Notes */}
+            {/* Optional Fields: Alt Phone and Delivery Notes */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-xs font-medium text-[#77786F]">
@@ -444,7 +444,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({ locale }) => {
             {/* Delivery Zone Selector */}
             <div className="space-y-2 pt-2 border-t border-[#D7C5A5]/30">
               <label className="text-xs font-semibold text-[#465137] block">
-                {locale === "bn" ? "ডেলিভারি এরিয়া ও চার্জ:" : "Delivery Region & Rates:"}
+                {locale === "bn" ? "ডেলিভারি এরিয়া ও চার্জ:" : "Delivery Region and Rates:"}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button
@@ -629,7 +629,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({ locale }) => {
           </div>
         </div>
 
-        {/* Right: Order Summary Breakdown & Confirmation Action */}
+        {/* Right: Order Summary Breakdown and Confirmation Action */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D7C5A5]/50 shadow-xs space-y-6 sticky top-24">
             <h3 className="font-serif-heading font-bold text-lg text-[#292B26] pb-3 border-b border-[#D7C5A5]/30">

@@ -38,7 +38,7 @@ export const BrandStory: React.FC<BrandStoryProps> = ({ locale }) => {
           <div className="lg:col-span-7 space-y-6 order-1 lg:order-2">
             <div className="space-y-2">
               <span className="text-xs font-bold uppercase tracking-widest text-[#68734B]">
-                {locale === "bn" ? "আমাদের দর্শন ও গল্প" : "Our Heritage & Philosophy"}
+                {locale === "bn" ? "আমাদের দর্শন ও গল্প" : "Our Heritage and Philosophy"}
               </span>
               <h2 className="font-serif-heading text-2xl sm:text-3xl md:text-4xl font-bold text-[#292B26] leading-tight">
                 {locale === "bn"
@@ -57,7 +57,7 @@ export const BrandStory: React.FC<BrandStoryProps> = ({ locale }) => {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-[#68734B] shrink-0 mt-0.5" />
                 <p className="text-sm text-[#292B26]">
-                  <strong>{locale === "bn" ? "আরামদায়ক ও শ্বাসযোগ্য ফেব্রিক:" : "Breathable & Non-Slip:"}</strong>{" "}
+                  <strong>{locale === "bn" ? "আরামদায়ক ও শ্বাসযোগ্য ফেব্রিক:" : "Breathable and Non-Slip:"}</strong>{" "}
                   {locale === "bn"
                     ? "গরমেও শীতল অনুভূতি দেয় এমন প্রিমিয়াম কটন ও মসক্রিপ ফেব্রিক।"
                     : "Curated materials tested for Bangladesh's humid weather and daily routine."}

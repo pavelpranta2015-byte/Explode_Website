@@ -157,7 +157,7 @@ export const CategoryManagement: React.FC<CategoryManagementProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-[#D7C5A5]/40 shadow-xs">
         <div>
           <h2 className="text-xl font-bold font-serif-heading text-[#292B26]">
-            Category & Collection Management
+            Category and Collection Management
           </h2>
           <p className="text-xs text-[#77786F] mt-1">
             Manage public store categories. All categories dynamically power your navigation and filter menus.
