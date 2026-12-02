@@ -69,7 +69,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ locale }) => {
             <div className="relative mx-auto max-w-md lg:max-w-none aspect-4/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80 bg-white">
               <Image
                 src="/images/banners/hero-banner.png"
-                alt="EXPLODE BD Modest Campaign"
+                alt="EXPLODE Modest Campaign"
                 fill
                 priority
                 sizes="(max-width: 1024px) 90vw, 40vw"
@@ -83,7 +83,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ locale }) => {
                   &ldquo;{t.brand.tagline}&rdquo;
                 </p>
                 <div className="flex items-center justify-center gap-2 mt-2 pt-2 border-t border-[#D7C5A5]/30 text-[11px] text-[#68734B] font-semibold">
-                  <span>EXPLODE BD Official</span>
+                  <span>EXPLODE Official</span>
                   <span>•</span>
                   <span>Dhaka, Bangladesh</span>
                 </div>

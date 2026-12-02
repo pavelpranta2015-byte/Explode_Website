@@ -216,7 +216,7 @@ function AccountContent() {
 
                 <div className="p-6 rounded-2xl bg-gradient-to-r from-[#465137] to-[#68734B] text-white space-y-2">
                   <span className="text-xs text-[#D7C5A5] uppercase font-bold tracking-wider">
-                    EXPLODE BD Sisterhood Rewards
+                    EXPLODE Sisterhood Rewards
                   </span>
                   <p className="text-2xl font-bold">{t.account.pointsBalance}</p>
                   <p className="text-xs text-[#FAF7F2]/80">

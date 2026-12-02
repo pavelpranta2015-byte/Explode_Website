@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "EXPLODE BD",
+    "name": "EXPLODE",
     "tagline": "Increase your beauty with modesty.",
     "shortDescription": "Premium modest fashion and hijab destination in Bangladesh. Elegant, comfortable and modest designs crafted for your confidence."
   },
@@ -47,7 +47,7 @@
     "explore": "Explore Categories"
   },
   "features": {
-    "title": "Why Choose EXPLODE BD",
+    "title": "Why Choose EXPLODE",
     "f1Title": "Premium Breathable Fabrics",
     "f1Desc": "Hand-picked Mosscrepe, Ribbed Jersey, and Satin Crepe designed for all-season comfort.",
     "f2Title": "Flawless Modest Coverage",
@@ -153,7 +153,7 @@
     "senderPhone": "Sender bKash/Nagad Number",
     "placeOrder": "Confirm Order",
     "orderPlaced": "Order Received",
-    "orderConfirmedMsg": "Thank you for shopping with EXPLODE BD! Your order reference is:",
+    "orderConfirmedMsg": "Thank you for shopping with EXPLODE! Your order reference is:",
     "orderNotice": "Our customer support team will call you shortly to confirm the order before dispatch.",
     "errors": {
       "nameRequired": "Please enter your full name.",
@@ -211,7 +211,7 @@
   },
   "footer": {
     "tagline": "Increase your beauty with modesty.",
-    "aboutText": "EXPLODE BD is a premier modest fashion destination in Bangladesh, offering comfortable, elegant, and stylish hijabs, salat suits, khimars, and accessories.",
+    "aboutText": "EXPLODE is a premier modest fashion destination in Bangladesh, offering comfortable, elegant, and stylish hijabs, salat suits, khimars, and accessories.",
     "quickLinks": "Quick Links",
     "customerService": "Customer Service",
     "contactInfo": "Get in Touch",
@@ -219,7 +219,7 @@
     "phone": "+880 1999-101157",
     "email": "support@explodebd.com",
     "facebook": "Official Facebook Page",
-    "allRights": "All rights reserved. EXPLODE BD.",
+    "allRights": "All rights reserved. EXPLODE.",
     "policies": {
       "shipping": "Shipping Policy",
       "returns": "Return & Exchange Policy",

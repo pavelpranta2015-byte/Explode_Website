@@ -30,13 +30,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://explodebd.com"),
   title: {
-    default: "EXPLODE BD — Increase your beauty with modesty",
-    template: "%s | EXPLODE BD",
+    default: "EXPLODE — Increase your beauty with modesty",
+    template: "%s | EXPLODE",
   },
   description:
     "Explore premium modest fashion, ready-to-wear hijabs, salat suits, khimars, and accessories in Bangladesh. Increase your beauty with modesty.",
   keywords: [
-    "EXPLODE BD",
+    "EXPLODE",
     "Hijab Bangladesh",
     "Ready to wear hijab",
     "Ribbed jersey hijab",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     "Khimar set Bangladesh",
     "Modest fashion BD",
   ],
-  authors: [{ name: "EXPLODE BD", url: "https://explodebd.com" }],
-  creator: "EXPLODE BD",
-  publisher: "EXPLODE BD",
+  authors: [{ name: "EXPLODE", url: "https://explodebd.com" }],
+  creator: "EXPLODE",
+  publisher: "EXPLODE",
   robots: {
     index: true,
     follow: true,
@@ -58,8 +58,8 @@ export const metadata: Metadata = {
     locale: "en_BD",
     alternateLocale: ["bn_BD"],
     url: "https://explodebd.com",
-    siteName: "EXPLODE BD",
-    title: "EXPLODE BD — Increase your beauty with modesty",
+    siteName: "EXPLODE",
+    title: "EXPLODE — Increase your beauty with modesty",
     description:
       "Premium modest fashion, ready-to-wear hijabs, prayer suits and accessories in Bangladesh.",
     images: [
@@ -67,13 +67,13 @@ export const metadata: Metadata = {
         url: "/images/explode-logo.png",
         width: 800,
         height: 800,
-        alt: "EXPLODE BD Logo",
+        alt: "EXPLODE Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "EXPLODE BD — Increase your beauty with modesty",
+    title: "EXPLODE — Increase your beauty with modesty",
     description: "Premium modest fashion and hijab e-commerce in Bangladesh.",
     images: ["/images/explode-logo.png"],
   },

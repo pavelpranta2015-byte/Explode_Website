@@ -141,7 +141,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
 
   // WhatsApp prefilled message
   const whatsappText = encodeURIComponent(
-    `Hello EXPLODE BD! I am interested in purchasing "${product.title.en}" (Variant: ${
+    `Hello EXPLODE! I am interested in purchasing "${product.title.en}" (Variant: ${
       selectedVariant.name.en || selectedVariant.size || "Standard"
     }) priced at ৳${currentPrice}. Please provide order details.`
   );

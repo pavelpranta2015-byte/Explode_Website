@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: ContactPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.nav.contact} | EXPLODE BD`,
-    description: "Get in touch with EXPLODE BD for modest fashion orders, product inquiries, and custom requests in Bangladesh.",
+    title: `${t.nav.contact} | EXPLODE`,
+    description: "Get in touch with EXPLODE for modest fashion orders, product inquiries, and custom requests in Bangladesh.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/contact`,
       languages: {

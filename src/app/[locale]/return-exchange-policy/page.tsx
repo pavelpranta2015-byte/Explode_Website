@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: PolicyPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.footer.policies.returns} | EXPLODE BD`,
-    description: "3-day return and exchange policy terms for modest fashion items at EXPLODE BD.",
+    title: `${t.footer.policies.returns} | EXPLODE`,
+    description: "3-day return and exchange policy terms for modest fashion items at EXPLODE.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/return-exchange-policy`,
       languages: {
@@ -53,8 +53,8 @@ export default async function ReturnExchangePolicyPage({ params }: PolicyPagePro
             <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "৩ দিনের সহজ এক্সচেঞ্জ সুবিধা" : "3-Day Exchange Window"}</h2>
             <p>
               {locale === "bn"
-                ? "EXPLODE BD গ্রাহকদের সন্তুষ্টিকে সর্বোচ্চ গুরুত্ব দিয়ে থাকে। আপনি পার্সেল হাতে পাওয়ার দিন থেকে পরবর্তী ৩ (তিন) দিনের মধ্যে যেকোনো ত্রুটি বা সাইজ পরিবর্তনের জন্য এক্সচেঞ্জের আবেদন করতে পারবেন।"
-                : "At EXPLODE BD, your peace of mind is paramount. You can initiate an exchange request within 3 calendar days of parcel delivery if there is a defect or size mismatch."}
+                ? "EXPLODE গ্রাহকদের সন্তুষ্টিকে সর্বোচ্চ গুরুত্ব দিয়ে থাকে। আপনি পার্সেল হাতে পাওয়ার দিন থেকে পরবর্তী ৩ (তিন) দিনের মধ্যে যেকোনো ত্রুটি বা সাইজ পরিবর্তনের জন্য এক্সচেঞ্জের আবেদন করতে পারবেন।"
+                : "At EXPLODE, your peace of mind is paramount. You can initiate an exchange request within 3 calendar days of parcel delivery if there is a defect or size mismatch."}
             </p>
           </section>
 

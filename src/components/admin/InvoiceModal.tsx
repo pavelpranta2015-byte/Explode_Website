@@ -86,7 +86,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
     .join("\n");
 
   const invoiceText = [
-    `*EXPLODE BD — Order Invoice*`,
+    `*EXPLODE — Order Invoice*`,
     `Order ID: *${order.order_number}*`,
     `Date: ${new Date(order.created_at).toLocaleDateString("en-GB", {
       day: "numeric",
@@ -112,7 +112,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
       : null,
     `*Delivery Time:* Your parcel will be delivered within *${deliveryTimeline}* (48/72 hours).`,
     ``,
-    `Thank you for shopping with EXPLODE BD!`,
+    `Thank you for shopping with EXPLODE!`,
   ]
     .filter((line) => line !== null)
     .join("\n");
@@ -144,7 +144,7 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
 
     ctx.fillStyle = "#FAF7F2";
     ctx.font = "bold 32px Georgia, serif";
-    ctx.fillText("EXPLODE BD", 40, 52);
+    ctx.fillText("EXPLODE", 40, 52);
 
     ctx.fillStyle = "#D7C5A5";
     ctx.font = "16px sans-serif";

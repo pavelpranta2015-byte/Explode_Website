@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: FAQPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.footer.policies.faq} | EXPLODE BD`,
-    description: "Frequently Asked Questions about orders, sizes, delivery, and payment at EXPLODE BD.",
+    title: `${t.footer.policies.faq} | EXPLODE`,
+    description: "Frequently Asked Questions about orders, sizes, delivery, and payment at EXPLODE.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/faq`,
       languages: {

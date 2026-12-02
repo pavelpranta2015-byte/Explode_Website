@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
                 <div className="relative w-10 h-10 sm:w-14 sm:h-14 shrink-0 rounded-full overflow-hidden shadow-xs border border-[#68734B]/30 transition-transform duration-300 group-hover:scale-105 bg-[#292B26]">
                   <Image
                     src="/images/explode-logo.png"
-                    alt="EXPLODE BD Logo"
+                    alt="EXPLODE Logo"
                     fill
                     priority
                     sizes="(max-width: 640px) 48px, 56px"

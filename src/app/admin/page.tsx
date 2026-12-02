@@ -291,7 +291,7 @@ export default function AdminDashboardPage() {
 
           <div>
             <h1 className="font-serif font-bold text-2xl text-[#292B26]">Admin Security Gate</h1>
-            <p className="text-xs text-[#77786F] mt-1">Restricted portal for EXPLODE BD management only.</p>
+            <p className="text-xs text-[#77786F] mt-1">Restricted portal for EXPLODE management only.</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -359,7 +359,7 @@ export default function AdminDashboardPage() {
       <header className="sticky top-0 z-40 bg-[#465137] text-white px-4 sm:px-8 py-3.5 shadow-md">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="font-serif font-black tracking-widest text-lg text-[#FAF7F2]">EXPLODE BD</span>
+            <span className="font-serif font-black tracking-widest text-lg text-[#FAF7F2]">EXPLODE</span>
             <span className="bg-[#D7C5A5] text-[#292B26] text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-widest">
               Ecommerce Backend
             </span>

@@ -21,14 +21,14 @@ export const BrandStory: React.FC<BrandStoryProps> = ({ locale }) => {
             <div className="relative aspect-4/5 w-full rounded-3xl overflow-hidden shadow-xl border-4 border-[#FAF7F2]">
               <Image
                 src="/images/banners/modest-campaign.png"
-                alt="EXPLODE BD Brand Philosophy"
+                alt="EXPLODE Brand Philosophy"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#292B26]/80 via-transparent to-transparent" />
               <div className="absolute bottom-6 inset-x-6 text-white text-center">
-                <span className="font-serif-heading text-lg font-bold">EXPLODE BD</span>
+                <span className="font-serif-heading text-lg font-bold">EXPLODE</span>
                 <p className="text-xs text-[#D7C5A5] mt-1">{t.brand.tagline}</p>
               </div>
             </div>
@@ -49,8 +49,8 @@ export const BrandStory: React.FC<BrandStoryProps> = ({ locale }) => {
 
             <p className="text-sm sm:text-base text-[#77786F] leading-relaxed">
               {locale === "bn"
-                ? "EXPLODE BD যাত্রা শুরু করেছে এক অনন্য লক্ষ্য নিয়ে — আধুনিক মুসলিম নারীদের জন্য এমন পোশাক ও হিজাব উপহার দেওয়া, যা প্রতিদিনের জীবনে নিয়ে আসবে পরম স্বস্তি, আত্মবিশ্বাস এবং পরিপূর্ণ শালীনতা। আমাদের প্রতিটি ফেব্রিক অত্যন্ত যত্নসহকারে নির্বাচিত যাতে দীর্ঘ ব্যবহারে নষ্ট না হয় এবং সারাদিন মাথায় নিখুঁতভাবে সেট থাকে।"
-                : "At EXPLODE BD, we believe modesty and elegance go hand-in-hand. Founded with a vision to make daily modest dressing effortless, our collections celebrate modesty without compromising on comfort, drape, or sophistication. From our signature pin-free Ribbed Jersey to full-coverage cooling Salat Suits, each piece is crafted with genuine attention to fabric and fit."}
+                ? "EXPLODE যাত্রা শুরু করেছে এক অনন্য লক্ষ্য নিয়ে — আধুনিক মুসলিম নারীদের জন্য এমন পোশাক ও হিজাব উপহার দেওয়া, যা প্রতিদিনের জীবনে নিয়ে আসবে পরম স্বস্তি, আত্মবিশ্বাস এবং পরিপূর্ণ শালীনতা। আমাদের প্রতিটি ফেব্রিক অত্যন্ত যত্নসহকারে নির্বাচিত যাতে দীর্ঘ ব্যবহারে নষ্ট না হয় এবং সারাদিন মাথায় নিখুঁতভাবে সেট থাকে।"
+                : "At EXPLODE, we believe modesty and elegance go hand-in-hand. Founded with a vision to make daily modest dressing effortless, our collections celebrate modesty without compromising on comfort, drape, or sophistication. From our signature pin-free Ribbed Jersey to full-coverage cooling Salat Suits, each piece is crafted with genuine attention to fabric and fit."}
             </p>
 
             <div className="space-y-3 pt-2">

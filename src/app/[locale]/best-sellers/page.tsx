@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: BestSellersPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.nav.bestSellers} | EXPLODE BD`,
+    title: `${t.nav.bestSellers} | EXPLODE`,
     description: "Browse our top-selling modest fashion items, viral ribbed jersey hijabs, and prayer sets.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/best-sellers`,

@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
               <div className="relative w-14 h-14 shrink-0 rounded-full overflow-hidden bg-black border border-[#68734B]/40 shadow-xs">
                 <Image
                   src="/images/explode-logo.png"
-                  alt="EXPLODE BD"
+                  alt="EXPLODE"
                   fill
                   sizes="56px"
                   className="object-contain p-0.5"
@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
               </div>
               <div>
                 <span className="font-serif-heading font-bold text-xl tracking-tight text-[#FAF7F2]">
-                  EXPLODE BD
+                  EXPLODE
                 </span>
                 <p className="text-xs text-[#D7C5A5] font-medium tracking-wide">
                   {t.footer.tagline}

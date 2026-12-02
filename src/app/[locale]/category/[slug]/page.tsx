@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: CategoryPageProps) {
   if (!category) return {};
 
   return {
-    title: `${category.name[locale]} | EXPLODE BD`,
+    title: `${category.name[locale]} | EXPLODE`,
     description: category.description[locale],
     alternates: {
       canonical: `https://explodebd.com/${locale}/category/${slug}`,

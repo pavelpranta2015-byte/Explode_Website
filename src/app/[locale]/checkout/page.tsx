@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: CheckoutPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.checkout.title} | EXPLODE BD`,
+    title: `${t.checkout.title} | EXPLODE`,
     description: "Complete your order with Cash on Delivery or bKash/Nagad nationwide across Bangladesh.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/checkout`,

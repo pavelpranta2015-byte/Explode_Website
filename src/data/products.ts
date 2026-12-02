@@ -13,7 +13,7 @@ export const PRODUCTS: Product[] = [
       bn: "প্রিমিয়াম রিবড কটন জার্সি কাপড়ে তৈরি পিন ছাড়া পড়ার রেডি হিজাব।",
     },
     description: {
-      en: "EXPLODE BD's signature Ribbed Jersey Ready Hijab is engineered for modern modest women who value both convenience and unmatched grace. Made with breathable, high-grade ribbed cotton jersey, it drapes smoothly without requiring safety pins and stays firmly in place throughout the day.",
+      en: "EXPLODE's signature Ribbed Jersey Ready Hijab is engineered for modern modest women who value both convenience and unmatched grace. Made with breathable, high-grade ribbed cotton jersey, it drapes smoothly without requiring safety pins and stays firmly in place throughout the day.",
       bn: "এক্সপ্লোড বিডি-র অত্যন্ত জনপ্রিয় রিবড জার্সি রেডি হিজাব। নরম ও আরামদায়ক রিবড কটন জার্সি কাপড়ে নিখুঁত ফিনিশিং, কোনো পিন ছাড়াই সুন্দরভাবে সেট থাকে এবং সারাদিন মাথা ও বুক পরিপূর্ণ শালীনতায় ঢেকে রাখে।",
     },
     material: {
@@ -261,7 +261,7 @@ export const PRODUCTS: Product[] = [
       bn: "নামাজের সম্পূর্ণ পর্দা ও শীতল অনুভূতির জন্য দুই পিসের মার্জিত সালাত স্যুট।",
     },
     description: {
-      en: "The EXPLODE BD Salat Suit is thoughtfully tailored for peaceful devotion and maximum modest coverage. Crafted from cooling, ultra-soft rayon cotton that feels light against the skin during hot weather, featuring an elasticized chin guard and matching full-length prayer skirt.",
+      en: "The EXPLODE Salat Suit is thoughtfully tailored for peaceful devotion and maximum modest coverage. Crafted from cooling, ultra-soft rayon cotton that feels light against the skin during hot weather, featuring an elasticized chin guard and matching full-length prayer skirt.",
       bn: "নামাজের একনিষ্ঠতায় পূর্ণ মানসিক শান্তি ও শীতল পরশের জন্য এক্সপ্লোড বিডি-র প্রিমিয়াম সালাত স্যুট। নরম ও আরামদায়ক শীতল ফেব্রিক যা গরমেও দেয় প্রশান্তি। থুতনির নিচে আরামদায়ক স্ট্রেচ প্যানেল ও সাথে পূর্ণ দৈর্ঘ্যের স্কার্ট সংযুক্ত।",
     },
     material: {

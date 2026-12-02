@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: ProductPageProps) {
   if (!product) return {};
 
   return {
-    title: `${product.title[locale]} | EXPLODE BD`,
+    title: `${product.title[locale]} | EXPLODE`,
     description: product.shortDescription[locale],
     alternates: {
       canonical: `https://explodebd.com/${locale}/product/${slug}`,
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: ProductPageProps) {
       },
     },
     openGraph: {
-      title: `${product.title[locale]} | EXPLODE BD`,
+      title: `${product.title[locale]} | EXPLODE`,
       description: product.shortDescription[locale],
       images: [
         {
@@ -85,7 +85,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     sku: product.variants[0]?.sku || `EX-${product.id}`,
     brand: {
       "@type": "Brand",
-      name: "EXPLODE BD",
+      name: "EXPLODE",
     },
     offers: {
       "@type": "Offer",
@@ -99,7 +99,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         : "https://schema.org/OutOfStock",
       seller: {
         "@type": "Organization",
-        name: "EXPLODE BD",
+        name: "EXPLODE",
       },
     },
   };
@@ -207,7 +207,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <span>
               {locale === "bn"
                 ? "এক্সপ্লোড বিডি নিশ্চয়তা: শতভাগ অরিজিনাল ফেব্রিক এবং পার্সেল পাওয়ার ৩ দিনের মধ্যে যেকোনো সাইজ বা রঙ পরিবর্তন সুবিধা।"
-                : "EXPLODE BD Guarantee: 100% genuine modest fabric with hassle-free 3-day exchange support."}
+                : "EXPLODE Guarantee: 100% genuine modest fabric with hassle-free 3-day exchange support."}
             </span>
           </div>
         </div>

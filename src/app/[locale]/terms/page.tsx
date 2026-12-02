@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: PolicyPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.footer.policies.terms} | EXPLODE BD`,
-    description: "Official terms and conditions for shopping at EXPLODE BD.",
+    title: `${t.footer.policies.terms} | EXPLODE`,
+    description: "Official terms and conditions for shopping at EXPLODE.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/terms`,
       languages: {
@@ -53,7 +53,7 @@ export default async function TermsPage({ params }: PolicyPageProps) {
             <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "১. সাধারণ শর্তাবলী" : "1. General Overview"}</h2>
             <p>
               {locale === "bn"
-                ? "EXPLODE BD ওয়েবসাইট (explodebd.com) ব্যবহার এবং এখান থেকে অর্ডার করার মাধ্যমে আপনি আমাদের শর্তাবলীর সাথে সম্মতি প্রকাশ করছেন। সকল পণ্যের মূল্য বাংলাদেশী টাকায় (BDT ৳) নির্ধারিত।"
+                ? "EXPLODE ওয়েবসাইট (explodebd.com) ব্যবহার এবং এখান থেকে অর্ডার করার মাধ্যমে আপনি আমাদের শর্তাবলীর সাথে সম্মতি প্রকাশ করছেন। সকল পণ্যের মূল্য বাংলাদেশী টাকায় (BDT ৳) নির্ধারিত।"
                 : "By accessing and placing orders through explodebd.com, you agree to comply with our commercial terms. All prices are denominated in Bangladeshi Taka (BDT ৳)."}
             </p>
           </section>

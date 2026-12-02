@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: SizeGuidePageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.footer.policies.sizeGuide} | EXPLODE BD`,
-    description: "Detailed measurement and sizing charts for EXPLODE BD ready hijabs, salat suits, and khimars.",
+    title: `${t.footer.policies.sizeGuide} | EXPLODE`,
+    description: "Detailed measurement and sizing charts for EXPLODE ready hijabs, salat suits, and khimars.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/size-guide`,
       languages: {

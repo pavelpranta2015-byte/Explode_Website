@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: AboutPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.nav.about} | EXPLODE BD`,
-    description: "Learn about EXPLODE BD's philosophy, mission, and premium modest fashion craftsmanship in Bangladesh.",
+    title: `${t.nav.about} | EXPLODE`,
+    description: "Learn about EXPLODE's philosophy, mission, and premium modest fashion craftsmanship in Bangladesh.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/about`,
       languages: {
@@ -62,8 +62,8 @@ export default async function AboutPage({ params }: AboutPageProps) {
             </h2>
             <p>
               {locale === "bn"
-                ? "EXPLODE BD বাংলাদেশের নারীদের জন্য একটি খাঁটি মডেস্টি ফ্যাশন ব্র্যান্ড। আমরা বিশ্বাস করি, শালীনতা কেবল একটি পোশাকের পছন্দ নয় — এটি প্রতিটি নারীর মার্জিত ব্যক্তিত্ব ও আত্মবিশ্বাসের অনন্য বহিঃপ্রকাশ।"
-                : "EXPLODE BD is a dedicated modest fashion sanctuary in Bangladesh. We believe that modesty is not merely an outfit choice — it is a reflection of dignity, personal grace, and inner peace."}
+                ? "EXPLODE বাংলাদেশের নারীদের জন্য একটি খাঁটি মডেস্টি ফ্যাশন ব্র্যান্ড। আমরা বিশ্বাস করি, শালীনতা কেবল একটি পোশাকের পছন্দ নয় — এটি প্রতিটি নারীর মার্জিত ব্যক্তিত্ব ও আত্মবিশ্বাসের অনন্য বহিঃপ্রকাশ।"
+                : "EXPLODE is a dedicated modest fashion sanctuary in Bangladesh. We believe that modesty is not merely an outfit choice — it is a reflection of dignity, personal grace, and inner peace."}
             </p>
             <p>
               {locale === "bn"
@@ -75,7 +75,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           <div className="relative aspect-4/5 rounded-3xl overflow-hidden shadow-lg border-4 border-white">
             <Image
               src="/images/banners/modest-campaign.png"
-              alt="EXPLODE BD Sisterhood"
+              alt="EXPLODE Sisterhood"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: CartPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.cart.title} | EXPLODE BD`,
+    title: `${t.cart.title} | EXPLODE`,
     description: "Review your selected modest fashion hijabs, prayer sets, and accessories.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/cart`,

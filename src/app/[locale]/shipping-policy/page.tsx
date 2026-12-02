@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PolicyPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.footer.policies.shipping} | EXPLODE BD`,
+    title: `${t.footer.policies.shipping} | EXPLODE`,
     description: "Official shipping rates, courier partners, and delivery timelines across Bangladesh.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/shipping-policy`,

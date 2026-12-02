@@ -34,7 +34,7 @@ export const Newsletter: React.FC<NewsletterProps> = ({ locale }) => {
     <section className="py-16 bg-[#465137] text-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
         <span className="text-xs uppercase tracking-widest text-[#D7C5A5] font-semibold">
-          {locale === "bn" ? "এক্সপ্লোড সিস্টারহুড" : "EXPLODE BD Sisterhood"}
+          {locale === "bn" ? "এক্সপ্লোড সিস্টারহুড" : "EXPLODE Sisterhood"}
         </span>
 
         <h2 className="font-serif-heading text-2xl sm:text-3xl md:text-4xl font-bold">

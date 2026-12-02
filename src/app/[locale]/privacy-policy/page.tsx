@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: PolicyPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.footer.policies.privacy} | EXPLODE BD`,
-    description: "Official privacy policy and customer data protection principles of EXPLODE BD.",
+    title: `${t.footer.policies.privacy} | EXPLODE`,
+    description: "Official privacy policy and customer data protection principles of EXPLODE.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/privacy-policy`,
       languages: {
@@ -53,8 +53,8 @@ export default async function PrivacyPolicyPage({ params }: PolicyPageProps) {
             <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "গ্রাহকের ব্যক্তিগত তথ্যের সুরক্ষা" : "Customer Privacy Commitment"}</h2>
             <p>
               {locale === "bn"
-                ? "EXPLODE BD আপনার ব্যক্তিগত তথ্যের সর্বোচ্চ সুরক্ষা নিশ্চিত করে। অর্ডার সম্পন্ন করা, ডেলিভারি পৌঁছে দেওয়া এবং কাস্টমার সেবার বাইরে আপনার নাম, মোবাইল নম্বর কিংবা ঠিকানা কখনোই কোনো তৃতীয় পক্ষের কাছে বিক্রি বা হস্তান্তর করা হয় না।"
-                : "EXPLODE BD strictly respects customer confidentiality. Your personal information—including name, mobile contact, and residential address—is used solely for order processing and courier delivery fulfillment. We never sell or share your data."}
+                ? "EXPLODE আপনার ব্যক্তিগত তথ্যের সর্বোচ্চ সুরক্ষা নিশ্চিত করে। অর্ডার সম্পন্ন করা, ডেলিভারি পৌঁছে দেওয়া এবং কাস্টমার সেবার বাইরে আপনার নাম, মোবাইল নম্বর কিংবা ঠিকানা কখনোই কোনো তৃতীয় পক্ষের কাছে বিক্রি বা হস্তান্তর করা হয় না।"
+                : "EXPLODE strictly respects customer confidentiality. Your personal information—including name, mobile contact, and residential address—is used solely for order processing and courier delivery fulfillment. We never sell or share your data."}
             </p>
           </section>
 

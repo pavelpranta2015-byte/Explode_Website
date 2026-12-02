@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: NewArrivalsPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.nav.newArrivals} | EXPLODE BD`,
+    title: `${t.nav.newArrivals} | EXPLODE`,
     description: "Explore the latest modest fashion arrivals, new hijab colors, and modern prayer dresses.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/new-arrivals`,

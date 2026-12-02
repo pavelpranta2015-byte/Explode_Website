@@ -58,7 +58,7 @@ export default async function HomePage({ params }: HomePageProps) {
       {
         "@type": "Organization",
         "@id": "https://explodebd.com/#organization",
-        name: "EXPLODE BD",
+        name: "EXPLODE",
         url: "https://explodebd.com",
         logo: "https://explodebd.com/images/explode-logo.png",
         slogan: "Increase your beauty with modesty.",
@@ -77,7 +77,7 @@ export default async function HomePage({ params }: HomePageProps) {
         "@type": "WebSite",
         "@id": "https://explodebd.com/#website",
         url: "https://explodebd.com",
-        name: "EXPLODE BD",
+        name: "EXPLODE",
         description: "Premium modest fashion and hijab e-commerce in Bangladesh.",
         publisher: {
           "@id": "https://explodebd.com/#organization",

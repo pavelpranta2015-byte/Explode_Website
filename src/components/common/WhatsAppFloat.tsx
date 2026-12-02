@@ -14,8 +14,8 @@ export const WhatsAppFloat: React.FC<WhatsAppFloatProps> = ({ locale }) => {
   const phoneNumber = "8801999101157";
   const message =
     locale === "bn"
-      ? "আসসালামু আলাইকুম! আমি EXPLODE BD থেকে পণ্য অর্ডার ও বিস্তারিত জানতে চাই।"
-      : "Hello EXPLODE BD! I would like to inquire about your modest fashion collection.";
+      ? "আসসালামু আলাইকুম! আমি EXPLODE থেকে পণ্য অর্ডার ও বিস্তারিত জানতে চাই।"
+      : "Hello EXPLODE! I would like to inquire about your modest fashion collection.";
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
     message

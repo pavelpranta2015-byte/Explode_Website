@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: WishlistPageProps) {
   const t = getTranslations(locale);
 
   return {
-    title: `${t.wishlist.title} | EXPLODE BD`,
+    title: `${t.wishlist.title} | EXPLODE`,
     description: "View your saved modest fashion favorites, ready hijabs, and prayer dresses.",
     alternates: {
       canonical: `https://explodebd.com/${locale}/wishlist`,
