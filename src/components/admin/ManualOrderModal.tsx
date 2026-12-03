@@ -51,7 +51,19 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
 
   // Selected product object
   const activeProduct = products.find((p) => p.id === selectedProductId) || products[0];
-  const activeVariants = activeProduct?.product_variants || [];
+  const activeVariants = [...(activeProduct?.product_variants || [])].sort((a: any, b: any) => {
+    const sizeRank = (s?: string) => {
+      const u = (s || "").toUpperCase();
+      if (u === "M") return 1;
+      if (u === "L") return 2;
+      if (u === "XL") return 3;
+      return 4;
+    };
+    const rA = sizeRank(a.size);
+    const rB = sizeRank(b.size);
+    if (rA !== rB) return rA - rB;
+    return String(a.color_en || "").localeCompare(String(b.color_en || ""));
+  });
 
   const handleDeliveryZoneChange = (zone: "inside" | "suburbs" | "outside") => {
     setDeliveryZone(zone);
