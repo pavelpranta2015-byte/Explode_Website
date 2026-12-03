@@ -178,7 +178,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
           onTouchEnd={(e) => {
             if (dragStartX.current === null) return;
             const diff = dragStartX.current - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 40) {
+            if (Math.abs(diff) > 20) {
               didDrag.current = true;
               if (diff > 0) goToNextImage();
               else goToPrevImage();
@@ -192,7 +192,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
           onMouseUp={(e) => {
             if (dragStartX.current === null) return;
             const diff = dragStartX.current - e.clientX;
-            if (Math.abs(diff) > 40) {
+            if (Math.abs(diff) > 20) {
               didDrag.current = true;
               if (diff > 0) goToNextImage();
               else goToPrevImage();
@@ -210,7 +210,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
               setZoomLevel(1.5);
             }
           }}
-          className="relative aspect-4/5 w-full bg-white rounded-2xl overflow-hidden border border-[#D7C5A5]/40 shadow-xs cursor-grab active:cursor-grabbing group select-none"
+          className="relative aspect-4/5 w-full bg-white rounded-2xl overflow-hidden border border-[#D7C5A5]/40 shadow-xs cursor-grab active:cursor-grabbing group select-none touch-pan-y"
         >
           <Image
             src={product.images[activeImageIndex] || product.images[0]}
@@ -218,8 +218,32 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 40vw"
-            className="object-cover object-center group-hover:scale-103 transition-transform duration-300 pointer-events-none"
+            className="object-cover object-center transition-opacity duration-150 pointer-events-none"
           />
+
+          {/* Preload adjacent next & previous images for instant swipe */}
+          {product.images.length > 1 && (
+            <div className="hidden" aria-hidden="true">
+              <Image
+                src={product.images[(activeImageIndex + 1) % product.images.length]}
+                alt=""
+                width={600}
+                height={750}
+                priority
+              />
+              <Image
+                src={
+                  product.images[
+                    (activeImageIndex - 1 + product.images.length) % product.images.length
+                  ]
+                }
+                alt=""
+                width={600}
+                height={750}
+                priority
+              />
+            </div>
+          )}
 
           {/* Left / Right Carousel Arrow Buttons */}
           {product.images.length > 1 && (
