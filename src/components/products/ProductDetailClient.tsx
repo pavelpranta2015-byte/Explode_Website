@@ -22,6 +22,8 @@ import {
   X,
   ZoomIn,
   ZoomOut,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 interface ProductDetailClientProps {
@@ -45,6 +47,22 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
   const [zoomImage, setZoomImage] = useState<string | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [stockOutVariantName, setStockOutVariantName] = useState<string | null>(null);
+
+  // Swipe / Drag state for Main Image Carousel
+  const dragStartX = React.useRef<number | null>(null);
+  const didDrag = React.useRef<boolean>(false);
+
+  const goToPrevImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (product.images.length <= 1) return;
+    setActiveImageIndex((prev) => (prev === 0 ? product.images.length - 1 : prev - 1));
+  };
+
+  const goToNextImage = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (product.images.length <= 1) return;
+    setActiveImageIndex((prev) => (prev === product.images.length - 1 ? 0 : prev + 1));
+  };
 
   // Selected Variant state
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
@@ -153,14 +171,46 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
       <div className="lg:col-span-5 space-y-3 max-w-md mx-auto w-full">
         {/* Main Image Frame */}
         <div
+          onTouchStart={(e) => {
+            dragStartX.current = e.touches[0].clientX;
+            didDrag.current = false;
+          }}
+          onTouchEnd={(e) => {
+            if (dragStartX.current === null) return;
+            const diff = dragStartX.current - e.changedTouches[0].clientX;
+            if (Math.abs(diff) > 40) {
+              didDrag.current = true;
+              if (diff > 0) goToNextImage();
+              else goToPrevImage();
+            }
+            dragStartX.current = null;
+          }}
+          onMouseDown={(e) => {
+            dragStartX.current = e.clientX;
+            didDrag.current = false;
+          }}
+          onMouseUp={(e) => {
+            if (dragStartX.current === null) return;
+            const diff = dragStartX.current - e.clientX;
+            if (Math.abs(diff) > 40) {
+              didDrag.current = true;
+              if (diff > 0) goToNextImage();
+              else goToPrevImage();
+            }
+            dragStartX.current = null;
+          }}
           onClick={() => {
+            if (didDrag.current) {
+              didDrag.current = false;
+              return;
+            }
             const currentImg = product.images[activeImageIndex] || product.images[0];
             if (currentImg) {
               setZoomImage(currentImg);
               setZoomLevel(1.5);
             }
           }}
-          className="relative aspect-4/5 w-full bg-white rounded-2xl overflow-hidden border border-[#D7C5A5]/40 shadow-xs cursor-zoom-in group"
+          className="relative aspect-4/5 w-full bg-white rounded-2xl overflow-hidden border border-[#D7C5A5]/40 shadow-xs cursor-grab active:cursor-grabbing group select-none"
         >
           <Image
             src={product.images[activeImageIndex] || product.images[0]}
@@ -168,8 +218,30 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 40vw"
-            className="object-cover object-center group-hover:scale-103 transition-transform duration-300"
+            className="object-cover object-center group-hover:scale-103 transition-transform duration-300 pointer-events-none"
           />
+
+          {/* Left / Right Carousel Arrow Buttons */}
+          {product.images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={goToPrevImage}
+                aria-label="Previous image"
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#292B26] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={goToNextImage}
+                aria-label="Next image"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white text-[#292B26] shadow-sm flex items-center justify-center transition-all cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </>
+          )}
 
           <button
             type="button"
