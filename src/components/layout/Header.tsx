@@ -220,14 +220,7 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
               {/* Language Switcher */}
               
 
-              {/* Account Link */}
-              <Link
-                href={`/${locale}/account`}
-                aria-label="My Account"
-                className="hidden sm:flex p-2 text-[#465137] hover:text-[#68734B] hover:bg-[#D7C5A5]/20 rounded-full transition-colors"
-              >
-                <User className="w-5 h-5" />
-              </Link>
+              {/* Account Link hidden until login is ready */}
 
               {/* Wishlist Link with Live Badge */}
               <Link
@@ -323,13 +316,7 @@ export const Header: React.FC<HeaderProps> = ({ locale }) => {
                 {t.nav.newArrivals}
               </Link>
               
-              <Link
-                href={`/${locale}/account`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-2 py-2 rounded-md hover:bg-[#FAF7F2] hover:text-[#68734B] border-t border-[#D7C5A5]/20 pt-2"
-              >
-                {t.nav.account}
-              </Link>
+              {/* Mobile Account Link hidden until login is ready */}
             </div>
           </div>
         )}
