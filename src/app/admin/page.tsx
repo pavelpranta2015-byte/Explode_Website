@@ -40,7 +40,28 @@ export default function AdminDashboardPage() {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Active Tab: "orders" | "products" | "categories" | "inventory"
-  const [activeTab, setActiveTab] = useState<"orders" | "products" | "categories" | "inventory">("orders");
+  const [activeTab, setActiveTabState] = useState<"orders" | "products" | "categories" | "inventory">("orders");
+
+  const setActiveTab = (tab: "orders" | "products" | "categories" | "inventory") => {
+    setActiveTabState(tab);
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem("explode_admin_active_tab", tab);
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedTab = sessionStorage.getItem("explode_admin_active_tab") as
+        | "orders"
+        | "products"
+        | "categories"
+        | "inventory"
+        | null;
+      if (savedTab && ["orders", "products", "categories", "inventory"].includes(savedTab)) {
+        setActiveTabState(savedTab);
+      }
+    }
+  }, []);
 
   // Change password modal state
   const [showChangePassModal, setShowChangePassModal] = useState(false);

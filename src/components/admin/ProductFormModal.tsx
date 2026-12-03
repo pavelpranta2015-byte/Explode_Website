@@ -99,6 +99,18 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           is_active: v.is_active ?? true,
           image: vImg || undefined,
         };
+      }).sort((a: VariantForm, b: VariantForm) => {
+        const sizeRank = (s: string) => {
+          const u = (s || "").toUpperCase();
+          if (u === "M") return 1;
+          if (u === "L") return 2;
+          if (u === "XL") return 3;
+          return 4;
+        };
+        const rA = sizeRank(a.size);
+        const rB = sizeRank(b.size);
+        if (rA !== rB) return rA - rB;
+        return a.stock_quantity - b.stock_quantity;
       });
     }
     return [
