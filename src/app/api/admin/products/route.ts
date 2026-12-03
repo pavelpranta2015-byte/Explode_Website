@@ -121,14 +121,20 @@ export async function POST(req: NextRequest) {
 
     // 2. Insert variants
     if (Array.isArray(variants) && variants.length > 0) {
-      const variantRows = variants.map((v: any) => {
+      const uniqueSuffix = Date.now().toString(36).slice(-4);
+      const variantRows = variants.map((v: any, idx: number) => {
         let colorBnVal = v.color_bn || "ডিফল্ট";
         if (v.image) {
           colorBnVal = `${colorBnVal.split("||")[0].trim()}||${v.image.trim()}`;
         }
+        const rawSku = v.sku ? v.sku.trim() : "";
+        const finalSku =
+          !rawSku || rawSku === "sku-std"
+            ? `${slug.trim().toLowerCase()}-${idx + 1}-${uniqueSuffix}`
+            : rawSku;
         return {
           product_id: product.id,
-          sku: v.sku ? v.sku.trim() : null,
+          sku: finalSku,
           color_en: v.color_en || "Default",
           color_bn: colorBnVal,
           color_hex: v.color_hex || "#292B26",
@@ -142,6 +148,10 @@ export async function POST(req: NextRequest) {
       const { error: vErr } = await supabase.from("product_variants").insert(variantRows);
       if (vErr) {
         console.error("Variant insert error:", vErr);
+        return NextResponse.json(
+          { success: false, message: `Product saved, but variants failed: ${vErr.message}` },
+          { status: 500 }
+        );
       }
     } else {
       // Create single default variant
