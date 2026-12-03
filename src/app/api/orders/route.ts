@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
 import { normalizeBdPhone } from "@/lib/steadfast";
 import { applyCategoryDiscount } from "@/lib/discounts";
+import { decrementVariantStock } from "@/lib/stock";
 import { PRODUCTS } from "@/data/products";
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -232,6 +233,8 @@ export async function POST(req: NextRequest) {
 
     if (itemsError) {
       console.error("Order items error:", itemsError);
+    } else {
+      await decrementVariantStock(supabase, verifiedItems);
     }
 
     // 5. If manual digital payment, record payment entry

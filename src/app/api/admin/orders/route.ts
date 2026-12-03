@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
 import { normalizeBdPhone } from "@/lib/steadfast";
+import { decrementVariantStock } from "@/lib/stock";
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -150,6 +151,10 @@ export async function POST(req: NextRequest) {
     }));
 
     await supabase.from("order_items").insert(orderItemsPayload);
+    await decrementVariantStock(
+      supabase,
+      items.map((i: any) => ({ variantId: i.variantId, quantity: i.quantity }))
+    );
 
     return NextResponse.json(
       {
