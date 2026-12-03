@@ -38,6 +38,7 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [paymentStatus, setPaymentStatus] = useState<"unpaid" | "paid">("unpaid");
   const [customShippingFee, setCustomShippingFee] = useState<number>(80);
+  const [customTotalOverride, setCustomTotalOverride] = useState<number | "">("");
 
   // Items
   const [items, setItems] = useState<OrderItemRow[]>([]);
@@ -101,7 +102,9 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
 
   // Calculations
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const totalAmount = subtotal + Number(customShippingFee);
+  const calculatedTotal = subtotal + Number(customShippingFee);
+  const totalAmount =
+    customTotalOverride !== "" ? Number(customTotalOverride) : calculatedTotal;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -399,8 +402,21 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                      <span className="font-bold text-[#465137] text-xs">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="number"
+                        min="1"
+                        value={item.quantity}
+                        onChange={(e) => {
+                          const qty = Math.max(1, Number(e.target.value) || 1);
+                          setItems((prev) =>
+                            prev.map((it, i) => (i === idx ? { ...it, quantity: qty } : it))
+                          );
+                        }}
+                        className="w-12 px-1.5 py-1 rounded border border-[#D7C5A5] text-center font-bold text-xs bg-white"
+                        title="Quantity"
+                      />
+                      <span className="font-bold text-[#465137] text-xs min-w-[55px] text-right">
                         ৳{item.price * item.quantity}
                       </span>
                       <button
@@ -431,8 +447,16 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
               <span className="font-bold text-[#292B26]">৳{customShippingFee}</span>
             </div>
             <div className="flex justify-between items-center text-sm font-bold pt-2 border-t border-[#D7C5A5]/40 text-[#465137]">
-              <span>Grand Total:</span>
-              <span>৳{totalAmount}</span>
+              <span>Grand Total (Editable):</span>
+              <input
+                type="number"
+                min="0"
+                value={customTotalOverride !== "" ? customTotalOverride : calculatedTotal}
+                onChange={(e) =>
+                  setCustomTotalOverride(e.target.value === "" ? "" : Number(e.target.value))
+                }
+                className="w-28 px-2.5 py-1 rounded-lg border border-[#68734B] bg-white text-right font-bold text-[#465137]"
+              />
             </div>
           </div>
 
