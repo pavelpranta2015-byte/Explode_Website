@@ -106,7 +106,11 @@ export async function PUT(
         }
       }
 
-      // Upsert incoming variants
+      // Upsert incoming variants in parallel for fast saving
+      const updatePromises: PromiseLike<any>[] = [];
+      const toInsert: any[] = [];
+      const nowIso = new Date().toISOString();
+
       for (const v of variants) {
         let colorBnVal = v.color_bn || "ডিফল্ট";
         if (v.image) {
@@ -114,22 +118,24 @@ export async function PUT(
         }
 
         if (v.id && existingIds.has(v.id)) {
-          await supabase
-            .from("product_variants")
-            .update({
-              sku: v.sku ? v.sku.trim() : null,
-              color_en: v.color_en || "Default",
-              color_bn: colorBnVal,
-              color_hex: v.color_hex || "#292B26",
-              size: v.size || "Standard",
-              price: Number(v.price) || Number(updatedProduct.base_price),
-              stock_quantity: Number(v.stock_quantity) || 0,
-              is_active: v.is_active ?? true,
-              updated_at: new Date().toISOString(),
-            })
-            .eq("id", v.id);
+          updatePromises.push(
+            supabase
+              .from("product_variants")
+              .update({
+                sku: v.sku ? v.sku.trim() : null,
+                color_en: v.color_en || "Default",
+                color_bn: colorBnVal,
+                color_hex: v.color_hex || "#292B26",
+                size: v.size || "Standard",
+                price: Number(v.price) || Number(updatedProduct.base_price),
+                stock_quantity: Number(v.stock_quantity) || 0,
+                is_active: v.is_active ?? true,
+                updated_at: nowIso,
+              })
+              .eq("id", v.id)
+          );
         } else {
-          await supabase.from("product_variants").insert({
+          toInsert.push({
             product_id: id,
             sku: v.sku ? v.sku.trim() : null,
             color_en: v.color_en || "Default",
@@ -141,6 +147,13 @@ export async function PUT(
             is_active: v.is_active ?? true,
           });
         }
+      }
+
+      if (updatePromises.length > 0) {
+        await Promise.all(updatePromises);
+      }
+      if (toInsert.length > 0) {
+        await supabase.from("product_variants").insert(toInsert);
       }
     }
 
