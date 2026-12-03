@@ -420,6 +420,8 @@ export async function checkSteadfastOrderStatus(orderId: string): Promise<{
       if (data.delivery_status === "delivered") {
         updates.status = "delivered";
         updates.payment_status = "paid";
+      } else if (data.delivery_status === "partial_delivered") {
+        updates.status = "partial_delivered";
       } else if (data.delivery_status === "cancelled") {
         updates.status = "cancelled";
       }

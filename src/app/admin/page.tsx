@@ -573,6 +573,7 @@ export default function AdminDashboardPage() {
                     <option value="processing">Processing</option>
                     <option value="shipped">Shipped</option>
                     <option value="delivered">Delivered</option>
+                    <option value="partial_delivered">Partial Delivered</option>
                     <option value="cancelled">Cancelled</option>
                   </select>
                 </div>
@@ -681,6 +682,7 @@ export default function AdminDashboardPage() {
                                 <option value="processing">Processing</option>
                                 <option value="shipped">Shipped</option>
                                 <option value="delivered">Delivered</option>
+                                <option value="partial_delivered">Partial Delivered</option>
                                 <option value="cancelled">Cancelled</option>
                               </select>
                             </td>
