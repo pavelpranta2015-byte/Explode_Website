@@ -315,15 +315,18 @@ export default function AdminDashboardPage() {
             <p className="text-xs text-[#77786F] mt-1">Restricted portal for EXPLODE management only.</p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleLogin} autoComplete="off" className="space-y-4">
             <div>
               <input
-                type="password"
+                type="text"
                 placeholder="Enter Admin Passcode"
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
-                autoComplete="new-password"
-                name="admin_secret_key"
+                autoComplete="off"
+                data-lpignore="true"
+                data-form-type="other"
+                name="admin_pin_entry"
+                style={{ WebkitTextSecurity: "disc" } as any}
                 autoFocus
                 className="w-full text-center tracking-widest text-lg font-mono py-3 px-4 bg-[#FAF7F2] border border-[#D7C5A5] rounded-2xl focus:outline-hidden focus:border-[#465137] text-[#292B26]"
               />
