@@ -51,14 +51,8 @@ export const ShopContainer: React.FC<ShopContainerProps> = ({
     }
   }, [initialCategorySlug]);
 
-  // Available size options
-  const allSizes = useMemo(() => {
-    const set = new Set<string>();
-    initialProducts.forEach((p) => {
-      p.availableSizes?.forEach((s) => set.add(s));
-    });
-    return Array.from(set);
-  }, [initialProducts]);
+  // Available size options (M, L, XL only)
+  const allSizes = ["M", "L", "XL"];
 
   // Filtered and Sorted Products
   const filteredProducts = useMemo(() => {
