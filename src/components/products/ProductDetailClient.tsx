@@ -663,7 +663,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                         >
                           <span>{v.size || "Standard"}</span>
                           <span className="font-bold text-[#465137]">
-                            {v.inStock ? formatPrice(v.price, locale) : "Out"}
+                            {v.inStock ? formatPrice(v.price, locale) : "Stock Out"}
                           </span>
                         </button>
                       );

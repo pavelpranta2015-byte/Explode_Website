@@ -231,10 +231,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
     variantFileInputRef.current?.click();
   };
 
-  // Variant operations
+  // Variant operations (prepend new variant at top for easy editing)
   const addVariant = () => {
     setVariants((prev) => [
-      ...prev,
       {
         sku: `${slug || "sku"}-${prev.length + 1}`,
         color_en: "Black",
@@ -245,6 +244,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         stock_quantity: 10,
         is_active: true,
       },
+      ...prev,
     ]);
   };
 
