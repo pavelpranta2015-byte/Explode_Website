@@ -92,14 +92,13 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
     const variant = activeVariants.find((v: any) => v.id === selectedVariantId) || activeVariants[0];
     const stock = Number(variant?.stock ?? variant?.stock_quantity ?? 0);
     if (stock <= 0) {
-      setError("This variant is out of stock and cannot be added.");
+      alert("This variant is out of stock and cannot be added.");
       return;
     }
     if (itemQty > stock) {
-      setError(`Only ${stock} unit(s) available in stock for this variant.`);
+      alert(`Only ${stock} unit(s) available in stock for this variant.`);
       return;
     }
-    setError("");
 
     let variantImg = activeProduct.images?.[0] || "";
     let cleanColorBn = variant?.color_bn || "";
