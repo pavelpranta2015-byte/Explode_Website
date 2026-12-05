@@ -431,9 +431,24 @@ export async function PATCH(req: NextRequest) {
       .single();
 
     let fallbackStatus: string | undefined;
-    if (error && updates.status === "partial_delivered" && error.message?.toLowerCase().includes("check constraint")) {
+    if (
+      error &&
+      updates.status === "partial_delivered" &&
+      (error.message?.toLowerCase().includes("check constraint") ||
+        error.message?.toLowerCase().includes("invalid input value for enum"))
+    ) {
+      const { data: existingOrder } = await supabase
+        .from("orders")
+        .select("delivery_address")
+        .eq("id", orderId)
+        .single();
+
       updates.status = "delivered";
-      fallbackStatus = "delivered";
+      updates.delivery_address = {
+        ...(updates.delivery_address || existingOrder?.delivery_address || {}),
+        is_partial_delivered: true,
+      };
+      fallbackStatus = "partial_delivered";
       const retry = await supabase
         .from("orders")
         .update(updates)

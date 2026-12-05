@@ -677,15 +677,22 @@ export default function AdminDashboardPage() {
                             </td>
 
                             <td className="px-6 py-4">
+                              {(() => {
+                                const displayStatus = order.delivery_address?.is_partial_delivered
+                                  ? "partial_delivered"
+                                  : order.status;
+                                return (
                               <select
-                                value={order.status}
+                                value={displayStatus}
                                 onChange={(e) => handleStatusChange(order.id, e.target.value)}
                                 className={`text-[11px] font-bold rounded-full px-2.5 py-1 border transition-colors cursor-pointer ${
-                                  order.status === "delivered"
+                                  displayStatus === "delivered"
                                     ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                                    : order.status === "pending"
+                                    : displayStatus === "partial_delivered"
+                                    ? "bg-teal-50 text-teal-800 border-teal-300"
+                                    : displayStatus === "pending"
                                     ? "bg-amber-50 text-amber-800 border-amber-300"
-                                    : order.status === "cancelled"
+                                    : displayStatus === "cancelled"
                                     ? "bg-red-50 text-red-800 border-red-300"
                                     : "bg-blue-50 text-blue-800 border-blue-300"
                                 }`}
@@ -698,6 +705,8 @@ export default function AdminDashboardPage() {
                                 <option value="partial_delivered">Partial Delivered</option>
                                 <option value="cancelled">Cancelled</option>
                               </select>
+                                );
+                              })()}
                             </td>
 
                             {/* Steadfast Courier Column */}
