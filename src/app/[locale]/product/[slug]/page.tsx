@@ -9,8 +9,6 @@ import { ProductDetailClient } from "@/components/products/ProductDetailClient";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ChevronRight, Home, ShieldCheck, Sparkles } from "lucide-react";
 
-export const dynamic = "force-dynamic";
-
 export async function generateStaticParams() {
   const products = await productService.getAllProducts();
   const params: { locale: string; slug: string }[] = [];
