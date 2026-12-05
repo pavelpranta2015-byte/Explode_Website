@@ -80,6 +80,7 @@ export default function AdminDashboardPage() {
   const [orderSearchTerm, setOrderSearchTerm] = useState("");
   const [orderStatusFilter, setOrderStatusFilter] = useState("all");
   const [showManualOrderModal, setShowManualOrderModal] = useState(false);
+  const [visibleOrdersCount, setVisibleOrdersCount] = useState(25);
   const [invoiceOrder, setInvoiceOrder] = useState<any | null>(null);
   const [editingOrder, setEditingOrder] = useState<any | null>(null);
   const [steadfastBusyId, setSteadfastBusyId] = useState<string | null>(null);
@@ -615,7 +616,7 @@ export default function AdminDashboardPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#D7C5A5]/20">
-                      {filteredOrders.map((order) => {
+                      {filteredOrders.slice(0, visibleOrdersCount).map((order) => {
                         const customer = order.customer;
                         const addr = order.delivery_address || {};
                         const dateStr = new Date(order.created_at).toLocaleDateString("en-GB", {
@@ -843,6 +844,29 @@ export default function AdminDashboardPage() {
                       })}
                     </tbody>
                   </table>
+                </div>
+              )}
+              {filteredOrders.length > visibleOrdersCount && (
+                <div className="px-6 py-4 border-t border-[#D7C5A5]/30 flex items-center justify-between bg-[#FAF7F2]/50">
+                  <span className="text-xs text-[#77786F]">
+                    Showing {visibleOrdersCount} of {filteredOrders.length} orders
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleOrdersCount((c) => c + 25)}
+                      className="px-4 py-1.5 rounded-full bg-[#465137] hover:bg-[#68734B] text-white text-xs font-semibold transition-colors"
+                    >
+                      Load 25 More
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisibleOrdersCount(filteredOrders.length)}
+                      className="px-4 py-1.5 rounded-full border border-[#D7C5A5] bg-white hover:bg-[#FAF7F2] text-[#465137] text-xs font-semibold transition-colors"
+                    >
+                      Show All ({filteredOrders.length})
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
