@@ -37,7 +37,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [stockFilter, setStockFilter] = useState("all");
-  const [sortBy, setSortBy] = useState("newest");
+  const [sortBy, setSortBy] = useState("category-alpha");
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -133,6 +133,15 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
 
     // Sort
     switch (sortBy) {
+      case "category-alpha":
+        list.sort((a, b) => {
+          const catA = String(a.categories?.name_en || "").toLowerCase();
+          const catB = String(b.categories?.name_en || "").toLowerCase();
+          const catCmp = catA.localeCompare(catB);
+          if (catCmp !== 0) return catCmp;
+          return String(a.title_en || "").localeCompare(String(b.title_en || ""));
+        });
+        break;
       case "price-asc":
         list.sort((a, b) => Number(a.base_price) - Number(b.base_price));
         break;
@@ -407,6 +416,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({
               onChange={(e) => setSortBy(e.target.value)}
               className="text-xs px-2.5 py-1.5 rounded-lg border border-[#D7C5A5] bg-white font-medium"
             >
+              <option value="category-alpha">Category &amp; A–Z</option>
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
               <option value="price-asc">Price: Low to High</option>
