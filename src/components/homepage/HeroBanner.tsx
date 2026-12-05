@@ -13,7 +13,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ locale }) => {
   const t = getTranslations(locale);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF7F2] to-[#F5F0E6] py-12 md:py-20 border-b border-[#D7C5A5]/30">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF7F2] to-[#F5F0E6] py-4 md:py-8 border-b border-[#D7C5A5]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Text Column */}
@@ -68,7 +68,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ locale }) => {
           <div className="lg:col-span-5 relative">
             <div className="relative mx-auto max-w-md lg:max-w-none aspect-4/5 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80 bg-white">
               <Image
-                src="/images/banners/hero-banner.png"
+                src="https://bleiozctzydlqgzfmzck.supabase.co/storage/v1/object/public/product-images/products/1796253996838-vwippu5.jpg"
                 alt="EXPLODE Modest Campaign"
                 fill
                 priority

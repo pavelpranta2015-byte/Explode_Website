@@ -166,8 +166,6 @@ export default async function HomePage({ params }: HomePageProps) {
       <WhyChooseUs locale={locale} />
 
       <CustomerReviews reviews={reviews} locale={locale} />
-
-      <Newsletter locale={locale} />
     </>
   );
 }
