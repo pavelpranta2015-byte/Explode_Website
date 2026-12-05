@@ -50,11 +50,23 @@ export default async function ReturnExchangePolicyPage({ params }: PolicyPagePro
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D7C5A5]/40 shadow-xs space-y-8 text-sm sm:text-base text-[#77786F] leading-relaxed">
           <section className="space-y-3">
-            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">{locale === "bn" ? "৩ দিনের সহজ এক্সচেঞ্জ সুবিধা" : "3-Day Exchange Window"}</h2>
+            <h2 className="font-serif-heading font-bold text-xl text-[#292B26]">
+              {locale === "bn" ? "রিটার্ন ও রিফান্ড নীতিমালা" : "Return and Refund Policy"}
+            </h2>
             <p>
               {locale === "bn"
-                ? "EXPLODE গ্রাহকদের সন্তুষ্টিকে সর্বোচ্চ গুরুত্ব দিয়ে থাকে। আপনি পার্সেল হাতে পাওয়ার দিন থেকে পরবর্তী ৩ (তিন) দিনের মধ্যে যেকোনো ত্রুটি বা সাইজ পরিবর্তনের জন্য এক্সচেঞ্জের আবেদন করতে পারবেন।"
-                : "At EXPLODE, your peace of mind is paramount. You can initiate an exchange request within 3 calendar days of parcel delivery if there is a defect or size mismatch."}
+                ? "অনুগ্রহ করে ডেলিভারি ম্যানের সামনে আপনার পণ্যটি ভালোভাবে যাচাই করে গ্রহণ করুন। পণ্য গ্রহণ করার পর কোনো রিটার্ন বা রিফান্ড প্রযোজ্য হবে না।"
+                : "Please check your product carefully in front of the delivery person before accepting it. Once received, returns and refunds are not allowed."}
+            </p>
+            <p>
+              {locale === "bn"
+                ? "পণ্য গ্রহণের ৭২ ঘণ্টার মধ্যে এক্সচেঞ্জের অনুরোধ করা যাবে, যা স্টক থাকা এবং আমাদের এক্সচেঞ্জ নীতিমালার ওপর নির্ভরশীল।"
+                : "Exchange requests can be made within 72 hours of receiving the product, subject to availability and our exchange policy."}
+            </p>
+            <p className="font-semibold text-[#465137]">
+              {locale === "bn"
+                ? "বিশেষ দ্রষ্টব্য: কোনো অবস্থাতেই রিফান্ড (টাকা ফেরত) প্রদান করা হয় না।"
+                : "Please Note: We do not offer refunds under any circumstances."}
             </p>
           </section>
 

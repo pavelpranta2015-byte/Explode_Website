@@ -58,6 +58,12 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
   const [steadfastStatus, setSteadfastStatus] = useState<string>(
     order.steadfast_status || ""
   );
+  const [partialDeliveryReason, setPartialDeliveryReason] = useState<string>(
+    addr.partial_delivery_reason || ""
+  );
+  const [partialDeliveredAmount, setPartialDeliveredAmount] = useState<number>(
+    Number(addr.partial_delivered_amount) || 0
+  );
 
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -98,6 +104,8 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
           steadfastTrackingCode: steadfastTrackingCode.trim(),
           steadfastTrackingLink: steadfastTrackingLink.trim(),
           steadfastStatus: steadfastStatus.trim(),
+          partialDeliveryReason: partialDeliveryReason.trim(),
+          partialDeliveredAmount: Number(partialDeliveredAmount) || 0,
         }),
       });
 
@@ -400,6 +408,33 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                   placeholder="https://steadfast.com.bd/tl/..."
                   value={steadfastTrackingLink}
                   onChange={(e) => setSteadfastTrackingLink(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-semibold text-[#292B26] mb-1">
+                  Partial Delivered Amount (৳)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="Amount collected on partial delivery"
+                  value={partialDeliveredAmount}
+                  onChange={(e) => setPartialDeliveredAmount(Number(e.target.value) || 0)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5] font-bold"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block font-semibold text-[#292B26] mb-1">
+                  Partial Delivery Reason
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Customer returned 1 piece due to color preference"
+                  value={partialDeliveryReason}
+                  onChange={(e) => setPartialDeliveryReason(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5]"
                 />
               </div>

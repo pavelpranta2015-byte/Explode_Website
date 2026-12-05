@@ -338,6 +338,8 @@ export async function PATCH(req: NextRequest) {
       steadfastTrackingCode,
       steadfastTrackingLink,
       steadfastStatus,
+      partialDeliveryReason,
+      partialDeliveredAmount,
     } = body;
 
     if (!orderId) {
@@ -384,7 +386,9 @@ export async function PATCH(req: NextRequest) {
       district !== undefined ||
       cityArea !== undefined ||
       address !== undefined ||
-      deliveryNotes !== undefined
+      deliveryNotes !== undefined ||
+      partialDeliveryReason !== undefined ||
+      partialDeliveredAmount !== undefined
     ) {
       const { data: existingOrder } = await supabase
         .from("orders")
@@ -403,6 +407,12 @@ export async function PATCH(req: NextRequest) {
         ...(cityArea !== undefined ? { city_area: String(cityArea).trim() } : {}),
         ...(address !== undefined ? { address: String(address).trim() } : {}),
         ...(deliveryNotes !== undefined ? { delivery_instructions: String(deliveryNotes).trim() } : {}),
+        ...(partialDeliveryReason !== undefined
+          ? { partial_delivery_reason: String(partialDeliveryReason).trim() }
+          : {}),
+        ...(partialDeliveredAmount !== undefined
+          ? { partial_delivered_amount: Math.max(0, Number(partialDeliveredAmount) || 0) }
+          : {}),
       };
 
       if (existingOrder?.customer_id && (customerName !== undefined || phone !== undefined)) {

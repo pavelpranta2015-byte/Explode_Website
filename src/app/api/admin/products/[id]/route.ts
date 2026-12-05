@@ -160,6 +160,8 @@ export async function PUT(
     revalidateTag("products", "max");
     revalidatePath("/", "layout");
     revalidatePath("/[locale]", "layout");
+    revalidatePath("/en/best-sellers");
+    revalidatePath("/bn/best-sellers");
 
     return NextResponse.json({ success: true, product: updatedProduct });
   } catch (err: any) {
@@ -243,6 +245,8 @@ export async function DELETE(
     revalidateTag("products", "max");
     revalidatePath("/", "layout");
     revalidatePath("/[locale]", "layout");
+    revalidatePath("/en/best-sellers");
+    revalidatePath("/bn/best-sellers");
 
     return NextResponse.json({ success: true });
   } catch (err: any) {

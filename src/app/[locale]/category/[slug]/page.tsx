@@ -57,7 +57,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const [products, allCategories] = await Promise.all([
-    productService.getAllProducts({ categorySlug: slug }),
+    productService.getAllProducts(),
     categoryService.getAllCategories(),
   ]);
 

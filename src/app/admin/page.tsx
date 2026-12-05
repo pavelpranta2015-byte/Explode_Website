@@ -282,7 +282,7 @@ export default function AdminDashboardPage() {
       const res = await fetch("/api/orders", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: orderId, status: newStatus }),
+        body: JSON.stringify({ orderId, status: newStatus }),
       });
       const data = await res.json();
       if (res.ok && data.success) {
@@ -369,8 +369,14 @@ export default function AdminDashboardPage() {
   });
 
   const totalDeliveredRevenue = orders
-    .filter((o) => o.status === "delivered")
-    .reduce((sum, o) => sum + (Number(o.total_amount) || 0), 0);
+    .filter((o) => o.status === "delivered" || o.status === "partial_delivered")
+    .reduce((sum, o) => {
+      if (o.status === "partial_delivered") {
+        const partialAmt = Number(o.delivery_address?.partial_delivered_amount || o.verified_paid_amount || 0);
+        return sum + partialAmt;
+      }
+      return sum + (Number(o.total_amount) || 0);
+    }, 0);
 
   const pendingCount = orders.filter((o) => o.status === "pending").length;
   const uniqueCustomersCount = new Set(
