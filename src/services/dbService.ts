@@ -115,7 +115,7 @@ export async function getLiveProducts(): Promise<Product[]> {
           colorName: { en: v.color_en || "Default", bn: cleanColorBn || "ডিফল্ট" },
           colorHex: v.color_hex || "#68734B",
           size: v.size || "Standard",
-          ...applyCategoryDiscount(Number(v.price), p.categories?.slug || "ready-hijab"),
+          ...applyCategoryDiscount(Number(v.price), p.categories?.slug || "ready-hijab", p.slug),
           inStock: v.stock_quantity > 0,
           stockCount: v.stock_quantity,
           image: variantImg,
@@ -123,7 +123,7 @@ export async function getLiveProducts(): Promise<Product[]> {
       });
 
       const catSlug = p.categories?.slug || "ready-hijab";
-      const basePricing = applyCategoryDiscount(Number(p.base_price), catSlug);
+      const basePricing = applyCategoryDiscount(Number(p.base_price), catSlug, p.slug);
       const hasVariants = variants.length > 0;
       const inStock = hasVariants ? variants.some((v: any) => v.inStock) : true;
 
