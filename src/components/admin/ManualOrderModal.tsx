@@ -5,6 +5,18 @@ import Image from "next/image";
 import { X, Plus, Trash2, ShoppingBag, User, Truck, Check } from "lucide-react";
 import { applyCategoryDiscount } from "@/lib/discounts";
 
+const BD_DISTRICTS = [
+  "Bagerhat", "Bandarban", "Barguna", "Barishal", "Bhola", "Bogura", "Brahmanbaria", "Chandpur",
+  "Chapainawabganj", "Chattogram", "Chuadanga", "Comilla", "Cox's Bazar", "Dhaka", "Dinajpur",
+  "Faridpur", "Feni", "Gaibandha", "Gazipur", "Gopalganj", "Habiganj", "Jamalpur", "Jashore",
+  "Jhalokati", "Jhenaidah", "Joypurhat", "Khagrachhari", "Khulna", "Kishoreganj", "Kurigram",
+  "Kushtia", "Lakshmipur", "Lalmonirhat", "Madaripur", "Magura", "Manikganj", "Meherpur",
+  "Moulvibazar", "Munshiganj", "Mymensingh", "Naogaon", "Narail", "Narayanganj", "Narsingdi",
+  "Natore", "Netrokona", "Nilphamari", "Noakhali", "Pabna", "Panchagarh", "Patuakhali",
+  "Pirojpur", "Rajbari", "Rajshahi", "Rangamati", "Rangpur", "Satkhira", "Shariatpur",
+  "Sherpur", "Sirajganj", "Sunamganj", "Sylhet", "Tangail", "Thakurgaon",
+];
+
 interface ManualOrderModalProps {
   products: any[];
   onClose: () => void;
@@ -67,11 +79,11 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
 
   const handleDeliveryZoneChange = (zone: "inside" | "suburbs" | "outside") => {
     setDeliveryZone(zone);
-    setCustomShippingFee(zone === "inside" ? 80 : zone === "suburbs" ? 100 : 130);
+    setCustomShippingFee(zone === "inside" ? 80 : zone === "suburbs" ? 100 : 120);
     if (zone === "inside" || zone === "suburbs") {
       setDistrict("Dhaka");
     } else if (district === "Dhaka") {
-      setDistrict("Chittagong");
+      setDistrict("Chattogram");
     }
   };
 
@@ -276,19 +288,24 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
                 >
                   <option value="inside">Inside Dhaka (৳80)</option>
                   <option value="suburbs">Dhaka Suburbs (৳100)</option>
-                  <option value="outside">Outside Dhaka (৳130)</option>
+                  <option value="outside">Outside Dhaka (৳120)</option>
                 </select>
               </div>
 
               <div>
                 <label className="block font-semibold text-[#292B26] mb-1">District</label>
-                <input
-                  type="text"
+                <select
                   required
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5] focus:outline-hidden"
-                />
+                  className="w-full px-3 py-2 rounded-xl border border-[#D7C5A5] focus:outline-hidden bg-white"
+                >
+                  {BD_DISTRICTS.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>
@@ -346,11 +363,17 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
                   }}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-[#D7C5A5] bg-white text-xs"
                 >
-                  {products.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.title_en || p.title?.en} (৳{p.base_price || p.price})
-                    </option>
-                  ))}
+                  {[...products]
+                    .sort((a, b) =>
+                      String(a.title_en || a.title?.en || "").localeCompare(
+                        String(b.title_en || b.title?.en || "")
+                      )
+                    )
+                    .map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.title_en || p.title?.en} (৳{p.base_price || p.price})
+                      </option>
+                    ))}
                 </select>
               </div>
 
