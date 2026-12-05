@@ -971,9 +971,11 @@ export default function AdminDashboardPage() {
       {editingOrder && (
         <EditOrderModal
           order={editingOrder}
+          products={products}
           onClose={() => setEditingOrder(null)}
           onSaved={() => {
             fetchLiveOrders();
+            fetchProductsAndCategories();
           }}
         />
       )}

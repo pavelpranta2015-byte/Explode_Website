@@ -1,16 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Check, User, DollarSign } from "lucide-react";
+import { X, Check, User, DollarSign, ShoppingBag, Plus, Trash2 } from "lucide-react";
+import { applyCategoryDiscount } from "@/lib/discounts";
 
 interface EditOrderModalProps {
   order: any;
+  products?: any[];
   onClose: () => void;
   onSaved: () => void;
 }
 
 export const EditOrderModal: React.FC<EditOrderModalProps> = ({
   order,
+  products = [],
   onClose,
   onSaved,
 }) => {
@@ -68,8 +71,102 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const [items, setItems] = useState<any[]>(() =>
+    (order.items || order.order_items || []).map((it: any) => ({
+      id: it.id,
+      product_id: it.product_id || null,
+      variant_id: it.variant_id || null,
+      snapshot_title: it.snapshot_title || "Product",
+      snapshot_color: it.snapshot_color || "Default",
+      snapshot_size: it.snapshot_size || "Standard",
+      snapshot_image: it.snapshot_image || "",
+      unit_price: Number(it.unit_price) || 0,
+      quantity: Number(it.quantity) || 1,
+      line_total: Number(it.line_total) || (Number(it.unit_price) || 0) * (Number(it.quantity) || 1),
+    }))
+  );
+  const [selectedProductId, setSelectedProductId] = useState<string>(products[0]?.id || "");
+  const [selectedVariantId, setSelectedVariantId] = useState<string>("");
+  const [itemQty, setItemQty] = useState<number>(1);
+
+  const activeProduct = products.find((p) => p.id === selectedProductId) || products[0];
+  const sizeRank = (s: string | undefined) => {
+    const u = String(s || "").trim().toUpperCase();
+    const orderMap: Record<string, number> = {
+      XS: 1, S: 2, M: 3, L: 4, XL: 5, XXL: 6, "2XL": 6, "3XL": 7,
+      "FREE SIZE": 8, FREE: 8, STANDARD: 9,
+    };
+    return orderMap[u] ?? 99;
+  };
+  const activeVariants = [...(activeProduct?.variants || activeProduct?.product_variants || [])].sort(
+    (a: any, b: any) => {
+      const rA = sizeRank(a.size);
+      const rB = sizeRank(b.size);
+      if (rA !== rB) return rA - rB;
+      return String(a.color_en || "").localeCompare(String(b.color_en || ""));
+    }
+  );
+
   const recalcTotal = (sub: number, ship: number, disc: number) => {
     setTotalAmount(Math.max(0, sub + ship - disc));
+  };
+
+  const syncItemsAndSubtotal = (nextItems: any[]) => {
+    setItems(nextItems);
+    const nextSub = nextItems.reduce((sum, it) => sum + Number(it.line_total || 0), 0);
+    setSubtotal(nextSub);
+    recalcTotal(nextSub, shippingFee, discountAmount);
+  };
+
+  const handleAddItem = () => {
+    if (!activeProduct) return;
+    const variant = activeVariants.find((v: any) => v.id === selectedVariantId) || activeVariants[0];
+    const stock = Number(variant?.stock ?? variant?.stock_quantity ?? 0);
+    if (stock <= 0) {
+      setErrorMsg("This variant is out of stock and cannot be added.");
+      return;
+    }
+    if (itemQty > stock) {
+      setErrorMsg(`Only ${stock} unit(s) available in stock for this variant.`);
+      return;
+    }
+    setErrorMsg(null);
+
+    let variantImg = activeProduct.images?.[0] || "";
+    let cleanColorBn = variant?.color_bn || "";
+    if (cleanColorBn.includes("||")) {
+      const parts = cleanColorBn.split("||");
+      if (parts[1]) variantImg = parts[1];
+    } else if (variant?.image) {
+      variantImg = variant.image;
+    }
+
+    const rawPrice = Number(variant?.price || activeProduct.base_price || activeProduct.price || 0);
+    const catSlug = activeProduct.categories?.slug || activeProduct.categorySlug || null;
+    const discountedPrice = applyCategoryDiscount(rawPrice, catSlug).price;
+    const qty = Math.max(1, itemQty);
+
+    const nextItems = [
+      ...items,
+      {
+        product_id: activeProduct.id,
+        variant_id: variant?.id || null,
+        snapshot_title: activeProduct.title_en || activeProduct.title?.en || "Product",
+        snapshot_color: variant?.color_en || "Default",
+        snapshot_size: variant?.size || "Standard",
+        snapshot_image: variantImg,
+        unit_price: discountedPrice,
+        quantity: qty,
+        line_total: discountedPrice * qty,
+      },
+    ];
+    syncItemsAndSubtotal(nextItems);
+    setItemQty(1);
+  };
+
+  const handleRemoveItem = (idx: number) => {
+    const nextItems = items.filter((_, i) => i !== idx);
+    syncItemsAndSubtotal(nextItems);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -106,6 +203,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
           steadfastStatus: steadfastStatus.trim(),
           partialDeliveryReason: partialDeliveryReason.trim(),
           partialDeliveredAmount: Number(partialDeliveredAmount) || 0,
+          items,
         }),
       });
 
@@ -243,6 +341,118 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
               />
             </div>
           </div>
+
+          {/* Order Items */}
+          {products.length > 0 && (
+            <div className="space-y-3 pt-3 border-t border-[#D7C5A5]/30">
+              <h3 className="font-bold uppercase tracking-wider text-[11px] text-[#465137] flex items-center gap-1.5">
+                <ShoppingBag className="w-3.5 h-3.5 text-[#68734B]" />
+                <span>Order Items ({items.length})</span>
+              </h3>
+
+              {items.length > 0 && (
+                <div className="space-y-1.5">
+                  {items.map((it, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between gap-2 bg-[#FAF7F2] px-3 py-2 rounded-xl border border-[#D7C5A5]/40 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[#292B26] truncate">{it.snapshot_title}</p>
+                        <p className="text-[11px] text-[#77786F]">
+                          {it.snapshot_color} - {it.snapshot_size} × {it.quantity} (৳{it.unit_price})
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="font-bold text-[#465137]">৳{it.line_total}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveItem(idx)}
+                          className="p-1 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                          title="Remove item"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end bg-[#FAF7F2]/60 p-2.5 rounded-xl border border-[#D7C5A5]/40">
+                <div className="sm:col-span-5">
+                  <label className="block text-[10px] font-bold uppercase text-[#77786F] mb-1">
+                    Add Product
+                  </label>
+                  <select
+                    value={selectedProductId}
+                    onChange={(e) => {
+                      setSelectedProductId(e.target.value);
+                      setSelectedVariantId("");
+                    }}
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#D7C5A5] bg-white text-xs"
+                  >
+                    {[...products]
+                      .sort((a, b) =>
+                        String(a.title_en || a.title?.en || "").localeCompare(
+                          String(b.title_en || b.title?.en || "")
+                        )
+                      )
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.title_en || p.title?.en} (৳{p.base_price || p.price})
+                        </option>
+                      ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-4">
+                  <label className="block text-[10px] font-bold uppercase text-[#77786F] mb-1">
+                    Color / Size Variant
+                  </label>
+                  <select
+                    value={selectedVariantId}
+                    onChange={(e) => setSelectedVariantId(e.target.value)}
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#D7C5A5] bg-white text-xs"
+                  >
+                    {activeVariants.map((v: any) => {
+                      const stock = Number(v.stock ?? v.stock_quantity ?? 0);
+                      return (
+                        <option key={v.id} value={v.id} disabled={stock <= 0}>
+                          {v.color_en || "Default"} - {v.size || "Standard"} (৳{v.price}) [
+                          {stock > 0 ? `Stock: ${stock}` : "Out of Stock"}]
+                        </option>
+                      );
+                    })}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-1">
+                  <label className="block text-[10px] font-bold uppercase text-[#77786F] mb-1">
+                    Qty
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    value={itemQty}
+                    onChange={(e) => setItemQty(Number(e.target.value))}
+                    className="w-full px-2 py-1.5 rounded-lg border border-[#D7C5A5] text-xs font-bold text-center"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <button
+                    type="button"
+                    onClick={handleAddItem}
+                    className="w-full py-1.5 px-3 bg-[#465137] hover:bg-[#68734B] text-white rounded-lg font-semibold flex items-center justify-center gap-1 text-xs transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Amounts */}
           <div className="space-y-3 pt-3 border-t border-[#D7C5A5]/30">

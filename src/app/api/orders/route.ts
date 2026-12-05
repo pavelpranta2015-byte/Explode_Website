@@ -340,6 +340,7 @@ export async function PATCH(req: NextRequest) {
       steadfastStatus,
       partialDeliveryReason,
       partialDeliveredAmount,
+      items,
     } = body;
 
     if (!orderId) {
@@ -461,6 +462,25 @@ export async function PATCH(req: NextRequest) {
 
     if (error) {
       return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+    }
+
+    if (Array.isArray(items)) {
+      await supabase.from("order_items").delete().eq("order_id", orderId);
+      if (items.length > 0) {
+        const rows = items.map((it: any) => ({
+          order_id: orderId,
+          product_id: it.product_id || null,
+          variant_id: it.variant_id || null,
+          snapshot_title: String(it.snapshot_title || "Product"),
+          snapshot_color: String(it.snapshot_color || "Default"),
+          snapshot_size: String(it.snapshot_size || "Standard"),
+          snapshot_image: it.snapshot_image ? String(it.snapshot_image) : null,
+          unit_price: Number(it.unit_price) || 0,
+          quantity: Math.max(1, Number(it.quantity) || 1),
+          line_total: Number(it.line_total) || (Number(it.unit_price) || 0) * (Number(it.quantity) || 1),
+        }));
+        await supabase.from("order_items").insert(rows);
+      }
     }
 
     return NextResponse.json({ success: true, order: data, ...(fallbackStatus ? { fallbackStatus } : {}) });
