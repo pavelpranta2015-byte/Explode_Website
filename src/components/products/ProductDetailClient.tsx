@@ -637,8 +637,8 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                     </span>
                     <span className="text-[10px] text-[#77786F]">
                       {locale === "bn"
-                        ? "M: ২৮\"/৩০\" • L: ৩০\"/৩২\" • XL: ৩০\"/৩৪\""
-                        : "M: 28\"/30\" • L: 30\"/32\" • XL: 30\"/34\""}
+                        ? "M: ২৮\"/৩০\" • L: ২৮\"/৩২\" • XL: ৩২\"/৩৬\""
+                        : "M: 28\"/30\" • L: 28\"/32\" • XL: 32\"/36\""}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
