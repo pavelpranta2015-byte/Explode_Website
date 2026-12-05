@@ -20,8 +20,8 @@ export const BrandStory: React.FC<BrandStoryProps> = ({ locale }) => {
           <div className="lg:col-span-5 relative order-2 lg:order-1">
             <div className="relative aspect-4/5 w-full rounded-3xl overflow-hidden shadow-xl border-4 border-[#FAF7F2]">
               <Image
-                src="/images/banners/modest-campaign.png"
-                alt="EXPLODE Brand Philosophy"
+                src="https://bleiozctzydlqgzfmzck.supabase.co/storage/v1/object/public/product-images/products/1796253996838-vwippu5.jpg"
+                alt="Floral Net Embroidered Salat Suit — EXPLODE"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
