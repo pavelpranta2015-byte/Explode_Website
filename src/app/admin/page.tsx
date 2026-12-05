@@ -375,7 +375,8 @@ export default function AdminDashboardPage() {
   const totalDeliveredRevenue = orders
     .filter((o) => o.status === "delivered" || o.status === "partial_delivered")
     .reduce((sum, o) => {
-      if (o.status === "partial_delivered") {
+      const isPartial = o.status === "partial_delivered" || o.delivery_address?.is_partial_delivered;
+      if (isPartial) {
         const partialAmt = Number(o.delivery_address?.partial_delivered_amount || o.verified_paid_amount || 0);
         return sum + partialAmt;
       }
@@ -667,7 +668,22 @@ export default function AdminDashboardPage() {
                             </td>
 
                             <td className="px-6 py-4 font-bold text-sm text-[#465137]">
-                              ৳ {order.total_amount?.toLocaleString()}
+                              {(() => {
+                                const isPartial =
+                                  order.status === "partial_delivered" || order.delivery_address?.is_partial_delivered;
+                                const partialAmt = Number(order.delivery_address?.partial_delivered_amount || 0);
+                                if (isPartial && partialAmt > 0) {
+                                  return (
+                                    <div>
+                                      <span>৳ {partialAmt.toLocaleString()}</span>
+                                      <span className="block text-[10px] font-normal text-[#77786F] line-through">
+                                        ৳ {order.total_amount?.toLocaleString()}
+                                      </span>
+                                    </div>
+                                  );
+                                }
+                                return <>৳ {order.total_amount?.toLocaleString()}</>;
+                              })()}
                             </td>
 
                             <td className="px-6 py-4">
