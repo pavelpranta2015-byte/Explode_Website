@@ -14,25 +14,38 @@ export const DECEMBER_CATEGORY_DISCOUNTS: Record<string, number> = {
   "hijab-accessories": 0,
 };
 
+export const DECEMBER_PRODUCT_DISCOUNTS: Record<string, number> = {
+  "snow-inner-cap": 10,
+  "snow-inner-cap-underscarf": 10,
+};
+
 export function isDecemberPromoActive(date: Date = new Date()): boolean {
   // Month is 0-indexed (11 = December)
   return date.getMonth() === 11;
 }
 
-export function getCategoryDiscountPercent(categorySlug?: string | null): number {
-  if (!categorySlug || !isDecemberPromoActive()) return 0;
+export function getCategoryDiscountPercent(
+  categorySlug?: string | null,
+  productSlug?: string | null
+): number {
+  if (!isDecemberPromoActive()) return 0;
+  if (productSlug && DECEMBER_PRODUCT_DISCOUNTS[productSlug]) {
+    return DECEMBER_PRODUCT_DISCOUNTS[productSlug];
+  }
+  if (!categorySlug) return 0;
   return DECEMBER_CATEGORY_DISCOUNTS[categorySlug] || 0;
 }
 
 export function applyCategoryDiscount(
   regularPrice: number,
-  categorySlug?: string | null
+  categorySlug?: string | null,
+  productSlug?: string | null
 ): {
   price: number;
   originalPrice?: number;
   discountPercentage?: number;
 } {
-  const pct = getCategoryDiscountPercent(categorySlug);
+  const pct = getCategoryDiscountPercent(categorySlug, productSlug);
   if (pct <= 0 || regularPrice <= 0) {
     return { price: regularPrice };
   }

@@ -208,21 +208,46 @@ export const InvoiceModal: React.FC<InvoiceModalProps> = ({
       const label = `${idx + 1}. ${item.snapshot_title} (${item.snapshot_color || "Standard"}${
         item.snapshot_size ? ` - ${item.snapshot_size}` : ""
       }) × ${qty}`;
-      ctx.fillText(label.slice(0, 52), 40, y);
-      ctx.textAlign = "right";
-      if (pct > 0) {
-        ctx.fillStyle = "#77786F";
-        ctx.font = "13px sans-serif";
-        ctx.fillText(`Reg: BDT ${regularTotal} (${pct}% OFF)`, width - 130, y);
-        ctx.fillStyle = "#465137";
-        ctx.font = "bold 15px sans-serif";
-        ctx.fillText(`BDT ${paidTotal}`, width - 40, y);
+      if (label.length > 52) {
+        let splitIdx = label.lastIndexOf(" ", 52);
+        if (splitIdx <= 0) splitIdx = 52;
+        const line1 = label.slice(0, splitIdx).trim();
+        const line2 = label.slice(splitIdx).trim();
+        ctx.fillText(line1, 40, y);
+        ctx.textAlign = "right";
+        if (pct > 0) {
+          ctx.fillStyle = "#77786F";
+          ctx.font = "13px sans-serif";
+          ctx.fillText(`Reg: BDT ${regularTotal} (${pct}% OFF)`, width - 130, y);
+          ctx.fillStyle = "#465137";
+          ctx.font = "bold 15px sans-serif";
+          ctx.fillText(`BDT ${paidTotal}`, width - 40, y);
+        } else {
+          ctx.font = "bold 15px sans-serif";
+          ctx.fillText(`BDT ${paidTotal}`, width - 40, y);
+        }
+        ctx.fillStyle = "#292B26";
+        ctx.textAlign = "left";
+        ctx.font = "15px sans-serif";
+        y += 20;
+        ctx.fillText(line2.slice(0, 56), 56, y);
       } else {
-        ctx.font = "bold 15px sans-serif";
-        ctx.fillText(`BDT ${paidTotal}`, width - 40, y);
+        ctx.fillText(label, 40, y);
+        ctx.textAlign = "right";
+        if (pct > 0) {
+          ctx.fillStyle = "#77786F";
+          ctx.font = "13px sans-serif";
+          ctx.fillText(`Reg: BDT ${regularTotal} (${pct}% OFF)`, width - 130, y);
+          ctx.fillStyle = "#465137";
+          ctx.font = "bold 15px sans-serif";
+          ctx.fillText(`BDT ${paidTotal}`, width - 40, y);
+        } else {
+          ctx.font = "bold 15px sans-serif";
+          ctx.fillText(`BDT ${paidTotal}`, width - 40, y);
+        }
+        ctx.fillStyle = "#292B26";
+        ctx.textAlign = "left";
       }
-      ctx.fillStyle = "#292B26";
-      ctx.textAlign = "left";
     });
 
     // Totals
