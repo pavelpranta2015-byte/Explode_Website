@@ -87,7 +87,7 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-bold text-[#292B26]">Size L</td>
-                  <td className="py-3 px-4 text-[#77786F]">30&quot; (with face gap)</td>
+                  <td className="py-3 px-4 text-[#77786F]">28&quot; (with face gap)</td>
                   <td className="py-3 px-4 text-[#77786F]">32&quot;</td>
                   <td className="py-3 px-4 text-[#465137]">
                     {locale === "bn" ? "রেগুলার প্রাত্যহিক চেস্ট কাভারেজ" : "Regular everyday chest coverage"}
@@ -95,8 +95,8 @@ export default async function SizeGuidePage({ params }: SizeGuidePageProps) {
                 </tr>
                 <tr>
                   <td className="py-3 px-4 font-bold text-[#292B26]">Size XL</td>
-                  <td className="py-3 px-4 text-[#77786F]">30&quot; (with face gap)</td>
-                  <td className="py-3 px-4 text-[#77786F]">34&quot;</td>
+                  <td className="py-3 px-4 text-[#77786F]">32&quot; (with face gap)</td>
+                  <td className="py-3 px-4 text-[#77786F]">36&quot;</td>
                   <td className="py-3 px-4 text-[#465137]">
                     {locale === "bn" ? "এক্সটেন্ডেড ফুল ব্যাক ও চেস্ট কাভারেজ" : "Extended full back and chest coverage"}
                   </td>
