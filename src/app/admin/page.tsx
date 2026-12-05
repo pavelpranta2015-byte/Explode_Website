@@ -286,12 +286,16 @@ export default function AdminDashboardPage() {
       });
       const data = await res.json();
       if (res.ok && data.success) {
+        const appliedStatus = data.fallbackStatus || newStatus;
         setOrders((prev) =>
-          prev.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o))
+          prev.map((o) => (o.id === orderId ? { ...o, status: appliedStatus } : o))
         );
+      } else {
+        alert(data.message || "Failed to update order status");
       }
     } catch (err) {
       console.error("Failed to update status:", err);
+      alert("Network error while updating order status");
     }
   };
 

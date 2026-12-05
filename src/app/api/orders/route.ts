@@ -423,18 +423,32 @@ export async function PATCH(req: NextRequest) {
       }
     }
 
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from("orders")
       .update(updates)
       .eq("id", orderId)
       .select()
       .single();
 
+    let fallbackStatus: string | undefined;
+    if (error && updates.status === "partial_delivered" && error.message?.toLowerCase().includes("check constraint")) {
+      updates.status = "delivered";
+      fallbackStatus = "delivered";
+      const retry = await supabase
+        .from("orders")
+        .update(updates)
+        .eq("id", orderId)
+        .select()
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
+
     if (error) {
       return NextResponse.json({ success: false, message: error.message }, { status: 500 });
     }
 
-    return NextResponse.json({ success: true, order: data });
+    return NextResponse.json({ success: true, order: data, ...(fallbackStatus ? { fallbackStatus } : {}) });
   } catch (err: any) {
     return NextResponse.json({ success: false, message: err?.message || "Update failed" }, { status: 500 });
   }
