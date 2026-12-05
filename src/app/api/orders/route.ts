@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
 import { normalizeBdPhone } from "@/lib/steadfast";
 import { applyCategoryDiscount } from "@/lib/discounts";
-import { decrementVariantStock } from "@/lib/stock";
+import { decrementVariantStock, restoreVariantStock } from "@/lib/stock";
 import { PRODUCTS } from "@/data/products";
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -465,7 +465,16 @@ export async function PATCH(req: NextRequest) {
     }
 
     if (Array.isArray(items)) {
-      await supabase.from("order_items").delete().eq("order_id", orderId);
+      const { data: orderItemsToRestore } = await supabase
+      .from("order_items")
+      .select("variant_id, quantity")
+      .eq("order_id", orderId);
+
+    if (orderItemsToRestore && orderItemsToRestore.length > 0) {
+      await restoreVariantStock(supabase, orderItemsToRestore);
+    }
+
+    await supabase.from("order_items").delete().eq("order_id", orderId);
       if (items.length > 0) {
         const rows = items.map((it: any) => ({
           order_id: orderId,
@@ -502,6 +511,15 @@ export async function DELETE(req: NextRequest) {
     }
 
     const supabase = await createAdminClient();
+    const { data: orderItemsToRestore } = await supabase
+      .from("order_items")
+      .select("variant_id, quantity")
+      .eq("order_id", orderId);
+
+    if (orderItemsToRestore && orderItemsToRestore.length > 0) {
+      await restoreVariantStock(supabase, orderItemsToRestore);
+    }
+
     await supabase.from("order_items").delete().eq("order_id", orderId);
     await supabase.from("payments").delete().eq("order_id", orderId);
 
