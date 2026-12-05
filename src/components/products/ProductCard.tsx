@@ -74,7 +74,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, locale }) => 
           alt={product.title[locale]}
           fill
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          className="object-contain object-center transition-transform duration-500 group-hover:scale-105"
         />
 
         {/* Badges: Discount, New Arrival, Best Seller */}

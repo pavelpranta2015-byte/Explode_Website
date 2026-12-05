@@ -218,7 +218,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 40vw"
-            className="object-cover object-center transition-opacity duration-150 pointer-events-none"
+            className="object-contain object-center transition-opacity duration-150 pointer-events-none"
           />
 
           {/* Preload adjacent next & previous images for instant swipe */}
@@ -325,7 +325,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                   fill
                   loading="lazy"
                   sizes="64px"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </button>
             ))}
@@ -413,7 +413,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                           fill
                           loading="lazy"
                           sizes="32px"
-                          className="object-cover"
+                          className="object-contain"
                         />
                       </div>
                     ) : group.colorHex ? (
@@ -623,7 +623,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                   src={modalImg}
                   alt={activeGroup.colorName[locale]}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   unoptimized={modalImg.startsWith("http")}
                 />
               </div>
@@ -769,7 +769,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                   src={zoomImage}
                   alt={product.title[locale]}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   unoptimized={zoomImage.startsWith("http")}
                 />
               </div>
