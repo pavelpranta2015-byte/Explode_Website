@@ -90,6 +90,16 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
   const handleAddItem = () => {
     if (!activeProduct) return;
     const variant = activeVariants.find((v: any) => v.id === selectedVariantId) || activeVariants[0];
+    const stock = Number(variant?.stock ?? variant?.stock_quantity ?? 0);
+    if (stock <= 0) {
+      setError("This variant is out of stock and cannot be added.");
+      return;
+    }
+    if (itemQty > stock) {
+      setError(`Only ${stock} unit(s) available in stock for this variant.`);
+      return;
+    }
+    setError("");
 
     let variantImg = activeProduct.images?.[0] || "";
     let cleanColorBn = variant?.color_bn || "";
@@ -384,11 +394,14 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
                   onChange={(e) => setSelectedVariantId(e.target.value)}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-[#D7C5A5] bg-white text-xs"
                 >
-                  {activeVariants.map((v: any) => (
-                    <option key={v.id} value={v.id}>
-                      {v.color_en || "Default"} - {v.size || "Standard"} (৳{v.price})
-                    </option>
-                  ))}
+                  {activeVariants.map((v: any) => {
+                    const stock = Number(v.stock ?? v.stock_quantity ?? 0);
+                    return (
+                      <option key={v.id} value={v.id} disabled={stock <= 0}>
+                        {v.color_en || "Default"} - {v.size || "Standard"} (৳{v.price}) [{stock > 0 ? `Stock: ${stock}` : "Out of Stock"}]
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
 
