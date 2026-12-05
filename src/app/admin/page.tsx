@@ -953,6 +953,7 @@ export default function AdminDashboardPage() {
           onClose={() => setShowManualOrderModal(false)}
           onOrderCreated={() => {
             fetchLiveOrders();
+            fetchProductsAndCategories();
           }}
         />
       )}
