@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import sharp from "sharp";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateAdminRequest } from "@/lib/adminAuth";
 
@@ -27,16 +28,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: "Image exceeds maximum allowed size of 5MB." }, { status: 400 });
     }
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const ext = file.name.split(".").pop() || "jpg";
-    const filename = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${ext}`;
+    const rawBuffer = Buffer.from(await file.arrayBuffer());
+    const webpBuffer = await sharp(rawBuffer)
+      .rotate()
+      .webp({ quality: 82 })
+      .toBuffer();
+
+    const filename = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.webp`;
     const filePath = `products/${filename}`;
 
     const supabase = await createAdminClient();
     const { data, error } = await supabase.storage
       .from("product-images")
-      .upload(filePath, buffer, {
-        contentType: file.type,
+      .upload(filePath, webpBuffer, {
+        contentType: "image/webp",
         upsert: false,
       });
 

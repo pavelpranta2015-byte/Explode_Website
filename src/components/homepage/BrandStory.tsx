@@ -20,7 +20,7 @@ export const BrandStory: React.FC<BrandStoryProps> = ({ locale }) => {
           <div className="lg:col-span-5 relative order-2 lg:order-1">
             <div className="relative aspect-4/5 w-full rounded-3xl overflow-hidden shadow-xl border-4 border-[#FAF7F2]">
               <Image
-                src="/images/banners/hero-banner.png"
+                src="/images/banners/hero-banner.webp"
                 alt="EXPLODE Modest Campaign"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
