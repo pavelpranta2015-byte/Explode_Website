@@ -112,7 +112,7 @@ export const ManualOrderModal: React.FC<ManualOrderModalProps> = ({
 
     const rawPrice = Number(variant?.price || activeProduct.base_price || 0);
     const catSlug = activeProduct.categories?.slug || activeProduct.categorySlug || null;
-    const discountedPrice = applyCategoryDiscount(rawPrice, catSlug).price;
+    const discountedPrice = applyCategoryDiscount(rawPrice, catSlug, activeProduct.slug).price;
 
     const newItem: OrderItemRow = {
       productId: activeProduct.id,
