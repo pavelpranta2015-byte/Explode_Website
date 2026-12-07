@@ -181,7 +181,7 @@ export async function getLiveProducts(): Promise<Product[]> {
         rating: 5,
         reviewCount: 25,
         deliveryInfo: {
-          en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+          en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
           bn: "ঢাকা সিটিতে: ২৪–৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩–৫ দিন (৳১৩০)",
         },
         returnInfo: {

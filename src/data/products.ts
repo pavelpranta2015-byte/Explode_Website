@@ -129,7 +129,7 @@ export const PRODUCTS: Product[] = [
     rating: 5.0,
     reviewCount: 38,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -241,7 +241,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 42,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -335,7 +335,7 @@ export const PRODUCTS: Product[] = [
     rating: 5.0,
     reviewCount: 29,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -412,7 +412,7 @@ export const PRODUCTS: Product[] = [
     rating: 5.0,
     reviewCount: 19,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -494,7 +494,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 15,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -562,7 +562,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 22,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -630,7 +630,7 @@ export const PRODUCTS: Product[] = [
     rating: 5.0,
     reviewCount: 32,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -703,7 +703,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 58,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -783,7 +783,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 22,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -861,7 +861,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 39,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -930,7 +930,7 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 26,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -998,7 +998,7 @@ export const PRODUCTS: Product[] = [
     rating: 5.0,
     reviewCount: 14,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
@@ -1067,7 +1067,7 @@ export const PRODUCTS: Product[] = [
     rating: 5,
     reviewCount: 12,
     deliveryInfo: {
-      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳130)",
+      en: "Inside Dhaka: 24–48 hours (৳80) | Outside Dhaka: 3–5 days (৳120)",
       bn: "ঢাকার ভেতরে: ২৪-৪৮ ঘণ্টা (৳৮০) | ঢাকার বাইরে: ৩-৫ কার্যদিবস (৳১৩০)",
     },
     returnInfo: {
