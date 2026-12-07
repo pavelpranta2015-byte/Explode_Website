@@ -217,7 +217,7 @@ export async function POST(req: NextRequest) {
     // 4. Insert order items snapshot (variant_id must be valid UUID or null)
     const orderItemsPayload = verifiedItems.map((i) => ({
       order_id: order.id,
-      variant_id: i.variantId,
+      variant_id: i.variantId && UUID_REGEX.test(i.variantId) ? i.variantId : null,
       snapshot_title: i.title,
       snapshot_color: i.color,
       snapshot_size: i.size,
@@ -227,13 +227,18 @@ export async function POST(req: NextRequest) {
       total_price: i.totalPrice,
     }));
 
-    const { error: itemsError } = await supabase
+    let { error: itemsError } = await supabase
       .from("order_items")
       .insert(orderItemsPayload);
 
     if (itemsError) {
-      console.error("Order items error:", itemsError);
-    } else {
+      console.error("Order items error (retrying with variant_id=null):", itemsError);
+      const fallbackPayload = orderItemsPayload.map((row) => ({ ...row, variant_id: null }));
+      const retry = await supabase.from("order_items").insert(fallbackPayload);
+      itemsError = retry.error;
+    }
+
+    if (!itemsError) {
       await decrementVariantStock(supabase, verifiedItems);
     }
 
