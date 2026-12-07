@@ -169,6 +169,14 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
     syncItemsAndSubtotal(nextItems);
   };
 
+  const handleUpdateItemQty = (idx: number, nextQty: number) => {
+    const qty = Math.max(1, Math.floor(nextQty || 1));
+    const nextItems = items.map((it, i) =>
+      i === idx ? { ...it, quantity: qty, line_total: (Number(it.unit_price) || 0) * qty } : it
+    );
+    syncItemsAndSubtotal(nextItems);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customerName.trim() || !phone.trim()) {
@@ -364,6 +372,29 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex items-center border border-[#D7C5A5] rounded-lg bg-white overflow-hidden">
+                          <button
+                            type="button"
+                            onClick={() => handleUpdateItemQty(idx, Number(it.quantity) - 1)}
+                            className="px-2 py-0.5 text-xs font-bold text-[#465137] hover:bg-[#FAF7F2]"
+                          >
+                            -
+                          </button>
+                          <input
+                            type="number"
+                            min="1"
+                            value={it.quantity}
+                            onChange={(e) => handleUpdateItemQty(idx, Number(e.target.value))}
+                            className="w-10 text-center text-xs font-bold py-0.5 focus:outline-hidden"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleUpdateItemQty(idx, Number(it.quantity) + 1)}
+                            className="px-2 py-0.5 text-xs font-bold text-[#465137] hover:bg-[#FAF7F2]"
+                          >
+                            +
+                          </button>
+                        </div>
                         <span className="font-bold text-[#465137]">৳{it.line_total}</span>
                         <button
                           type="button"
@@ -380,7 +411,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end bg-[#FAF7F2]/60 p-2.5 rounded-xl border border-[#D7C5A5]/40">
-                <div className="sm:col-span-5">
+                <div className="sm:col-span-4">
                   <label className="block text-[10px] font-bold uppercase text-[#77786F] mb-1">
                     Add Product
                   </label>
@@ -427,7 +458,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                   </select>
                 </div>
 
-                <div className="sm:col-span-1">
+                <div className="sm:col-span-2">
                   <label className="block text-[10px] font-bold uppercase text-[#77786F] mb-1">
                     Qty
                   </label>
@@ -435,8 +466,8 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                     type="number"
                     min="1"
                     value={itemQty}
-                    onChange={(e) => setItemQty(Number(e.target.value))}
-                    className="w-full px-2 py-1.5 rounded-lg border border-[#D7C5A5] text-xs font-bold text-center"
+                    onChange={(e) => setItemQty(Math.max(1, Number(e.target.value) || 1))}
+                    className="w-full px-2 py-1.5 rounded-lg border border-[#D7C5A5] text-xs font-bold text-center bg-white"
                   />
                 </div>
 
